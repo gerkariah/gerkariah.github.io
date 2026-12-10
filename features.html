@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Featured — Shine Miles Gerkariah</title>
+<meta name="description" content="Press, profiles, and features about Shine Miles Gerkariah.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#1a4b8c;--accent-2:#0f3a6e;--bg:#ffffff;--bg-alt:#f7f8fa;--card:#ffffff;
+    --text:#1c2026;--muted:#474e59;--line:#dadde3;
+  }
+  html[data-theme="dark"]{
+    --accent:#8fbcff;--accent-2:#b8d5ff;--bg:#0a0e15;--bg-alt:#161d28;--card:#121824;
+    --text:#ffffff;--muted:#d2d9e3;--line:#37424f;
+  }
+  html[data-theme="dark"] .feat-thumb{background:#1b2330}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:'Source Sans 3',-apple-system,sans-serif;font-size:17.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .container{max-width:1140px;margin:0 auto;padding:0 24px}
+  header.nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:1140px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:20px}
+  .brand{font-weight:600;font-size:16.5px;margin-right:auto}
+  .nav a{color:var(--muted);font-size:15px}
+  .nav a:hover{color:var(--accent);text-decoration:none}
+  .theme-btn{background:none;border:1px solid var(--line);border-radius:3px;padding:4px 9px;cursor:pointer;color:var(--muted);font-size:12px;font-family:inherit}
+  .page-head{border-bottom:1px solid var(--line);padding:44px 0 36px}
+  .page-head h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:31px;margin:0 0 8px}
+  .page-head p{color:var(--muted);margin:0;max-width:70ch}
+  .back{display:inline-block;margin-bottom:14px;font-size:13px;color:var(--muted)}
+  .back:hover{color:var(--accent)}
+  section{padding:36px 0}
+  /* featured full list */
+  .feat{display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}
+  .feat:hover .feat-title{color:var(--accent)}
+  .feat-thumb{flex:0 0 auto;width:84px;height:84px;border:1px solid var(--line);border-radius:3px;
+    background:var(--bg-alt) center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:11px}
+  .feat-text{display:flex;flex-direction:column;min-width:0}
+  .feat-outlet{font-size:13px;color:var(--accent);font-weight:600}
+  .feat-title{font-size:16.5px;color:var(--text);font-weight:600;line-height:1.35}
+  .feat-desc{font-size:14px;color:var(--muted);margin-top:3px}
+  footer{padding:26px 0;color:var(--muted);font-size:12.5px}
+
+  /* ===== responsive safeguards (phone / tablet / iPad) ===== */
+  html{-webkit-text-size-adjust:100%}
+  img,svg{max-width:100%;height:auto}
+  *{overflow-wrap:break-word;word-break:break-word}
+  @media (max-width:820px){
+    body{font-size:16.5px}
+    .container,.nav-inner{padding-left:20px;padding-right:20px}
+  }
+  @media (max-width:600px){
+    body{font-size:16px}
+    .container,.nav-inner{padding-left:16px;padding-right:16px}
+    section{padding:28px 0}
+    .page-head h1{font-size:26px}
+    .feat-thumb{width:64px;height:64px}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <span class="brand">Shine Miles Gerkariah</span>
+    <a href="index.html">Home</a>
+    <button class="theme-btn" id="themeBtn" title="Toggle dark mode">Dark</button>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="container">
+    <a class="back" href="index.html">&larr; Back to home</a>
+    <h1>Featured</h1>
+    <p>Press, profiles, and spotlights &mdash; newest first.</p>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <!-- Each item: optional thumbnail + outlet + title + short description, links out. Newest first. -->
+    <a class="feat" href="#" target="_blank" rel="noopener">
+      <div class="feat-thumb">IMG</div>
+      <div class="feat-text">
+        <span class="feat-outlet">PLME Spotlight</span>
+        <span class="feat-title">Shine Gerkariah, Class of '28 / MD '32</span>
+        <span class="feat-desc">Program in Liberal Medical Education student spotlight.</span>
+      </div>
+    </a>
+    <a class="feat" href="#" target="_blank" rel="noopener">
+      <div class="feat-thumb">IMG</div>
+      <div class="feat-text">
+        <span class="feat-outlet">Buoy at Brown</span>
+        <span class="feat-title">Embracing the multitudes within yourself</span>
+        <span class="feat-desc">Reflection on self-discovery and carving out a future.</span>
+      </div>
+    </a>
+    <a class="feat" href="#" target="_blank" rel="noopener">
+      <div class="feat-thumb">IMG</div>
+      <div class="feat-text">
+        <span class="feat-outlet">Coca-Cola Scholars Foundation</span>
+        <span class="feat-title">Scholar Accolades</span>
+        <span class="feat-desc">Recognized among the 2024 Coca-Cola Scholars.</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">&copy; <span id="yr"></span> Shine Miles Gerkariah &middot; <a href="index.html">Home</a></div>
+</footer>
+
+<script>
+  const btn=document.getElementById('themeBtn');const root=document.documentElement;
+  const saved=localStorage.getItem('theme');
+  if(saved){root.setAttribute('data-theme',saved);btn.textContent=saved==='dark'?'Light':'Dark';}
+  btn.addEventListener('click',()=>{const cur=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',cur);localStorage.setItem('theme',cur);btn.textContent=cur==='dark'?'Light':'Dark';});
+  document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>

@@ -1,644 +1,1148 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Angelo Web Developer</title>
-<meta content="Angelo Web Developer" property="og:title">
-<meta content="Angelo Web Developer" name="twitter:title">
-<meta content="Angelo Web Developer" name="title">
-<meta content="Angelo Web Developer" property="og:site_name">
-<meta content="I&#39;m a senior web developer " name="description">
-<meta content="I&#39;m a senior web developer " property="facebook:description">
-<meta content="I&#39;m a senior web developer " property="og:description">
-<meta content="I&#39;m a senior web developer " name="twitter:description">
-<meta property="twitter:card" content="summary_large_image">
-<meta content="/img/profile.png" name="twitter:image">
-<meta content="/img/profile.png" property="facebook:image">
-<meta content="/img/profile.png" property="og:image">
-<meta content="I&#39;m a senior web developer " property="og:image:alt">
-<meta content="I&#39;m a senior web developer " name="twitter:image:alt">
-<link href="/img/creativitaslogo.png" rel="icon" type="image/x-icon">
-<meta content="{metadata.facebook}" property="facebook:author">
-<meta content="@user" property="twitter:author">
-<meta content="https://twitter.com/username" name="twitter:site">
-<meta property="og:type" content="website">
-<link rel="canonical" href="http://localhost:8080/">
-<meta name="language" content="en">
-<meta name="locale" content="en_US">
-<meta property="og:locale" content="en_US">
-<meta content="index, follow" name="robots">
-<link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title="Portfolio Web Themes Free Download Open Source Code">
-<link rel="alternate" href="/feed/feed.json" type="application/json" title="Portfolio Web Themes Free Download Open Source Code">		
-<meta name="generator" content="Eleventy v2.0.1">
-<link href="/css/main.css" rel="stylesheet">
-<link href="/css/font_new.css" rel="stylesheet">
-<style></style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shine Miles Gerkariah</title>
+<meta name="description" content="Shine Miles Gerkariah — Engineering + Computational Chemistry and Chemical Physics at Brown University (PLME).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#1a4b8c;          /* deep, flat academic blue (no gradient) */
+    --accent-2:#0f3a6e;
+    --bg:#ffffff;
+    --bg-alt:#f7f8fa;
+    --card:#ffffff;
+    --text:#1c2026;
+    --muted:#474e59;
+    --line:#dadde3;
+    --hero-scale:0.82;         /* bio/hero scale */
+  }
+  html[data-theme="dark"]{
+    --accent:#8fbcff;          /* lighter, high-contrast blue */
+    --accent-2:#b8d5ff;
+    --bg:#0a0e15;              /* deep blue-black */
+    --bg-alt:#161d28;          /* clearly lifted panels */
+    --card:#121824;
+    --text:#ffffff;            /* pure white for maximum contrast */
+    --muted:#d2d9e3;           /* light muted, close to white */
+    --line:#37424f;            /* stronger dividers */
+  }
+  /* dark-mode polish: accent-tinted hover surfaces so blue actually reads */
+  html[data-theme="dark"] .btn:hover{background:#17202e;border-color:var(--accent)}
+  html[data-theme="dark"] .filter.active{background:var(--accent);color:#0b0f16}
+  html[data-theme="dark"] .exp-card:hover{background:#141b26}
+  html[data-theme="dark"] .feat-thumb,
+  html[data-theme="dark"] .gph,
+  html[data-theme="dark"] .poster .thumb{background:#1b2330}
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:'Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-size:19px;line-height:1.62;-webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .container{max-width:1140px;margin:0 auto;padding:0 24px}
+
+  /* top nav — flat, hairline border, no blur */
+  header.nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:1140px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:20px}
+  .brand{font-weight:600;font-size:16.5px;color:var(--text);margin-right:auto}
+  .nav a{color:var(--muted);font-size:15px}
+  .nav a:hover{color:var(--accent);text-decoration:none}
+  .theme-btn{background:none;border:1px solid var(--line);border-radius:3px;padding:4px 9px;cursor:pointer;color:var(--muted);font-size:12px;font-family:inherit}
+  @media(max-width:720px){.nav a.hide-sm{display:none}}
+
+  /* Brown banner */
+  .brown-banner-wrap{padding:36px 0 40px}
+  .brown-banner{display:block;width:100%;height:auto;max-height:170px;object-fit:cover;border:6px solid var(--accent);border-radius:4px}
+
+  /* hero / bio */
+  .hero{border-bottom:1px solid var(--line);padding:52px 0 44px}
+  .hero-grid{display:grid;grid-template-columns:290px 1fr;gap:40px;align-items:stretch}
+  @media(max-width:640px){.hero-grid{grid-template-columns:1fr;text-align:center;gap:24px}}
+  /* avatar auto-scales its HEIGHT to match the bio text beside it (grid stretch),
+     fills the column width, top-justified, zoom-crop (no stretch). Min height so a
+     short bio still looks right. */
+  .avatar{width:290px;min-height:210px;height:100%;border-radius:4px;border:1px solid var(--line);
+    background:var(--bg-alt) center top / cover no-repeat;
+    display:flex;align-items:center;justify-content:center;color:var(--muted);
+    font-weight:600;font-size:44px;margin:0;letter-spacing:1px;overflow:hidden}
+  @media(max-width:640px){.avatar{height:300px;width:100%;max-width:290px;margin:0 auto}}
+  .hero-body{font-size:calc(15px * var(--hero-scale))}
+  .hero-body h1{font-family:'Fraunces',Georgia,serif;
+    font-size:calc(47px * var(--hero-scale));line-height:1.1;margin:0 0 calc(4px * var(--hero-scale));color:var(--text);font-weight:600}
+  .hero-body .role{font-size:calc(19px * var(--hero-scale));color:var(--text);margin-bottom:calc(14px * var(--hero-scale));font-weight:500}
+  .hero-body p{font-size:calc(18px * var(--hero-scale));color:var(--muted);margin:calc(9px * var(--hero-scale)) 0;line-height:1.7}
+  .hero-body strong{color:var(--text);font-weight:600}
+  .hero-links{margin-top:calc(18px * var(--hero-scale));display:flex;gap:calc(14px * var(--hero-scale));flex-wrap:wrap}
+  @media(max-width:640px){.hero-links{justify-content:center}}
+  .btn{display:inline-block;color:var(--accent);border:1px solid var(--line);
+    padding:9px 18px;border-radius:3px;font-weight:500;font-size:15px}
+  .btn:hover{text-decoration:none;border-color:var(--accent);background:var(--bg-alt)}
+
+  /* sections */
+  section{padding:40px 0;border-bottom:1px solid var(--line)}
+  h2{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:30px;margin:0 0 22px;color:var(--text)}
+  h3{color:var(--text)}
+  .lead{color:var(--muted);max-width:70ch}
+
+  /* split row: education (left, wider) + interests (right, narrower) */
+  .split{display:grid;grid-template-columns:2fr 1fr;gap:56px}
+  @media(max-width:720px){.split{grid-template-columns:1fr;gap:32px}}
+  .split h2{font-size:23px;margin-bottom:16px}
+
+  /* education / list items — flat, no boxes */
+  .rows > div{padding:0 0 16px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+  .rows > div:last-child{border-bottom:none;margin-bottom:0}
+  .rows h3{margin:0;font-size:16.5px;font-weight:600}
+  .rows .org{color:var(--accent);font-size:15.5px;margin-top:2px}
+  .rows .meta{color:var(--muted);font-size:14px;margin-top:2px}
+  .rows p{margin:6px 0 0;color:var(--muted);font-size:15.5px}
+  /* coursework — click-to-expand, grouped by subject */
+  .cw{margin-top:8px}
+  .cw summary{cursor:pointer;font-size:14.5px;font-weight:600;color:var(--accent);list-style:none;
+    display:inline-flex;align-items:center;gap:6px;user-select:none}
+  .cw summary::-webkit-details-marker{display:none}
+  .cw summary::before{content:"+";display:inline-block;width:14px;text-align:center;font-weight:700}
+  .cw[open] summary::before{content:"–"}
+  .cw-body{margin-top:10px}
+  .cw-note{font-size:12.5px;color:var(--muted);font-style:italic;margin:0 0 10px}
+  .cw-group{margin-bottom:10px}
+  .cw-group:last-child{margin-bottom:0}
+  .cw-head{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--text);font-weight:600;margin-bottom:2px}
+  .cw-group p{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
+
+  /* featured — vertical list, optional thumbnail */
+  .feat-list{display:flex;flex-direction:column}
+  .feat{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none}
+  .feat:last-child{border-bottom:none}
+  .feat:hover .feat-title{color:var(--accent)}
+  .feat-thumb{flex:0 0 auto;width:52px;height:52px;border:1px solid var(--line);border-radius:3px;
+    background:var(--bg-alt) center/cover no-repeat;display:flex;align-items:center;justify-content:center;
+    color:var(--muted);font-size:10px}
+  .feat-text{display:flex;flex-direction:column;min-width:0}
+  .feat-outlet{font-size:12px;color:var(--accent);font-weight:600}
+  .feat-title{font-size:14.5px;color:var(--text);line-height:1.35}
+  .feat-all{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:600}
+
+  /* research focus — flat, square, no emoji, hairline dividers */
+  .focus{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line)}
+  @media(max-width:720px){.focus{grid-template-columns:1fr}}
+  .focus-col{padding:22px 20px;border-right:1px solid var(--line)}
+  .focus-col:last-child{border-right:none}
+  @media(max-width:720px){.focus-col{border-right:none;border-bottom:1px solid var(--line)}.focus-col:last-child{border-bottom:none}}
+  .focus-col .k{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--accent);font-weight:600}
+  .focus-col h3{margin:8px 0 5px;font-size:18px;font-weight:600}
+  .focus-col p{margin:0;color:var(--muted);font-size:15.5px}
+
+  /* experience filters — flat, square */
+  .filters{display:flex;flex-wrap:wrap;gap:0;margin-bottom:24px;border:1px solid var(--line);border-radius:3px;width:fit-content;overflow:hidden}
+  .filter{background:var(--bg);border:none;border-right:1px solid var(--line);color:var(--muted);
+    padding:8px 18px;font-size:14.5px;font-weight:500;cursor:pointer;font-family:inherit}
+  .filter:last-child{border-right:none}
+  .filter:hover{color:var(--accent);background:var(--bg-alt)}
+  .filter.active{background:var(--accent);color:#fff}
+  html[data-theme="dark"] .filter.active{color:#12151a}
+
+  /* experience — flat rows with a left rule, centered column, no boxes/shadows */
+  .exp-grid{max-width:820px;margin:0}   /* left-justified, aligns under the filter bar */
+  .exp-card{padding:18px 0 18px 20px;border-left:2px solid var(--line);margin-bottom:6px;
+    transition:opacity .25s ease}
+  .exp-card:hover{border-left-color:var(--accent)}
+  .exp-card.hide{display:none}
+  .exp-card:target{border-left-color:var(--accent);background:var(--bg-alt)}
+  .exp-card{scroll-margin-top:70px}
+  .exp-badge{display:inline-block;color:var(--accent);font-size:13px;font-weight:600;
+    margin-bottom:5px;letter-spacing:.3px}
+  .exp-card h3{margin:0;font-size:17px;font-weight:600;line-height:1.35}
+  .exp-card .org{color:var(--muted);font-size:15px;margin-top:2px}
+  .exp-card .meta{color:var(--muted);font-size:14px;margin:2px 0 8px}
+  .exp-card ul{margin:6px 0 0;padding-left:17px;color:var(--muted);font-size:15px}
+  .exp-card li{margin:4px 0}
+  .exp-spec{margin:6px 0 0;color:var(--muted);font-size:15px}
+  .exp-spec div{margin:4px 0}
+  .exp-spec .lbl{color:var(--text);font-weight:600}
+
+  /* projects — flat, square, thin border, no shadow */
+  .projects{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  @media(max-width:720px){.projects{grid-template-columns:1fr}}
+  .project{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px;display:flex;flex-direction:column}
+  .project .ptag{font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.3px}
+  .project h3{margin:5px 0 5px;font-size:17.5px;font-weight:600}
+  .project .affil{font-size:14px;color:var(--muted);margin:0 0 8px}
+  .project .affil a{color:var(--accent);font-weight:600}
+  .project p{margin:0 0 12px;color:var(--muted);font-size:15px;flex:1}
+  .project .stack{display:flex;flex-wrap:wrap;gap:6px}
+  .project .stack span{border:1px solid var(--line);border-radius:2px;padding:3px 8px;font-size:13px;color:var(--muted)}
+
+  /* events — flat rows */
+  .events{border-top:1px solid var(--line)}
+  .event{display:flex;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .event .when{min-width:150px;color:var(--accent);font-weight:600;font-size:13.5px}
+  .event .when .status{display:block;font-size:11.5px;letter-spacing:.4px;text-transform:uppercase;margin-bottom:2px}
+  .event .when .status.now{color:#1a8a4a}
+  html[data-theme="dark"] .event .when .status.now{color:#5fd08a}
+  .event h4{margin:0 0 3px;font-size:16.5px;font-weight:600}
+  .event p{margin:0;color:var(--muted);font-size:14.5px}
+  .event.past{opacity:.72}
+
+  /* publications */
+  .pub-list{border-top:1px solid var(--line)}
+  .pub{padding:14px 0;border-bottom:1px solid var(--line)}
+  .pub-tag{font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.3px;margin-bottom:4px}
+  .pub-cite{margin:0;font-size:15.5px;color:var(--text);line-height:1.5}
+  .sub{font-size:17px;font-weight:600;margin:26px 0 12px;color:var(--text)}
+
+  /* poster carousel — cursor/trackpad horizontal scroll */
+  .carousel{display:flex;gap:16px;overflow-x:auto;scroll-behavior:smooth;padding-bottom:6px;scroll-snap-type:x proximity}
+  .carousel::-webkit-scrollbar{height:8px}
+  .carousel::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+  .poster{flex:0 0 300px;border:1px solid var(--line);border-radius:3px;overflow:hidden;scroll-snap-align:start}
+  @media(max-width:640px){.poster{flex:0 0 82%}}
+  .poster .thumb{aspect-ratio:4/3;background:var(--bg-alt);display:flex;align-items:center;justify-content:center;color:var(--muted);
+    font-size:13px;border-bottom:1px solid var(--line);text-align:center;padding:10px}
+  .poster .pbody{padding:14px 16px}
+  .poster h4{margin:0 0 4px;font-size:15px;font-weight:600}
+  .poster p{margin:0;color:var(--muted);font-size:13px}
+
+  /* articles — flat list of links */
+  .article-list{border-top:1px solid var(--line)}
+  .article{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+  .article:hover{text-decoration:none}
+  .article:hover h4{color:var(--accent)}
+  .article h4{margin:0 0 3px;font-size:16px;font-weight:600;color:var(--text)}
+  .article p{margin:0;color:var(--muted);font-size:13.5px}
+
+  /* before-brown — flat link row, no gradient banner */
+  .before-row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .before-row p{margin:0;color:var(--muted);font-size:15px;flex:1;min-width:0}
+  .before-row a{font-weight:600;font-size:15px;white-space:nowrap}
+
+  /* honors — flat two-column list, each expandable for details */
+  .honors{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+  @media(max-width:640px){.honors{grid-template-columns:1fr;gap:0}}
+  .honor{padding:12px 0;border-bottom:1px solid var(--line)}
+  .honor .yr{color:var(--muted);font-size:13.5px}
+  .honor summary{margin:2px 0 2px;font-size:16px;font-weight:600;cursor:pointer;list-style:none;
+    display:flex;align-items:baseline;gap:8px}
+  .honor summary::-webkit-details-marker{display:none}
+  .honor summary .more{font-size:12px;font-weight:600;color:var(--accent)}
+  .honor summary .more::after{content:"  ▸";}
+  .honor[open] summary .more::after{content:"  ▾";}
+  .honor dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+  .honor dt{color:var(--text);font-weight:600}
+  .honor dd{margin:0;color:var(--muted)}
+
+  /* bottom: contact + gallery side by side */
+  .bottom-split{display:grid;grid-template-columns:1fr 2fr;gap:44px;align-items:start}
+  @media(max-width:720px){.bottom-split{grid-template-columns:1fr;gap:32px}}
+  .bottom-gallery{min-width:0}   /* lets the carousel scroll instead of overflowing */
+
+  /* photo timeline — drifting strip, pauses on hover, flip-to-caption */
+  .gallery-strip{display:flex;gap:16px;overflow-x:auto;padding:4px 0 14px;scroll-behavior:smooth}
+  .gallery-strip::-webkit-scrollbar{height:8px}
+  .gallery-strip::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+  .gallery-strip.drift{animation:drift 60s linear infinite}
+  .gallery-strip:hover{animation-play-state:paused}
+  @keyframes drift{from{transform:translateX(0)}to{transform:translateX(-40%)}}
+  .gcard{flex:0 0 auto;perspective:1000px;cursor:pointer}
+  .gcard-inner{position:relative;transition:transform .5s;transform-style:preserve-3d;height:100%}
+  .gcard.flipped .gcard-inner,.gcard:hover .gcard-inner{transform:rotateY(180deg)}
+  .gcard-front,.gcard-back{border:1px solid var(--line);border-radius:4px;overflow:hidden;backface-visibility:hidden}
+  .gcard-back{position:absolute;inset:0;transform:rotateY(180deg);background:var(--bg-alt);
+    display:flex;align-items:center;justify-content:center;padding:16px;text-align:center}
+  .gcard-back p{margin:0;font-size:14px;color:var(--text)}
+  /* image auto-scales the card: set width, height follows the image's aspect ratio */
+  .gcard-front img{display:block;height:240px;width:auto;max-width:none}
+  .gph{width:260px;height:240px;background:var(--bg-alt);display:flex;align-items:center;justify-content:center;
+    color:var(--muted);font-size:13px}
+
+  /* contact — plain */
+  .contact-line{font-size:15px}
+  .contact-line a{font-weight:600}
+
+  /* contact modal — flat, square */
+  .modal-overlay{position:fixed;inset:0;background:rgba(10,13,18,.55);display:none;
+    align-items:center;justify-content:center;z-index:100;padding:20px}
+  .modal-overlay.open{display:flex}
+  .modal{background:var(--bg);border:1px solid var(--line);border-radius:4px;max-width:440px;width:100%;
+    padding:26px 26px 24px;position:relative}
+  .modal h3{margin:0 0 4px;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:20px}
+  .modal-sub{margin:0 0 16px;color:var(--muted);font-size:13px}
+  .modal-close{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;
+    color:var(--muted);cursor:pointer}
+  .modal-close:hover{color:var(--text)}
+  .modal label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:12px}
+  .modal input,.modal textarea{display:block;width:100%;margin-top:4px;background:var(--bg-alt);
+    border:1px solid var(--line);border-radius:3px;padding:8px 10px;font-family:inherit;font-size:14px;
+    color:var(--text);resize:vertical}
+  .modal input:focus,.modal textarea:focus{outline:none;border-color:var(--accent)}
+  .modal-send{cursor:pointer;margin-top:2px}
+
+  footer{padding:26px 0;color:var(--muted);font-size:12.5px}
+
+  /* ===== responsive safeguards (phone / tablet / iPad) ===== */
+  html{-webkit-text-size-adjust:100%}          /* stop iOS auto-inflating text */
+  img,svg,video{max-width:100%;height:auto}     /* media never overflows */
+  *{overflow-wrap:break-word;word-break:break-word} /* long words/URLs wrap */
+  .container,.nav-inner{width:100%}
+  /* tablet / iPad (portrait ~768px and below) */
+  @media (max-width:820px){
+    body{font-size:16.5px}
+    .container,.nav-inner{padding-left:20px;padding-right:20px}
+    h2{font-size:24px}
+  }
+  /* phone (~600px and below) */
+  @media (max-width:600px){
+    body{font-size:16px}
+    .container,.nav-inner{padding-left:16px;padding-right:16px}
+    section{padding:30px 0}
+    h2{font-size:22px}
+    .hero{padding:36px 0 30px}
+    .hero-body h1{font-size:30px}          /* fixed size on phone (not scaled) */
+    .hero-body .role{font-size:15px}
+    .hero-body p{font-size:15.5px}
+    .btn{font-size:14px;padding:8px 14px}
+    .honors{grid-template-columns:1fr}      /* single column on phone */
+    .honor dl{grid-template-columns:1fr}    /* stack the label/value pairs */
+    .honor dt{margin-top:6px}
+    .bottom-split{grid-template-columns:1fr;gap:28px}
+    .exp-card{padding-left:16px}
+    .nav .theme-btn{margin-left:auto}       /* keep toggle reachable */
+    .gcard-front img,.gph{height:200px}      /* smaller gallery cards (same height, width follows photo) */
+    .gph{width:220px}
+  }
+  /* very small phones */
+  @media (max-width:380px){
+    .hero-body h1{font-size:26px}
+    .feat-thumb{width:44px;height:44px}
+  }
+  /* honor detail dropdowns already fixed-scale on small screens */
+  @media (hover:none){
+    .gcard:hover .gcard-inner{transform:none}  /* touch: use tap-to-flip, not hover */
+  }
+</style>
 </head>
 <body>
-<header class="new_header">
-<div class="container-fluid">
-<nav class="navbar navbar-expand-lg">
-<div class="container">
-<a class="navbar-brand" href="http://localhost:8080"><img class="ms-3" width="60" height="60" loading="lazy" alt="Portfolio Web Themes Free Download Open Source Code"
-src="/img/creativitaslogo.png"/></a>
-<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-list text-white" viewBox="0 0 16 16">
-<path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/>
-</svg>
-</button>
 
-<div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-<ul class="navbar-nav p-3">
-
-<li class="nav-item text-center me-5 p-3">
-<a class="nav-link text-white ms-3" href="/">Home</a>
-</li>
-
-<li class="nav-item text-center me-5 p-3">
-<a class="nav-link text-white ms-3" href="/projects">Projects</a>
-</li>
-
-<li class="nav-item text-center me-5 p-3">
-<a class="nav-link text-white ms-3" href="/blog">Blog</a>
-</li>
-
-</ul>
-<div>
-<div class="d-flex p-3 justify-content-center">
-<a href="https://creativitaz.gumroad.com/l/bharatkat" 
-class="btn btn-nav text-white">
-Download</a>
-</div>
-</div>
-
-</div>
-</div>
-</nav>
-</div>
-
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"><link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"><link rel="stylesheet" href="/css/common.css"><link rel="stylesheet" href="/css/home_hero.css">
-<div class="grid-containers">
-<div class="container content">
-<div class="text-content">
- <h1>Hello, And Welcome to my site , I&#39;m Angelo</h1>
- <p>In today&#39;s digital age, having a robust online presence is crucial for businesses, individuals, and organizations alike. As a web developer, my services are designed to help you establish, enhance, and maintain a strong online footprint. Here’s an in-depth look at what my web developer services entail and how they can benefit you.</p>
-</div>
-<div class="icon">
- <img src="/img/profile.png" class="img-fluid img-headero p-3 col-md-10" alt="Portfolio Web Themes Free Download Open Source Code">
-</div>
-</div>
-<div class="social-links">
- <a href="https://www.hockeycomputindo.com/themes/" title="Jamstack Themes Projects"><i class="bx bxs-rocket"></i></a>
- <a href="https://www.creativitas.dev/" title="Creativitas Website"><i class="bx bxl-dev-to"></i></a>
- <a href="https://github.com/mesinkasir/" title="Github Profile"><i class="bx bxl-github"></i></a>
- <a href="https://www.youtube.com/@creativitasdev" title="Art YouTube Chanel"><i class="bx bxl-youtube"></i></a>
-</div>
-</div>
+<header class="nav">
+  <div class="nav-inner">
+    <span class="brand">Shine Miles Gerkariah</span>
+    <a href="#about" class="hide-sm">About</a>
+    <a href="#experience" class="hide-sm">Experience</a>
+    <a href="#projects" class="hide-sm">Projects</a>
+    <a href="#publications" class="hide-sm">Publications</a>
+    <a href="#honors" class="hide-sm">Honors</a>
+    <a href="#contact" class="hide-sm">Contact</a>
+    <button class="theme-btn" id="themeBtn" title="Toggle dark mode">Dark</button>
+  </div>
 </header>
-<script> function adjustGridSize() { const vmin = Math.min(window.innerWidth, window.innerHeight) / 100; document.documentElement.style.setProperty('--grid-size', `${25 * vmin}px`); }window.addEventListener('resize', adjustGridSize);adjustGridSize();</script>
 
-<div class="container mt-3 mb-3">
-<div class="row">
-<div class="col-md-11 mx-auto p-3 p-md-5 mt-5">
-<h2 class="text-center information">
-Skills and Expertise
-</h2>
-<div class="col-md-11 mx-auto p-3">
-<div class="row text-center mt-3 mb-3">
-
-<div class="col-md-3 col-lg-3 col-xl-3 col-sm-6 col-6 p-3 mb-3">
-<img class="img-competition mb-3" alt="11ty Eleventy" loading="lazy" 
-src="/img/11ty.svg"/>
-<p>11ty Eleventy</p>
-</div>
-
-<div class="col-md-3 col-lg-3 col-xl-3 col-sm-6 col-6 p-3 mb-3">
-<img class="img-competition mb-3" alt="Astro Js" loading="lazy" 
-src="/img/astrojs.png"/>
-<p>Astro Js</p>
-</div>
-
-<div class="col-md-3 col-lg-3 col-xl-3 col-sm-6 col-6 p-3 mb-3">
-<img class="img-competition mb-3" alt="Gatsby Js" loading="lazy" 
-src="/img/gatsbyjs.png"/>
-<p>Gatsby Js</p>
-</div>
-
-<div class="col-md-3 col-lg-3 col-xl-3 col-sm-6 col-6 p-3 mb-3">
-<img class="img-competition mb-3" alt="Next Js" loading="lazy" 
-src="/img/nextjs.svg"/>
-<p>Next Js</p>
-</div>
-
-<div class="col-md-3 col-lg-3 col-xl-3 col-sm-6 col-6 p-3 mb-3">
-<img class="img-competition mb-3" alt="Svelte Kit" loading="lazy" 
-src="/img/svelte.png"/>
-<p>Svelte Kit</p>
-</div>
-
-<div class="col-md-3 col-lg-3 col-xl-3 col-sm-6 col-6 p-3 mb-3">
-<img class="img-competition mb-3" alt="Decap CMS" loading="lazy" 
-src="/img/decapcms.png"/>
-<p>Decap CMS</p>
-</div>
-
-<div class="col-md-3 col-lg-3 col-xl-3 col-sm-6 col-6 p-3 mb-3">
-<img class="img-competition mb-3" alt="Markdown Content" loading="lazy" 
-src="/img/markdown.svg"/>
-<p>Markdown Content</p>
-</div>
-
-<div class="col-md-3 col-lg-3 col-xl-3 col-sm-6 col-6 p-3 mb-3">
-<img class="img-competition mb-3" alt="JSON Data" loading="lazy" 
-src="/img/json.svg"/>
-<p>JSON Data</p>
-</div>
-
-</div>
-</div>
-
-</div>
-</div>
-</div>
-<div class="container">
-<div class="row mb-5 p-3">
-<div class="col-md-5 section_1 p-3 ">
-<div class="media-content">
-<span class="polygon_section_1">
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 30 30" fill="none">
-<path d="M12.1716 2.01592C13.7337 0.453827 16.2663 0.45383 17.8284 2.01593L28.1716 12.3591C29.7337 13.9212 29.7337 16.4538 28.1716 18.0159L17.8284 28.3591C16.2663 29.9212 13.7337 29.9212 12.1716 28.3591L1.82842 18.0159C0.266327 16.4538 0.26633 13.9212 1.82843 12.3591L12.1716 2.01592Z" fill="#0000FF"/>
-</svg>
-</span>
-<span class="polygon_section_2">
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 30 30" fill="none">
-<path d="M12.1716 1.73858C13.7337 0.176484 16.2663 0.176486 17.8284 1.73858L28.1716 12.0817C29.7337 13.6438 29.7337 16.1765 28.1716 17.7386L17.8284 28.0817C16.2663 29.6438 13.7337 29.6438 12.1716 28.0817L1.82842 17.7386C0.266327 16.1765 0.26633 13.6438 1.82843 12.0817L12.1716 1.73858Z" fill="#79ACC7"/>
-</svg>
-</span>
-<h3 class="section_header text-center">
-<a href="http://localhost:8080">Crafting Your Online Presence with Precision</a>
-</h3>
-<span class="polygon_section_3">
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 30 30" fill="none">
-<path d="M12.1716 1.73858C13.7337 0.176484 16.2663 0.176486 17.8284 1.73858L28.1716 12.0817C29.7337 13.6438 29.7337 16.1765 28.1716 17.7386L17.8284 28.0817C16.2663 29.6438 13.7337 29.6438 12.1716 28.0817L1.82842 17.7386C0.266327 16.1765 0.26633 13.6438 1.82843 12.0817L12.1716 1.73858Z" fill="#79ACC7"/>
-</svg>
-</span>
-<span class="polygon_section_4">   
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 30 30" fill="none">
-<path d="M12.1716 1.73858C13.7337 0.176484 16.2663 0.176486 17.8284 1.73858L28.1716 12.0817C29.7337 13.6438 29.7337 16.1765 28.1716 17.7386L17.8284 28.0817C16.2663 29.6438 13.7337 29.6438 12.1716 28.0817L1.82842 17.7386C0.266327 16.1765 0.26633 13.6438 1.82843 12.0817L12.1716 1.73858Z" fill="#ED1C24"/>
-</svg>
-</span>
-</div>
-</div>
-<div class="col-md-6 offset-md-1 p-1 p-md-3">
-<div class="text-content">
-<h2><a href="http://localhost:8080">Web Developer Services</a></h2>
-
-<p class="ms-2">My web development services are broadly categorized into several key areas, each tailored to meet specific needs and goals.</p>
-
-<p class="ms-2">Full stack development encompasses both frontend and backend development, allowing me to handle the entire web development process from start to finish. This includes UI design, server-side scripting, and database management, ensuring a cohesive and well-integrated final product</p>
-
-</div>
-</div>
-</div>
-</div>
-
-  <section class="media-and-text image-right" id="sick-seats-section">
-    <div class="container media-and-text-container">
-      <div class="row">
-        <div class="col-md-5 p-1">
-      <div class="media-content">
-        <img src="/img/ui.jpg" alt="Frontend Development">
+<!-- HERO / BIO -->
+<div class="hero" id="about">
+  <div class="container hero-grid">
+    <div class="avatar" id="avatar" role="img" aria-label="Portrait of Shine Gerkariah, smiling, wearing glasses and a dark suit">SG</div>
+    <div class="hero-body">
+      <h1>Shine Miles Gerkariah</h1>
+      <div class="role">Engineering + Computational Chemistry &amp; Chemical Physics &middot; Brown University</div>
+      <p>
+        Shine Miles Gerkariah is an Engineering + Computational Chemistry and Chemical Physics concentrator
+        at Brown University, enrolled in the Program in Liberal Medical Education (PLME), Brown's combined
+        BS/MD program. Shine joined Professor Mehdi Saligane's ReaLLMASIC Lab at Brown in August 2026,
+        working on biomedical signal processing and machine learning for multimodal sensor fusion, using
+        signal processing to support bioinstrumentation design. Shine's industry work &mdash; two Hardware Development Engineer
+        internships at Amazon Lab126 and a Product Design Engineer role with NASA &mdash; has centered on
+        human-interaction technology and multimodal signal processing for wearables.
+      </p>
+      <p>
+        For 2026&ndash;2027, Shine is an Obama-Chesky Voyager Scholar, a Millennium Fellow, and an EDGE
+        Consortium Scholar. At Brown, Shine founded and leads Amazon Web Services (AWS) at Brown and serves as
+        president of <a href="https://gerkariah.github.io/furm/" target="_blank" rel="noopener">PLME FURM</a> (First-Generation and Underrepresented in Research and Medicine).
+      </p>
+      <div class="hero-links">
+        <a class="btn" href="mailto:shine@brown.edu">Email</a>
+        <a class="btn" href="cv.pdf">Curriculum Vitae</a>
       </div>
-      </div>
-      <div class="col-md-6 offset-md-1 p-3">
-      <div class="text-content">
-        <h2><a href="http://localhost:8080">Frontend Development</a></h2>
-        <p class="subtitle">Frontend development focuses on the user interface (UI) and user experience (UX) of your website or web application. Using technologies like HTML, CSS, and JavaScript, I create visually appealing and responsive designs that ensure your site is accessible and engaging on all devices</p>
-        <div class="features-list">
-        
-          <div class="feature-item">
-            <div class="feature-icon"></div>
-            <div class="feature-text">Performance</div>
-          </div>
-          
-          <div class="feature-item">
-            <div class="feature-icon"></div>
-            <div class="feature-text">Blast Fast</div>
-          </div>
-          
-          <div class="feature-item">
-            <div class="feature-icon"></div>
-            <div class="feature-text">JAMSTACK Tech</div>
-          </div>
-          
-          <div class="feature-item">
-            <div class="feature-icon"></div>
-            <div class="feature-text">Modern Host</div>
-          </div>
-          
+    </div>
+  </div>
+</div>
+
+<!-- INTERESTS -->
+<!-- EDUCATION (left) + INTERESTS (right) split -->
+<section id="about-split">
+  <div class="container split">
+    <div id="education">
+      <h2>Education</h2>
+      <div class="rows">
+        <div>
+          <h3>B.S. in Engineering + Computational Chemistry &amp; Chemical Physics</h3>
+          <div class="org">Brown University</div>
+          <div class="meta">Program in Liberal Medical Education (PLME, BS/MD) &middot; Expected 2028</div>
+          <details class="cw">
+            <summary>Selected Coursework</summary>
+            <div class="cw-body">
+              <div class="cw-group">
+                <span class="cw-head">Engineering</span>
+                <p>Introduction to Engineering: Design; Engineering Statics and Dynamics; Electrical Circuits and Signals; Instrumentation Design; Linear System Analysis</p>
+              </div>
+              <div class="cw-group">
+                <span class="cw-head">Mathematics</span>
+                <p>Single Variable Calculus II; Multivariable Calculus; Applied Ordinary Differential Equations; Linear Algebra; Introduction to Probability and Statistics with Calculus; Logic</p>
+              </div>
+              <div class="cw-group">
+                <span class="cw-head">Computer Science &amp; Data</span>
+                <p>Computing Foundations: Data; Introduction to Computational Physics and Data Analysis (in progress); Math in Machine Learning (in progress)</p>
+              </div>
+              <div class="cw-group">
+                <span class="cw-head">Life Sciences</span>
+                <p>The Foundation of Living Systems; Genetics; Cell and Molecular Biology</p>
+              </div>
+              <div class="cw-group">
+                <span class="cw-head">Chemistry &amp; Physics</span>
+                <p>Equilibrium, Rate, and Structure; Organic Chemistry I; Physical and Quantum Chemistry (in progress); Electricity and Magnetism (in progress)</p>
+              </div>
+            </div>
+          </details>
         </div>
-        <div class="award">
-          <img src="/img/star.svg" alt="Frontend Development">
-          <p class="mt-3">Responsive Design: Ensuring your website adapts seamlessly to various screen sizes and devices.</p><p class="mt-3">Interactive Elements: Implementing features like animations, hover effects, and other interactive components to enhance user engagement.</p>
+        <div>
+          <h3>Dual Enrollment &amp; Honors Research</h3>
+          <div class="org">The University of Texas at Austin</div>
+          <div class="meta">Mathematics &amp; Computer Science &middot; 4.0/4.0 GPA</div>
+          <details class="cw">
+            <summary>Selected Coursework</summary>
+            <div class="cw-body">
+              <div class="cw-group">
+                <span class="cw-head">OnRamps Dual Enrollment (UT Austin credit)</span>
+                <p>Geoscience; Computer Science</p>
+              </div>
+              <div class="cw-group">
+                <span class="cw-head">High School Summer Research Academy</span>
+                <p>NSC 309: Advanced Research Specialization (Mathematics &amp; Computer Science); Research Methods &amp; Ethics Seminar</p>
+              </div>
+            </div>
+          </details>
         </div>
+        <div>
+          <h3>Biotechnical Engineering &amp; Biotechnology</h3>
+          <div class="org">Young Women's Leadership Academy at Arnold</div>
+          <div class="meta">Valedictorian &middot; 4.0/4.0 GPA &middot; ACT 36/36</div>
+          <details class="cw">
+            <summary>Selected Coursework</summary>
+            <div class="cw-body">
+              <p class="cw-note">STEM coursework.</p>
+              <div class="cw-group">
+                <span class="cw-head">Biosciences &amp; Biotechnology</span>
+                <p>Principles of Biosciences; Biotechnology I; Biotechnology II; Practicum in Biotechnology; Gifted &amp; Talented Biology; Advanced Biology; AP Biology</p>
+              </div>
+              <div class="cw-group">
+                <span class="cw-head">Chemistry &amp; Physics</span>
+                <p>Gifted &amp; Talented Chemistry; AP Physics 1; OnRamps Geoscience</p>
+              </div>
+              <div class="cw-group">
+                <span class="cw-head">Mathematics</span>
+                <p>Gifted &amp; Talented Algebra I; Gifted &amp; Talented Geometry; College Algebra; AP Calculus AB; AP Statistics</p>
+              </div>
+              <div class="cw-group">
+                <span class="cw-head">Computer Science &amp; Engineering</span>
+                <p>OnRamps Computer Science; Robotics I; Advanced Robotics for Automation</p>
+              </div>
+            </div>
+          </details>
         </div>
       </div>
     </div>
-  </section>
-
-  <section class="media-and-text image-right" id="sick-seats-section">
-    <div class="container media-and-text-container">
-      <div class="row">
-        <div class="col-md-5 p-1">
-      <div class="media-content">
-        <img src="/img/blast.jpg" alt="Backend Development">
+    <div id="featured">
+      <h2>Featured</h2>
+      <div class="feat-list">
+        <!-- Each item: optional thumbnail + outlet + title, links out. Newest first. -->
+        <a class="feat" href="#" target="_blank" rel="noopener">
+          <div class="feat-thumb" role="img" aria-label="Pile of round FURM Brown PLME buttons" style="background-image:url('photos/brown-FURM-buttons-on-table.jpeg')"></div>
+          <div class="feat-text">
+            <span class="feat-outlet">PLME Spotlight</span>
+            <span class="feat-title">Shine Gerkariah, Class of '28 / MD '32</span>
+          </div>
+        </a>
+        <a class="feat" href="#" target="_blank" rel="noopener">
+          <div class="feat-thumb" role="img" aria-label="Shine smiling outdoors in glasses and a floral patterned shirt" style="background-image:url('photos/high-school-senior-photoshoot-headshot-spring-2024.jpeg');background-position:center 22%"></div>
+          <div class="feat-text">
+            <span class="feat-outlet">Buoy at Brown</span>
+            <span class="feat-title">Embracing the multitudes within yourself</span>
+          </div>
+        </a>
+        <a class="feat" href="#" target="_blank" rel="noopener">
+          <div class="feat-thumb">IMG</div>
+          <div class="feat-text">
+            <span class="feat-outlet">Coca-Cola Scholars Foundation</span>
+            <span class="feat-title">Scholar Accolades</span>
+          </div>
+        </a>
       </div>
-      </div>
-      <div class="col-md-6 offset-md-1 p-3">
-      <div class="text-content">
-        <h2><a href="http://localhost:8080">Backend Development</a></h2>
-        <p class="subtitle">Backend development involves managing the server-side logic, database integration, and ensuring the smooth functioning of your web application. I utilize languages such as Python, Ruby on Rails, Node.js, and PHP to build robust and scalable backend solutions</p>
-        <div class="features-list">
+      <a class="feat-all" href="features.html">View all featured &rarr;</a>
+    </div>
+  </div>
+</section>
 
-          <div class="feature-item">
-            <div class="feature-icon"></div>
-            <div class="feature-text">Web App Security</div>
-          </div>
-          
-          <div class="feature-item">
-            <div class="feature-icon"></div>
-            <div class="feature-text">Database Management</div>
-          </div>
-          
-          <div class="feature-item">
-            <div class="feature-icon"></div>
-            <div class="feature-text">API Integration</div>
-          </div>
-          
-          <div class="feature-item">
-            <div class="feature-icon"></div>
-            <div class="feature-text">Server Configuration</div>
-          </div>
-          
-        </div>
-        <div class="award">
-          <img src="/img/github.svg" alt="Backend Development">
-          <p>Providing cybersecurity solutions to protect your website or web application from potential threats. This includes secure coding practices, regular security audits, and implementing security protocols to safeguard your data<br>Implementing DevOps practices to ensure the smooth operation of your web application. This includes continuous integration, continuous deployment (CI/CD), and monitoring to maintain high performance and reliability</p>
-        </div>
-        </div>
+<!-- RESEARCH FOCUS — flat columns, no emoji -->
+<section id="focus">
+  <div class="container">
+    <h2>Research Focus and Interests</h2>
+    <div class="focus">
+      <div class="focus-col">
+        <div class="k">Application</div>
+        <h3>Health &amp; Biosensing</h3>
+        <p>Human-Centered Medical Technology &amp; Diagnostics</p>
+      </div>
+      <div class="focus-col">
+        <div class="k">Abstraction</div>
+        <h3>Signals &amp; Software</h3>
+        <p>Signal Processing, ML Pipelines &amp; Data-Driven Modeling</p>
+      </div>
+      <div class="focus-col">
+        <div class="k">Hardware</div>
+        <h3>Sensors &amp; Systems</h3>
+        <p>Circuits, Instrumentation &amp; Embedded Measurement</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="media-and-text hero container-fluid">
-    <div class="container media-and-text-container mt-5">
-        <div class="row">
-            <div class="col-md-5 p-1">
-      <div class="media-content mt-5">
-        <img src="/img/multipurpose.png" alt="Establish a Strong Online Presence">
+<!-- EXPERIENCE (college-era + Amazon, from updated résumé) -->
+<section id="experience">
+  <div class="container">
+    <h2>Experience: College</h2>
+    <p class="lead" style="margin:-8px 0 18px">Filter by organization below; earlier work is under <a href="before-brown.html">Before Brown</a>.</p>
+    <div class="filters" id="expFilters">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="amazon">Amazon</button>
+      <button class="filter" data-filter="brown">Brown</button>
+      <button class="filter" data-filter="nasa">NASA</button>
+      <button class="filter" data-filter="vocel">VOCEL</button>
+    </div>
+
+    <div class="exp-grid" id="expGrid">
+      <article class="exp-card" data-org="brown" id="exp-reallmasic">
+        <span class="exp-badge">Brown University · ReaLLMASIC Lab</span>
+        <h3>Undergraduate Researcher: Biomedical Signal Processing &amp; Machine Learning</h3>
+        <div class="org">ReaLLMASIC Lab · Advised by Professor Mehdi Saligane</div>
+        <div class="meta">School of Engineering, Brown University · Aug 2026 – Present · Providence, RI</div>
+        <div class="exp-spec">
+          <div><span class="lbl">Skills Learned:</span> Signal Processing, Machine Learning, Multimodal Sensor Fusion, Bioinstrumentation Design</div>
+          <div><span class="lbl">Description:</span> Work on biomedical signal processing and machine learning for multimodal sensor fusion, using signal processing to support bioinstrumentation design.</div>
+        </div>
+      </article>
+      <article class="exp-card" data-org="amazon" id="exp-algorithms">
+        <span class="exp-badge">Amazon Lab126</span>
+        <h3>Hardware Development Engineer Intern — Sensor Algorithms Team</h3>
+        <div class="org">Amazon · Hardware Technology &amp; Architecture</div>
+        <div class="meta">June 2026 – Sep 2026 · Sunnyvale, CA</div>
+        <div class="exp-spec">
+          <div style="margin-bottom:12px">
+            <div><b>Project 1 — Optical sensor, consumer device.</b> Led data collection for an optical sensor in a consumer device, then developed a software finite state machine (FSM).</div>
+            <div style="margin-left:16px"><span class="lbl">Skills Learned:</span> Vendor Management, Signal Processing, Prototype Testing</div>
+            <div style="margin-left:16px"><span class="lbl">Additional Info:</span> Flagged slight variations across prototype builds. AI-assisted programming tools used.</div>
+          </div>
+          <div>
+            <div><b>Project 2 — Predictive modeling.</b> Built machine learning (ML) pipelines to process electroencephalography (EEG) and pupillometry data for a predictive-modeling project.</div>
+            <div style="margin-left:16px"><span class="lbl">Skills Learned:</span> Machine Learning, Signal Processing, Technical Writing &amp; Documentation</div>
+            <div style="margin-left:16px"><span class="lbl">Additional Info:</span> AI-assisted programming tools used.</div>
+          </div>
+        </div>
+      </article>
+      <article class="exp-card" data-org="brown">
+        <span class="exp-badge">Brown University</span>
+        <h3>Gender &amp; Sexuality Peer Counselor (GSPC)</h3>
+        <div class="org">Sarah Doyle Center for Women and Gender · Brown University</div>
+        <div class="meta">Sep 2025 – Present · Providence, RI</div>
+        <div class="exp-spec">
+          <div><span class="lbl">Skills Learned:</span> Peer Counseling, Empathetic Listening, Crisis Response, Resource Referral, Event Facilitation</div>
+          <div><span class="lbl">Additional Info:</span> Provide peer counseling and resource guidance for students exploring gender identity and sexuality, and host community events fostering inclusion and well-being.</div>
+        </div>
+      </article>
+      <article class="exp-card" data-org="brown">
+        <span class="exp-badge">Brown University</span>
+        <h3>Undergraduate Teaching Assistant — BIOL 0200: The Foundation of Living Systems</h3>
+        <div class="org">Department of Biology / Multidisciplinary Teaching Labs · Brown University</div>
+        <div class="meta">Sep 2026 – Present · Providence, RI</div>
+        <div class="exp-spec">
+          <div><span class="lbl">Hardware &amp; Equipment Worked With:</span> Pipettes, Micropipettes, Microscopes, Hot Plates, and Standard Wet-Lab Instrumentation</div>
+          <div><span class="lbl">Skills Learned:</span> Teaching, Experimental Design, Data Analysis, Lab Operations</div>
+          <div><span class="lbl">Additional Info:</span> Support instruction and facilitate weekly lab sessions and office hours for an introductory biology course spanning molecular, cellular, and systems-level concepts.</div>
+        </div>
+      </article>
+      <article class="exp-card" data-org="brown">
+        <span class="exp-badge">Brown University</span>
+        <h3>Student Accessibility Services (SAS) Mentor</h3>
+        <div class="org">Student Accessibility Services · Brown University</div>
+        <div class="meta">Sep 2025 – Jun 2026 · Providence, RI</div>
+        <div class="exp-spec">
+          <div><span class="lbl">Skills Learned:</span> Mentorship, Resource Navigation, Relationship-Building, Community-Building</div>
+          <div><span class="lbl">Additional Info:</span> Supported students with disabilities through their transition to college, meeting regularly with mentees and fostering belonging through social events and study sessions.</div>
+        </div>
+      </article>
+      <article class="exp-card" data-org="vocel">
+        <span class="exp-badge">VOCEL</span>
+        <h3>AI Governance &amp; Risk Intern</h3>
+        <div class="org">VOCEL</div>
+        <div class="meta">Jan 2026 · Internship</div>
+        <div class="exp-spec">
+          <div><span class="lbl">Skills Learned:</span> AI Governance Research, Literature Review, Presenting to Committees</div>
+          <div><span class="lbl">Additional Info:</span> Researched AI governance in nonprofit and education systems and presented findings to an AI committee.</div>
+        </div>
+      </article>
+      <article class="exp-card" data-org="nasa">
+        <span class="exp-badge">NASA · L'SPACE</span>
+        <h3>Product Design Engineer (Research Assistant)</h3>
+        <div class="org">NASA — L'SPACE (Team 19, TX06: Human Health, Life Support &amp; Habitation)</div>
+        <div class="meta">Aug 2025 – Dec 2025</div>
+        <div class="exp-spec">
+          <div><span class="lbl">Skills Learned:</span> Technical Design Proposals, Engineering Documentation, Design Pitching &amp; Presentation</div>
+          <div><span class="lbl">Additional Info:</span> Drafted technical design proposals for a mission concept on the mechanical engineering team, and pitched the design to reviewers and stakeholders.</div>
+        </div>
+      </article>
+      <article class="exp-card" data-org="amazon" id="exp-hardware">
+        <span class="exp-badge">Amazon Lab126</span>
+        <h3>Hardware Development Engineer Intern — Sensor Hardware Team</h3>
+        <div class="org">Amazon · Hardware Technology &amp; Architecture</div>
+        <div class="meta">May 2025 – Sep 2025 · Sunnyvale, CA</div>
+        <div class="exp-spec">
+          <div>Led data collection for electromyography (EMG), and executed signal analysis on the impact of physiological variance on signal clarity (statistics-based; no machine learning that year).</div>
+          <div><span class="lbl">Languages Used:</span> Python</div>
+          <div><span class="lbl">Skills Learned:</span> Signal Analysis, Statistics, Vendor Management, Cross-Team Communication</div>
+          <div><span class="lbl">Additional Info:</span> AI-assisted programming tools used.</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <h2>Projects</h2>
+    <div class="projects">
+      <div class="project">
+        <span class="ptag">Signal Processing &middot; Machine Learning</span>
+        <h3>Multimodal Sensor Fusion for Biomedical Signals</h3>
+        <div class="affil"><a href="#exp-reallmasic">Brown University &middot; ReaLLMASIC Lab &rarr;</a></div>
+        <p>Biomedical signal processing and machine learning that combine multiple sensor streams, using signal processing to support bioinstrumentation design.</p>
+        <div class="stack"><span>Signal Processing</span><span>Machine Learning</span><span>Sensor Fusion</span><span>Bioinstrumentation</span></div>
       </div>
+      <div class="project">
+        <span class="ptag">Signal Processing &middot; Machine Learning</span>
+        <h3>ML Pipelines for Predictive Modeling</h3>
+        <div class="affil"><a href="#exp-algorithms">Amazon Lab126 &middot; Sensor Algorithms Team &rarr;</a></div>
+        <p>Built machine-learning pipelines to process EEG and pupillometry data for a predictive-modeling project (one of two projects that summer). AI-assisted programming tools used.</p>
+        <div class="stack"><span>Python</span><span>Signal Processing</span><span>Machine Learning</span></div>
       </div>
-     <div class="col-md-6 offset-md-1 p-3 p-md-5">
-      <div class="text-content">
-        <h2>Establish a Strong Online Presence</h2>
-        <p>A well-designed website or web application is essential for establishing a strong online presence. My services help you create a platform that reflects your brand and engages your audience effectively.</p>
-        <div class="award">
-            <img src="/img/decapcms.png" alt="">
-          <p>
-          I stay updated with the latest industry trends and technologies, ensuring that your digital project incorporates cutting-edge features and remains competitive in the market<br>By focusing on UI/UX design and responsive web development, I ensure that your website provides an excellent user experience, leading to higher engagement and conversion rates.</p>
+      <div class="project">
+        <span class="ptag">Hardware &middot; Biosensing</span>
+        <h3>Electromyography (EMG) Sensor Instrumentation</h3>
+        <div class="affil"><a href="#exp-hardware">Amazon Lab126 &middot; Sensor Hardware Team &rarr;</a></div>
+        <p>Led EMG data collection and analyzed the impact of physiological variance on signal clarity using statistics (no ML) on the Sensor Hardware team at Amazon Lab126. AI-assisted programming tools used.</p>
+        <div class="stack"><span>EMG</span><span>Signal Analysis</span><span>Statistics</span></div>
+      </div>
+      <div class="project">
+        <span class="ptag">Embedded &middot; Radio Frequency</span>
+        <h3>Doppler &amp; Range Radar</h3>
+        <div class="affil"><a href="before-brown.html">MIT Lincoln Laboratory &rarr;</a></div>
+        <p>Built Doppler and range radar systems to run experiments with electromagnetic frequencies; presented findings at MIT Lincoln Laboratory.</p>
+        <div class="stack"><span>Radar</span><span>Radio Frequency</span><span>Signal Analysis</span></div>
+      </div>
+      <div class="project">
+        <span class="ptag">Quantum &middot; Simulation</span>
+        <h3>Quantum Algorithms &amp; Circuits</h3>
+        <div class="affil"><a href="before-brown.html">MIT MITES &rarr;</a></div>
+        <p>Studied quantum algorithms (Deutsch&ndash;Jozsa) and implemented quantum circuits using IBM Quantum's Qiskit framework through MIT MITES (Minority Introduction to Engineering &amp; Science).</p>
+        <div class="stack"><span>Qiskit</span><span>Quantum</span><span>Linear Algebra</span></div>
+      </div>
+      <div class="project">
+        <span class="ptag">Computational Chemistry</span>
+        <h3>Molecular Structure Simulation</h3>
+        <div class="affil"><a href="before-brown.html">The University of Texas at Austin &rarr;</a></div>
+        <p>Configured and executed classical Molecular Dynamics (MD) simulations using Lennard-Jones potentials to study non-bonded atomic interactions. Analyzed the structural stability, geometry optimization, and thermodynamic properties of relaxed molecular clusters.</p>
+        <div class="stack"><span>Computational Chemistry</span><span>Lennard-Jones</span><span>Simulation</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS (replaces Talks) -->
+<!-- PUBLICATIONS & PRESENTATIONS -->
+<section id="publications">
+  <div class="container">
+    <h2>Publications &amp; Presentations</h2>
+
+    <div class="pub-list">
+      <div class="pub">
+        <div class="pub-tag">Publication</div>
+        <p class="pub-cite"><!-- TODO: paste real citation --> Publication details coming soon &mdash; peer-reviewed paper.</p>
+      </div>
+    </div>
+
+    <h3 class="sub">Posters</h3>
+    <div class="carousel" id="posterCarousel">
+      <div class="poster">
+        <div class="thumb">Poster PDF &mdash; coming soon</div>
+        <div class="pbody"><h4>Pharmacogenetics &amp; Health Equity</h4><p>MIT MITES &middot; peer-reviewed research</p></div>
+      </div>
+      <div class="poster">
+        <div class="thumb">Poster PDF &mdash; coming soon</div>
+        <div class="pbody"><h4>Borlaug Scholar Research</h4><p>World Food Prize Foundation</p></div>
+      </div>
+      <div class="poster">
+        <div class="thumb">Poster PDF &mdash; coming soon</div>
+        <div class="pbody"><h4>Urban Ecosystems Field Study</h4><p>The University of Texas at Austin</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLES -->
+<section id="articles">
+  <div class="container">
+    <h2>Articles</h2>
+    <div class="article-list">
+      <a class="article" href="https://builder.aws.com/content/3CuxWNmoEbGUE0lkIGvsQve5KhO/the-study-break-that-gave-me-direction-again" target="_blank" rel="noopener">
+        <h4>The Study Break That Gave Me Direction Again</h4>
+        <p>AWS Builder Center &middot; reflective essay</p>
+      </a>
+      <a class="article" href="https://builder.aws.com" target="_blank" rel="noopener">
+        <h4>AWS Student Builder Campus Leader &mdash; Week 1 at Brown</h4>
+        <p>AWS Builder Center &middot; reflection</p>
+      </a>
+    </div>
+    <p class="lead" style="margin-top:14px">Writing as an AWS Student Builder Ambassador &mdash; more added over time.</p>
+  </div>
+</section>
+
+<!-- HONORS -->
+<section id="honors">
+  <div class="container">
+    <h2>Honors &amp; Fellowships</h2>
+    <div class="honors">
+      <details class="honor"><div class="yr">2027 Cohort &middot; Aug 2026 &ndash; Present</div>
+        <summary>Obama-Chesky Voyager Scholar <span class="more">more</span></summary>
+        <dl>
+          <dt>Field</dt><dd>Public Service</dd>
+          <dt>Selectivity</dt><dd>1 of 100 College Juniors Selected Nationwide</dd>
+          <dt>Awarded By</dt><dd>The Obama Foundation (with Airbnb co-founder Brian Chesky)</dd>
+          <dt>Award</dt><dd>Up to $25,000/year in aid for junior &amp; senior years; a $10,000 Summer Voyage stipend (Summer 2027) with Airbnb housing; and a $2,000 annual travel credit for 10 years after graduation</dd>
+        </dl>
+      </details>
+      <details class="honor"><div class="yr">Aug 2026 &ndash; Present</div>
+        <summary>Millennium Fellow <span class="more">more</span></summary>
+        <dl>
+          <dt>Field</dt><dd>Social Impact &amp; the United Nations Sustainable Development Goals</dd>
+          <dt>Selectivity</dt><dd>Selected from ~5% of applying campuses worldwide</dd>
+          <dt>Awarded By</dt><dd>United Nations Academic Impact &amp; the Millennium Campus Network</dd>
+          <!-- TODO: confirm your specific track (e.g. a specific SDG) -->
+        </dl>
+      </details>
+      <details class="honor"><div class="yr">Jan 2025 &ndash; Present</div>
+        <summary>EDGE Consortium Scholar <span class="more">more</span></summary>
+        <dl>
+          <dt>Field</dt><dd>Semiconductors &amp; Engineering</dd>
+          <dt>Program</dt><dd>Education for Diversification and Growth in Engineering</dd>
+          <dt>Context</dt><dd>National workforce initiative launched under the CHIPS and Science Act</dd>
+        </dl>
+      </details>
+      <details class="honor"><div class="yr">2025&ndash;2026</div>
+        <summary>Amazon Future Engineer Scholar Ambassador <span class="more">more</span></summary>
+        <dl>
+          <dt>Field</dt><dd>Computer Science &amp; Engineering</dd>
+          <dt>Role</dt><dd>Selected to mentor incoming Amazon Future Engineer scholars</dd>
+        </dl>
+      </details>
+      <details class="honor"><div class="yr">2024</div>
+        <summary>Amazon Future Engineer Scholar <span class="more">more</span></summary>
+        <dl>
+          <dt>Field</dt><dd>Computer Science &amp; Engineering</dd>
+          <dt>Selectivity</dt><dd>1 of ~400 U.S. Students Selected Annually</dd>
+          <dt>Award</dt><dd>$40,000 in Tuition Support</dd>
+          <dt>Includes</dt><dd>An Amazon internship</dd>
+        </dl>
+      </details>
+      <details class="honor"><div class="yr">2024</div>
+        <summary>Coca-Cola Scholar <span class="more">more</span></summary>
+        <dl>
+          <dt>Field</dt><dd>Leadership &amp; Service</dd>
+          <dt>Selectivity</dt><dd>1 of 150 Selected from 200,000+ Applicants</dd>
+          <dt>Acceptance Rate</dt><dd>Under 0.1%</dd>
+          <dt>Award</dt><dd>$20,000</dd>
+        </dl>
+      </details>
+      <details class="honor"><div class="yr">2024</div>
+        <summary>James W. McLamore Whopper Scholarship <span class="more">more</span></summary>
+        <dl>
+          <dt>Field</dt><dd>Academic &amp; Leadership Merit</dd>
+          <dt>Selectivity</dt><dd>1 of 3 Recipients Across North America</dd>
+          <dt>Award</dt><dd>$60,000</dd>
+        </dl>
+      </details>
+      <details class="honor"><div class="yr">Summer 2024</div>
+        <summary>Summer Transition to Engineering Program (STEP) Scholar <span class="more">more</span></summary>
+        <dl>
+          <dt>Field</dt><dd>Engineering</dd>
+          <dt>Program</dt><dd>Brown University School of Engineering pre-orientation program (small cohort of ~27 students)</dd>
+          <dt>Award</dt><dd>$1,000</dd>
+        </dl>
+      </details>
+      <details class="honor"><div class="yr">Summer 2024</div>
+        <summary>Mosaic+ Scholar <span class="more">more</span></summary>
+        <dl>
+          <dt>Field</dt><dd>Computer Science</dd>
+          <dt>Program</dt><dd>Brown University pre-orientation program for diversity in computer science</dd>
+        </dl>
+      </details>
+      <details class="honor"><div class="yr">Summer 2024</div>
+        <summary>Third World Transition Program <span class="more">more</span></summary>
+        <dl>
+          <dt>Program</dt><dd>Brown University pre-orientation program for students of color</dd>
+          <dt>Focus</dt><dd>Community-building and dialogue on identity, belonging, and navigating college as a student of color</dd>
+        </dl>
+      </details>
+      <details class="honor"><div class="yr">2021</div>
+        <summary>Borlaug Scholar &amp; Cultural Impact Award <span class="more">more</span></summary>
+        <dl>
+          <dt>Field</dt><dd>Food Security &amp; Research</dd>
+          <dt>Awarded By</dt><dd>World Food Prize Foundation</dd>
+          <dt>Award</dt><dd>$1,000</dd>
+        </dl>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- AFFILIATIONS & ORGANIZATIONS -->
+<section id="organizations">
+  <div class="container">
+    <h2>Affiliations &amp; Organizations</h2>
+    <div class="rows">
+      <div>
+        <h3>President</h3>
+        <div class="org">FURM &mdash; First-Generation Underrepresented in Research &amp; Medicine &middot; Brown PLME</div>
+        <div class="meta">2025 &ndash; Present</div>
+        <p>Lead a student organization within Brown's Program in Liberal Medical Education dedicated to community, mentorship, and equity in healthcare. Guide the organization's programming &mdash; a mentor/mentee program (CubCare), an honest med-school panel, and community events &mdash; and designed and launched its website and digital presence.
+        <br><a href="https://gerkariah.github.io/furm/" target="_blank" rel="noopener">Website &rarr;</a> &nbsp;&middot;&nbsp; <a href="https://gerkariah.github.io/furm/linktree.html" target="_blank" rel="noopener">All links &rarr;</a></p>
+      </div>
+      <div>
+        <h3>Child Health Advocacy Program (CHAP)</h3>
+        <div class="org">Program in Liberal Medical Education &middot; Brown University</div>
+        <div class="meta">Jan 2025 &ndash; Present</div>
+        <p>Student-led initiative partnering with local elementary schools to deliver health education on nutrition, hygiene, mental health, and safety.</p>
+      </div>
+      <div>
+        <h3>Outreach Officer</h3>
+        <div class="org">The Perry Initiative</div>
+        <div class="meta">Aug 2024 &ndash; Present</div>
+        <p>Mentoring high school students in orthopaedic surgery and engineering through hands-on outreach programming.</p>
+      </div>
+      <div>
+        <h3>Guest Student Instructor</h3>
+        <div class="org">Oxford Online Maths Club &middot; University of Oxford Mathematical Institute</div>
+        <div class="meta">May 2025 &ndash; Present</div>
+        <p>Answer live audience questions on advanced topics &mdash; graph theory, number theory, topology, and algorithm complexity &mdash; during weekly livestreams.</p>
+      </div>
+      <div>
+        <h3>Member</h3>
+        <div class="org">National Society of Black Engineers &middot; Brown University</div>
+        <div class="meta">2024 &ndash; Present</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECENT & UPCOMING EVENTS (date + timezone aware, auto-sorted) -->
+<section id="events">
+  <div class="container">
+    <h2>Recent &amp; Upcoming Events</h2>
+    <div class="events" id="upcomingEvents"></div>
+    <p class="lead" id="noUpcoming" style="display:none">No upcoming events right now &mdash; check back soon.</p>
+
+    <h3 class="sub" id="pastHeading" style="display:none">Past Events</h3>
+    <div class="events" id="pastEvents"></div>
+  </div>
+</section>
+
+<!-- BEFORE BROWN — flat link row -->
+<section id="before">
+  <div class="container">
+    <h2>Before Brown</h2>
+    <div class="before-row">
+      <p>Earlier research, outreach, and leadership from high school and pre-college years.</p>
+      <a href="before-brown.html">View earlier work &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO TIMELINE -->
+<!-- CONTACT + PHOTO TIMELINE (side by side, very bottom) -->
+<section id="contact" style="border-bottom:none">
+  <div class="container bottom-split">
+    <div class="bottom-contact">
+      <h2>Contact</h2>
+      <p class="contact-line">Email: <a href="mailto:shine@brown.edu">shine@brown.edu</a></p>
+      <p style="margin-top:12px"><button class="btn" id="openContact" style="cursor:pointer">Message me</button></p>
+    </div>
+    <div class="bottom-gallery" id="gallery">
+      <!-- drifting strip; pauses on hover; stays within content margins -->
+      <div class="gallery-strip" id="galleryStrip">
+      <!-- ADD PHOTOS HERE. Duplicate a .gcard block. img auto-scales the card. -->
+      <div class="gcard">
+        <div class="gcard-inner">
+          <div class="gcard-front"><img src="photos/brown-lgbtq-center-stonewall-house-end-of-fall-2026.jpeg" alt="Three people smiling together in a kitchen, one holding a large plush chicken" width="480" height="360" loading="lazy"></div>
+          <div class="gcard-back"><p>End of fall 2026 at Stonewall House, home of Brown's LGBTQ+ Center.</p></div>
+        </div>
+      </div>
+      <div class="gcard">
+        <div class="gcard-inner">
+          <div class="gcard-front"><img src="photos/brown-FURM-buttons-on-table.jpeg" alt="A pile of round FURM Brown PLME buttons on a table" width="768" height="1024" loading="lazy"></div>
+          <div class="gcard-back"><p>Buttons I made for FURM, the First-Generation Underrepresented in Research &amp; Medicine group at Brown PLME.</p></div>
+        </div>
+      </div>
+      <div class="gcard">
+        <div class="gcard-inner">
+          <div class="gcard-front"><img src="photos/brown-ReaLLMASIC-Lab-beginning-of-fall-2026-shine-soldering-chip.jpeg" alt="Shine soldering a small circuit board at a lab bench" width="1086" height="724" loading="lazy"></div>
+          <div class="gcard-back"><p>Soldering a circuit board at the ReaLLMASIC Lab, beginning of fall 2026.</p></div>
+        </div>
+      </div>
+      <div class="gcard">
+        <div class="gcard-inner">
+          <div class="gcard-front"><img src="photos/brown-ReaLLMASIC-Lab-beginning-of-fall-2026.jpeg" alt="The ReaLLMASIC Lab group standing together around a table" width="1086" height="724" loading="lazy"></div>
+          <div class="gcard-back"><p>The ReaLLMASIC Lab group, beginning of fall 2026.</p></div>
+        </div>
+      </div>
+      <div class="gcard">
+        <div class="gcard-inner">
+          <div class="gcard-front"><img src="photos/brown-lgbtq-center-stonewall-house-beginning-of-fall-2026.jpeg" alt="Two people smiling together outside a red brick building on a sunny day" width="768" height="1024" loading="lazy"></div>
+          <div class="gcard-back"><p>Beginning of fall 2026 at Stonewall House (LGBTQ+ Center).</p></div>
+        </div>
+      </div>
+      <div class="gcard">
+        <div class="gcard-inner">
+          <div class="gcard-front"><img src="photos/amazon-edge-tech-interns-summer-2026.jpeg" alt="A group of Amazon interns posing in a break room, some standing and some kneeling" width="768" height="1024" loading="lazy"></div>
+          <div class="gcard-back"><p>Amazon EDGE tech interns, summer 2026.</p></div>
+        </div>
+      </div>
+      <div class="gcard">
+        <div class="gcard-inner">
+          <div class="gcard-front"><img src="photos/amazon-last-day-internship-summer-2026.jpeg" alt="Shine smiling in headphones and an Amazon lanyard" width="768" height="1024" loading="lazy"></div>
+          <div class="gcard-back"><p>Last day of my Amazon internship, summer 2026.</p></div>
+        </div>
+      </div>
+      <div class="gcard">
+        <div class="gcard-inner">
+          <div class="gcard-front"><img src="photos/texas-high-school-mentors-and-advisors-summer-2026.jpeg" alt="Shine with five high school mentors and advisors outside a brick building in Texas" width="1106" height="710" loading="lazy"></div>
+          <div class="gcard-back"><p>Mentors and advisors from high school, Texas, summer 2026.</p></div>
+        </div>
+      </div>
+      <div class="gcard">
+        <div class="gcard-inner">
+          <div class="gcard-front"><img src="photos/texas-summer-2026-dr-kevin-robedee.jpeg" alt="Shine with Dr. Kevin Robedee outside a brick building" width="768" height="1024" loading="lazy"></div>
+          <div class="gcard-back"><p>With Dr. Kevin Robedee in Texas, summer 2026.</p></div>
+        </div>
+      </div>
+      <div class="gcard">
+        <div class="gcard-inner">
+          <div class="gcard-front"><img src="photos/vashti-goss-mechE-2029-PVAMU-auris-vega-mechE-vanderbilt-2028-shine-electrical-engineering-2028.jpeg" alt="Three students taking a selfie in front of a grocery store cheese cooler" width="768" height="1024" loading="lazy"></div>
+          <div class="gcard-back"><p>With Vashti Goss (mechanical engineering, PVAMU, 2029) and Auris Vega (mechanical engineering, Vanderbilt, 2028), summer 2026.</p></div>
+        </div>
+      </div>
+      <div class="gcard">
+        <div class="gcard-inner">
+          <div class="gcard-front"><img src="photos/pride-and-aging-ri-spring-2026.jpeg" alt="Four people smiling in front of a large tropical leaf mural" width="1024" height="768" loading="lazy"></div>
+          <div class="gcard-back"><p>Pride and Aging RI, spring 2026.</p></div>
+        </div>
+      </div>
+      <div class="gcard">
+        <div class="gcard-inner">
+          <div class="gcard-front"><img src="photos/brown-photoshoot-dr-caitlin-oneill-director-of-lgbtq-center-and-keren-dial-brown-risd.jpeg" alt="Three people posing on a staircase, one standing behind two seated in white t-shirts" width="768" height="1024" loading="lazy"></div>
+          <div class="gcard-back"><p>Photoshoot with Dr. Caitlin O'Neill, Director of the LGBTQ+ Center, and Keren Dial (Brown/RISD).</p></div>
+        </div>
+      </div>
+      <div class="gcard">
+        <div class="gcard-inner">
+          <div class="gcard-front"><img src="photos/brown-spring-2026-end-of-year-senior-night-lgbtq-center-and-sarah-doyle.jpeg" alt="Two people smiling with their arms around each other in a formal room" width="1024" height="768" loading="lazy"></div>
+          <div class="gcard-back"><p>End-of-year senior night for the LGBTQ+ Center and Sarah Doyle Center, spring 2026.</p></div>
+        </div>
+      </div>
+      <div class="gcard">
+        <div class="gcard-inner">
+          <div class="gcard-front"><img src="photos/gay-gayns-lgbtq%20-center-spring-2026.jpeg" alt="A large group posing playfully in front of a screen at the LGBTQ+ Center" width="1024" height="768" loading="lazy"></div>
+          <div class="gcard-back"><p>Gay Gayns at the LGBTQ+ Center, spring 2026.</p></div>
+        </div>
+      </div>
+      <div class="gcard">
+        <div class="gcard-inner">
+          <div class="gcard-front"><img src="photos/brown-black-student-brunch-sponsored-by-the-league-of-united-black-women-at-brown-spring-2026.jpeg" alt="Four people in formal outfits smiling together in a large hall" width="1179" height="1560" loading="lazy"></div>
+          <div class="gcard-back"><p>Black student brunch sponsored by the League of United Black Women at Brown, spring 2026.</p></div>
+        </div>
+      </div>
+      <div class="gcard">
+        <div class="gcard-inner">
+          <div class="gcard-front"><img src="photos/brown-black-student-brunch-spring-2026.jpeg" alt="Two people smiling under a balloon arch of pink, purple and gold balloons" width="1024" height="768" loading="lazy"></div>
+          <div class="gcard-back"><p>Black student brunch, spring 2026.</p></div>
+        </div>
+      </div>
+      <div class="gcard">
+        <div class="gcard-inner">
+          <div class="gcard-front"><img src="photos/high-school-senior-photoshoot-headshot-spring-2024.jpeg" alt="Shine smiling outdoors in glasses and a floral patterned shirt" width="725" height="1086" loading="lazy"></div>
+          <div class="gcard-back"><p>High school senior photoshoot, spring 2024.</p></div>
+        </div>
+      </div>
+      <div class="gcard">
+        <div class="gcard-inner">
+          <div class="gcard-front"><img src="photos/main-black-headshot.jpeg" alt="Shine smiling in glasses and a dark suit against a black background" width="800" height="800" loading="lazy"></div>
+          <div class="gcard-back"><p>Headshot.</p></div>
         </div>
       </div>
       </div>
     </div>
-    </div>
-  </section>
+  </div>
+</section>
 
-  <section class="media-and-text image-right" id="feature-section">
-    <div class="container media-and-text-container">
-        <div class="row">
-            <div class="col-md-6 p-1">
-      <div class="media-content">
-        <img src="/img/fast.jpg" alt="Our Projects">
-      </div>
-      </div>
-      <div class="col-md-6 p-3">
-      <div class="text-content p-3">
-        <h2><a href="http://localhost:8080">Our Projects</a></h2>
-        <p>Here are some of our client projects from all over the world, now is the time for you to join our clients and achieve success for your business.</p>
-        <p><a href="/projects/" class="btn">Explore Our Projects</a></p>
-      </div>
-      </div>
-    </div>
-  </section>
-
-<div class="certificate-section container-fluid">
-<div class="container">
-<div class="p-3 p-md-5"></div>
-<div class="row mb-3 mt-3 p-3">
-<div class="col-md-5 p-1">
-<div class="media-content">
-<img alt="About Me" width="100%" height="100% "
-src="/img/about.png"/>
-</div>
-</div>
-<div class="col-md-6 p-3 offset-md-1">
-<div class="text-content">
-<h3 class="section1_header mb-3">
-About Me
-</h3>
-<p class="section1_text">
-With a deep understanding of the latest web technologies, trends, and best practices, I bring a wealth of expertise to your project. Whether it&#39;s frontend, backend, or full stack development, I am well-versed in the intricacies of web development
-</p>
-<p><a href="/contact/" class="btn">Contact Me</a></p>
-</div>
+<!-- CONTACT MODAL -->
+<div class="modal-overlay" id="contactModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="closeContact" aria-label="Close">&times;</button>
+    <h3 id="modalTitle">Message me</h3>
+    <p class="modal-sub">This opens your email app with the message ready to send.</p>
+    <form id="contactForm">
+      <label>Your name<input type="text" id="cName" required></label>
+      <label>Your email<input type="email" id="cEmail" required></label>
+      <label>Message<textarea id="cMsg" rows="4" required></textarea></label>
+      <button type="submit" class="btn modal-send">Open in email</button>
+    </form>
+  </div>
 </div>
 
-</div>
-</div>
-<div class="p-3 p-md-5"></div>
-</div>
-<div class="container-fluid grid-containers hero">
-<div class="container">
-<div class="row mb-5 mb-5 p-3">
-<div class="col-md-5 p-3 p-md-5 mt-5">
-<img class="img-fluid img-step" alt="Hire Me Now" width="100%" height="100% "
-src="/img/headlesscms.png"/>
-</div>
-<div class="col-md-7 p-3 p-md-5 text-start">
-<div class="text-content text-start">
-<h3 class="section1_header mt-5 mb-5 text-white">
-Hire Me Now
-</h3>
-<p class="section1_text text-white">
-3 easy steps to get started.
-</p>
-</div>
-<div class="row text-start">
-<div class="col-md-12 p-1 chat_text">
-<p> <img class="chat-icon me-3" alt="Consultation your projects." src="/img/list.svg"/> Step 1 : Consultation your projects.</p>
-</div>
-<div class="col-md-8  col-11 offset-1 offset-md-3 p-1 chat_text">
-<div class="row">
-<div class="col-md-2 col-2">
-<img class="chat-icon" alt="Select My Package Services." src="/img/list.svg"/>
-</div>
-<div class="col-md-9 offset-1 col-9 text-start">
-<p> Step 2: Select My Package Services.</p>
-</div>
-</div>
-</div>
-<div class="col-md-6 col-10 offset-2  offset-md-6 p-1 chat_text text-start">
-<div class="row">
-<div class="col-md-2 col-2">
-<img class="chat-icon" alt="Let me work on your projects." src="/img/list.svg"/>
-</div>
-<div class="col-md-9 offset-1 col-9">
-<p> Step 3: Let me work on your projects.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="container">
-<div class="p-3 p-md-3"></div>
-<div class="row">
-<div class="col-md-8 mx-auto p-3 p-md-5 text-center">
-<h3>Blogs Update</h3>
-<p class=" mt-5 col-md-8 mx-auto">My scribbles are implied in my blog article.</p>
-</div>
-</div>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/><script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-element-bundle.min.js"></script>
-<div class="mb-5 desktop">
-<swiper-container class="mySwiper" pagination="true" pagination-clickable="true" slides-per-view="3" space-between="60" free-mode="true"
-style="--swiper-pagination-color: #d67460;">
-
-<swiper-slide class="mb-3  text-start">
-<div>
-
-<a href="/blog/my-blog-post5/" title="My Blog Post 5" title="My Blog Post 5">
-<img class="img-posting" alt="My Blog Post 5" src="/img/post5.jpg"/>
-</a>
-
-<div>
-<h3 class="blog-list-title mt-3"><a href="/blog/my-blog-post5/" title="My Blog Post 5">My Blog Post 5</a></h3>
-<p class="blog-list-article ">This is from my blog post 5 description lorep ipsum dolor siamet amet jabang bayi lanang wedok lorep ipsum dolor siamet amet jabang bayi lanang wedok</p>
-</div>
-</div>
-</swiper-slide>
-
-<swiper-slide class="mb-3  text-start">
-<div>
-
-<a href="/blog/my-blog-post4/" title="My Blog Post 4" title="My Blog Post 4">
-<img class="img-posting" alt="My Blog Post 4" src="/img/post4.jpg"/>
-</a>
-
-<div>
-<h3 class="blog-list-title mt-3"><a href="/blog/my-blog-post4/" title="My Blog Post 4">My Blog Post 4</a></h3>
-<p class="blog-list-article ">This is from my blog post 4 description lorep ipsum dolor siamet amet jabang bayi lanang wedok lorep ipsum dolor siamet amet jabang bayi lanang wedok</p>
-</div>
-</div>
-</swiper-slide>
-
-<swiper-slide class="mb-3  text-start">
-<div>
-
-<a href="/blog/my-blog-post3/" title="My Blog Post 3" title="My Blog Post 3">
-<img class="img-posting" alt="My Blog Post 3" src="/img/post3.jpg"/>
-</a>
-
-<div>
-<h3 class="blog-list-title mt-3"><a href="/blog/my-blog-post3/" title="My Blog Post 3">My Blog Post 3</a></h3>
-<p class="blog-list-article ">This is from my blog post 3 description lorep ipsum dolor siamet amet jabang bayi lanang wedok lorep ipsum dolor siamet amet jabang bayi lanang wedok</p>
-</div>
-</div>
-</swiper-slide>
-
-<swiper-slide class="mb-3  text-start">
-<div>
-
-<a href="/blog/my-blog-post2/" title="My Blog Post 2" title="My Blog Post 2">
-<img class="img-posting" alt="My Blog Post 2" src="/img/post2.jpg"/>
-</a>
-
-<div>
-<h3 class="blog-list-title mt-3"><a href="/blog/my-blog-post2/" title="My Blog Post 2">My Blog Post 2</a></h3>
-<p class="blog-list-article ">This is from my blog post 2 description lorep ipsum dolor siamet amet jabang bayi lanang wedok lorep ipsum dolor siamet amet jabang bayi lanang wedok</p>
-</div>
-</div>
-</swiper-slide>
-
-<swiper-slide class="mb-3  text-start">
-<div>
-
-<a href="/blog/my-blog-post1/" title="My Blog Post 1" title="My Blog Post 1">
-<img class="img-posting" alt="My Blog Post 1" src="/img/post1.jpg"/>
-</a>
-
-<div>
-<h3 class="blog-list-title mt-3"><a href="/blog/my-blog-post1/" title="My Blog Post 1">My Blog Post 1</a></h3>
-<p class="blog-list-article ">This is from my blog post 1 description lorep ipsum dolor siamet amet jabang bayi lanang wedok lorep ipsum dolor siamet amet jabang bayi lanang wedok</p>
-</div>
-</div>
-</swiper-slide>
-
-</swiper-container>
+<!-- BROWN BANNER -->
+<div class="brown-banner-wrap">
+  <div class="container">
+    <img class="brown-banner" src="photos/brown-horizontal-banner.jpeg" alt="Brown University pennants raised in front of the ornate Van Wickle Gates under a blue sky" width="981" height="245" loading="lazy">
+  </div>
 </div>
 
-<div class="mb-5 mobile">
-<swiper-container class="mySwiper" pagination="true" pagination-clickable="true" slides-per-view="1.5" space-between="60" free-mode="true"
-style="--swiper-pagination-color: var(--color-secondary);">
-
-<swiper-slide class="mb-3 text-start">
-<div>
-<a href="/blog/my-blog-post5/" title="My Blog Post 5">
-<img class="img-post" alt="My Blog Post 5" src="/img/post5.jpg"/>
-</a>
-
-<div>
-<h3 class="blog-list-title mt-3"><a href="/blog/my-blog-post5/" title="My Blog Post 5">My Blog Post 5</a></h3>
-<p class="blog-list-article ">This is from my blog post 5 description lorep ipsum dolor siamet amet jabang bayi lanang wedok lorep ipsum dolor siamet amet jabang bayi lanang wedok</p>
-</div>
-</div>
-</swiper-slide>
-
-<swiper-slide class="mb-3 text-start">
-<div>
-<a href="/blog/my-blog-post4/" title="My Blog Post 4">
-<img class="img-post" alt="My Blog Post 4" src="/img/post4.jpg"/>
-</a>
-
-<div>
-<h3 class="blog-list-title mt-3"><a href="/blog/my-blog-post4/" title="My Blog Post 4">My Blog Post 4</a></h3>
-<p class="blog-list-article ">This is from my blog post 4 description lorep ipsum dolor siamet amet jabang bayi lanang wedok lorep ipsum dolor siamet amet jabang bayi lanang wedok</p>
-</div>
-</div>
-</swiper-slide>
-
-<swiper-slide class="mb-3 text-start">
-<div>
-<a href="/blog/my-blog-post3/" title="My Blog Post 3">
-<img class="img-post" alt="My Blog Post 3" src="/img/post3.jpg"/>
-</a>
-
-<div>
-<h3 class="blog-list-title mt-3"><a href="/blog/my-blog-post3/" title="My Blog Post 3">My Blog Post 3</a></h3>
-<p class="blog-list-article ">This is from my blog post 3 description lorep ipsum dolor siamet amet jabang bayi lanang wedok lorep ipsum dolor siamet amet jabang bayi lanang wedok</p>
-</div>
-</div>
-</swiper-slide>
-
-<swiper-slide class="mb-3 text-start">
-<div>
-<a href="/blog/my-blog-post2/" title="My Blog Post 2">
-<img class="img-post" alt="My Blog Post 2" src="/img/post2.jpg"/>
-</a>
-
-<div>
-<h3 class="blog-list-title mt-3"><a href="/blog/my-blog-post2/" title="My Blog Post 2">My Blog Post 2</a></h3>
-<p class="blog-list-article ">This is from my blog post 2 description lorep ipsum dolor siamet amet jabang bayi lanang wedok lorep ipsum dolor siamet amet jabang bayi lanang wedok</p>
-</div>
-</div>
-</swiper-slide>
-
-<swiper-slide class="mb-3 text-start">
-<div>
-<a href="/blog/my-blog-post1/" title="My Blog Post 1">
-<img class="img-post" alt="My Blog Post 1" src="/img/post1.jpg"/>
-</a>
-
-<div>
-<h3 class="blog-list-title mt-3"><a href="/blog/my-blog-post1/" title="My Blog Post 1">My Blog Post 1</a></h3>
-<p class="blog-list-article ">This is from my blog post 1 description lorep ipsum dolor siamet amet jabang bayi lanang wedok lorep ipsum dolor siamet amet jabang bayi lanang wedok</p>
-</div>
-</div>
-</swiper-slide>
-
-</swiper-container>
-</div>
-</div>
-<div class="container-fluid marqu_section p-3">
-<p class="marqu_text mb-0 mt-3"><marquee>
-<a class="ms-5" href="https://www.hockeycomputindo.com/en/jamstack/">
-Need Jamstack Dev?? We are ready to help your projects
-</a><a class="ms-5" href="https://www.axcora.com/en/websitethemes/">
-Premium JAMSACTK Themes Collections
-</a><a class="ms-5" href="https://www.creativitas.dev">
-Hire Creativitas Dev Team
-</a>
-</marquee></p>
-</div>
-<footer class="container-fluid">
-<div class="container">
-<div class="row mt-5">
-<div class="col-md-6 p-3 p-md-5">
-<img class="img-footer-logo" alt="Portfolio Web Themes Free Download Open Source Code" loading="lazy" 
-src="/img/creativitaslogo.png"/>
-<p class="footer_info mt-3 col-md-8">
-Connect with creativitasdev
-</p>
-<nav class="nav mt-3">
-
-<a  href="https://www.youtube.com/@creativitasdev" class="nav-link" title="Visit Art on my Youtube Chanel">
-<img class="social-icon" alt="Visit Art on my Youtube Chanel" 
-src="/img/youtube.svg"/>
-</a>
-
-<a  href="https://github.com/mesinkasir" class="nav-link" title="Visit Our Github Repo">
-<img class="social-icon" alt="Visit Our Github Repo" 
-src="/img/github.svg"/>
-</a>
-
-<a  href="https://www.creativitas.dev/" class="nav-link" title="Creativitas Developer Team">
-<img class="social-icon" alt="Creativitas Developer Team" 
-src="/img/creativitaslogo.png"/>
-</a>
-
-<a  href="https://www.hockeycomputindo.com/themes/" class="nav-link" title="Download Source Code and Premium JAMSTACK Themes">
-<img class="social-icon" alt="Download Source Code and Premium JAMSTACK Themes" 
-src="/img/download.svg"/>
-</a>
-
-<a  href="https://www.axcora.com/en/websitedeveloper/" class="nav-link" title="JAMSTACK Dev Services">
-<img class="social-icon" alt="JAMSTACK Dev Services" 
-src="/img/star.svg"/>
-</a>
-
-</nav>
-</div>
-<div class="col-md-6 p-3 p-md-5 text-center">
-<nav class="nav">
-
-<a href="/" class="footer-nav nav-link">
-Home
-</a>
-
-<a href="/projects" class="footer-nav nav-link">
-Projects
-</a>
-
-<a href="/blog/" class="footer-nav nav-link">
-Blog
-</a>
-
-<a href="/contact/" class="footer-nav nav-link">
-Contact
-</a>
-
-</nav>
-</div>
-</div>
-<div class="footer_copyrights col-md-10 col-12 mx-auto">
-<span class="footer_copyrights_text text-center">
-© Designed &amp; Architected By Creativitas Dev
-</span>
-</div>
-</div>
+<footer>
+  <div class="container">© <span id="yr"></span> Shine Miles Gerkariah · Providence, RI</div>
 </footer>
-<script src="/js/main.js"></script>
+
+<script>
+  // theme toggle
+  const btn=document.getElementById('themeBtn');
+  const root=document.documentElement;
+  const saved=localStorage.getItem('theme');
+  if(saved){root.setAttribute('data-theme',saved);btn.textContent=saved==='dark'?'Light':'Dark';}
+  btn.addEventListener('click',()=>{
+    const cur=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',cur);
+    localStorage.setItem('theme',cur);
+    btn.textContent=cur==='dark'?'Light':'Dark';
+  });
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  // experience filter
+  const filters=document.querySelectorAll('#expFilters .filter');
+  const cards=document.querySelectorAll('#expGrid .exp-card');
+  filters.forEach(f=>f.addEventListener('click',()=>{
+    filters.forEach(x=>x.classList.remove('active'));
+    f.classList.add('active');
+    const want=f.dataset.filter;
+    cards.forEach(c=>{
+      const show = want==='all' || c.dataset.org===want;
+      c.classList.toggle('hide',!show);
+    });
+  }));
+
+  // contact modal
+  const modal=document.getElementById('contactModal');
+  document.getElementById('openContact').addEventListener('click',()=>modal.classList.add('open'));
+  document.getElementById('closeContact').addEventListener('click',()=>modal.classList.remove('open'));
+  modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open');});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open');});
+  document.getElementById('contactForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const name=encodeURIComponent(document.getElementById('cName').value);
+    const email=document.getElementById('cEmail').value;
+    const msg=encodeURIComponent(document.getElementById('cMsg').value);
+    const subject=`Website message from ${decodeURIComponent(name)}`;
+    const body=`${decodeURIComponent(msg)}%0D%0A%0D%0A— ${decodeURIComponent(name)} (${email})`;
+    window.location.href=`mailto:shine@brown.edu?subject=${encodeURIComponent(subject)}&body=${body}`;
+    modal.classList.remove('open');
+  });
+
+  // ===== EVENTS =====
+  // Add each event here. For timed events, include the timezone offset in the
+  // ISO string (e.g. "-05:00" for US Eastern). For all-day / multi-day events,
+  // just use a plain date "2026-04-06" (no time = no timezone needed).
+  const EVENTS = [
+    // { title: "Talk title", org: "Where", start: "2026-03-01T21:00:00-05:00", end: "2026-03-01T22:00:00-05:00", url: "" },
+    // { title: "Week-long program", org: "Where", start: "2026-04-06", end: "2026-04-10" },
+  ];
+
+  (function renderEvents(){
+    const up=document.getElementById('upcomingEvents');
+    const past=document.getElementById('pastEvents');
+    if(!up) return;
+    const now=new Date();
+    const allDay=s=>/^\d{4}-\d{2}-\d{2}$/.test(s);
+    // for all-day dates, treat end as the whole day
+    const parse=(s,isEnd)=>allDay(s)?new Date(s+ (isEnd?'T23:59:59':'T00:00:00')):new Date(s);
+    const fmt=(ev)=>{
+      const s=parse(ev.start), e=parse(ev.end||ev.start,true);
+      if(allDay(ev.start)){
+        const o={month:'short',day:'numeric',year:'numeric'};
+        const a=s.toLocaleDateString(undefined,o), b=e.toLocaleDateString(undefined,o);
+        return a===b?a:`${a} – ${b}`;
+      }
+      const o={month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'};
+      return s.toLocaleString(undefined,o);
+    };
+    const items=EVENTS.map(ev=>({...ev,_s:parse(ev.start),_e:parse(ev.end||ev.start,true)}));
+    const upcoming=items.filter(x=>x._e>=now).sort((a,b)=>a._s-b._s); // soonest first
+    const pastItems=items.filter(x=>x._e<now).sort((a,b)=>b._s-a._s);  // newest first
+
+    const card=(ev,isPast)=>{
+      const happening=!isPast && ev._s<=now && ev._e>=now;
+      const status=isPast?'':(happening?'<span class="status now">Happening now</span>':'<span class="status">Upcoming</span>');
+      const title=ev.url?`<a href="${ev.url}" target="_blank" rel="noopener">${ev.title}</a>`:ev.title;
+      return `<div class="event${isPast?' past':''}">
+        <div class="when">${status}${fmt(ev)}</div>
+        <div><h4>${title}</h4>${ev.org?`<p>${ev.org}</p>`:''}</div>
+      </div>`;
+    };
+
+    up.innerHTML=upcoming.map(e=>card(e,false)).join('');
+    past.innerHTML=pastItems.map(e=>card(e,true)).join('');
+    document.getElementById('noUpcoming').style.display=upcoming.length?'none':'block';
+    document.getElementById('pastHeading').style.display=pastItems.length?'block':'none';
+  })();
+
+  // photo timeline: tap-to-flip (touch), and only drift if there are real photos
+  document.querySelectorAll('#galleryStrip .gcard').forEach(c=>{
+    c.addEventListener('click',()=>c.classList.toggle('flipped'));
+  });
+  // enable the slow auto-drift only once real images are added (avoids drifting empty placeholders)
+  (function(){
+    const strip=document.getElementById('galleryStrip');
+    if(strip && strip.querySelector('img')) strip.classList.add('drift');
+  })();
+
+  // avatar: if portrait.jpg present, size the box to the image's own aspect ratio
+  const img=new Image();
+  img.onload=()=>{const a=document.getElementById('avatar');
+    a.innerHTML='';
+    a.style.height='auto';
+    a.style.minHeight='0';
+    a.style.aspectRatio=`${img.naturalWidth} / ${img.naturalHeight}`;
+    a.style.backgroundImage=`url(photos/main-black-headshot.jpeg)`;
+    a.style.backgroundSize='cover';
+    a.style.backgroundPosition='center';};
+  img.src='photos/main-black-headshot.jpeg';
+</script>
 </body>
 </html>
