@@ -1,1144 +1,3653 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shine Miles Gerkariah</title>
-<meta name="description" content="Shine Miles Gerkariah — Engineering + Computational Chemistry and Chemical Physics at Brown University (PLME).">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --accent:#1a4b8c;          /* deep, flat academic blue (no gradient) */
-    --accent-2:#0f3a6e;
-    --bg:#ffffff;
-    --bg-alt:#f7f8fa;
-    --card:#ffffff;
-    --text:#1c2026;
-    --muted:#474e59;
-    --line:#dadde3;
-    --hero-scale:0.82;         /* bio/hero scale */
-  }
-  html[data-theme="dark"]{
-    --accent:#8fbcff;          /* lighter, high-contrast blue */
-    --accent-2:#b8d5ff;
-    --bg:#0a0e15;              /* deep blue-black */
-    --bg-alt:#161d28;          /* clearly lifted panels */
-    --card:#121824;
-    --text:#ffffff;            /* pure white for maximum contrast */
-    --muted:#d2d9e3;           /* light muted, close to white */
-    --line:#37424f;            /* stronger dividers */
-  }
-  /* dark-mode polish: accent-tinted hover surfaces so blue actually reads */
-  html[data-theme="dark"] .btn:hover{background:#17202e;border-color:var(--accent)}
-  html[data-theme="dark"] .filter.active{background:var(--accent);color:#0b0f16}
-  html[data-theme="dark"] .exp-card:hover{background:#141b26}
-  html[data-theme="dark"] .feat-thumb,
-  html[data-theme="dark"] .gph,
-  html[data-theme="dark"] .poster .thumb{background:#1b2330}
-  *{box-sizing:border-box}
-  body{
-    margin:0;background:var(--bg);color:var(--text);
-    font-family:'Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-    font-size:19px;line-height:1.62;-webkit-font-smoothing:antialiased;
-  }
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .container{max-width:1140px;margin:0 auto;padding:0 24px}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shine Miles Gerkariah</title>
+  <meta name="description"
+    content="Shine Miles Gerkariah — Engineering + Computational Chemistry and Chemical Physics at Brown University (PLME).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@500;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --accent: #1a4b8c;
+      /* deep, flat academic blue (no gradient) */
+      --accent-2: #0f3a6e;
+      --bg: #ffffff;
+      --bg-alt: #f7f8fa;
+      --card: #ffffff;
+      --text: #1c2026;
+      --muted: #474e59;
+      --line: #dadde3;
+      --hero-scale: 0.82;
+      /* bio/hero scale */
+    }
 
-  /* top nav — flat, hairline border, no blur */
-  header.nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
-  .nav-inner{max-width:1140px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:20px}
-  .brand{font-weight:600;font-size:16.5px;color:var(--text);margin-right:auto}
-  .nav a{color:var(--muted);font-size:15px}
-  .nav a:hover{color:var(--accent);text-decoration:none}
-  .theme-btn{background:none;border:1px solid var(--line);border-radius:3px;padding:4px 9px;cursor:pointer;color:var(--muted);font-size:12px;font-family:inherit}
-  @media(max-width:720px){.nav a.hide-sm{display:none}}
+    * {
+      box-sizing: border-box
+    }
 
-  /* Brown banner */
-  .brown-banner-wrap{padding:36px 0 40px}
-  .brown-banner{display:block;width:100%;height:auto;max-height:170px;object-fit:cover;border:6px solid var(--accent);border-radius:4px}
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 19px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
 
-  /* hero / bio */
-  .hero{border-bottom:1px solid var(--line);padding:52px 0 44px}
-  .hero-grid{display:grid;grid-template-columns:290px 1fr;gap:40px;align-items:stretch}
-  @media(max-width:640px){.hero-grid{grid-template-columns:1fr;text-align:center;gap:24px}}
-  /* avatar auto-scales its HEIGHT to match the bio text beside it (grid stretch),
+    a {
+      color: var(--accent);
+      text-decoration: none
+    }
+
+    a:hover {
+      text-decoration: underline
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px
+    }
+
+    /* top nav — flat, hairline border, no blur */
+    header.nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px
+    }
+
+    .brand {
+      font-weight: 600;
+      font-size: 16.5px;
+      color: var(--text);
+      margin-right: auto
+    }
+
+    .nav a {
+      color: var(--muted);
+      font-size: 15px
+    }
+
+    .nav a:hover {
+      color: var(--accent);
+      text-decoration: none
+    }
+
+    .theme-btn {
+      background: none;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      padding: 4px 9px;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 12px;
+      font-family: inherit
+    }
+
+    @media(max-width:720px) {
+      .nav a.hide-sm {
+        display: none
+      }
+    }
+
+    /* Brown banner */
+    .brown-banner-wrap {
+      padding: 36px 0 40px
+    }
+
+    .brown-banner {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 170px;
+      object-fit: cover;
+      border: 6px solid var(--accent);
+      border-radius: 4px
+    }
+
+    /* hero / bio */
+    .hero {
+      border-bottom: 1px solid var(--line);
+      padding: 52px 0 44px
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 40px;
+      align-items: stretch
+    }
+
+    @media(max-width:640px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 24px
+      }
+    }
+
+    /* avatar auto-scales its HEIGHT to match the bio text beside it (grid stretch),
      fills the column width, top-justified, zoom-crop (no stretch). Min height so a
      short bio still looks right. */
-  .avatar{width:290px;min-height:210px;height:100%;border-radius:4px;border:1px solid var(--line);
-    background:var(--bg-alt) center top / cover no-repeat;
-    display:flex;align-items:center;justify-content:center;color:var(--muted);
-    font-weight:600;font-size:44px;margin:0;letter-spacing:1px;overflow:hidden}
-  @media(max-width:640px){.avatar{height:300px;width:100%;max-width:290px;margin:0 auto}}
-  .hero-body{font-size:calc(15px * var(--hero-scale))}
-  .hero-body h1{font-family:'Fraunces',Georgia,serif;
-    font-size:calc(47px * var(--hero-scale));line-height:1.1;margin:0 0 calc(4px * var(--hero-scale));color:var(--text);font-weight:600}
-  .hero-body .role{font-size:calc(19px * var(--hero-scale));color:var(--text);margin-bottom:calc(14px * var(--hero-scale));font-weight:500}
-  .hero-body p{font-size:calc(18px * var(--hero-scale));color:var(--muted);margin:calc(9px * var(--hero-scale)) 0;line-height:1.7}
-  .hero-body strong{color:var(--text);font-weight:600}
-  .hero-links{margin-top:calc(18px * var(--hero-scale));display:flex;gap:calc(14px * var(--hero-scale));flex-wrap:wrap}
-  @media(max-width:640px){.hero-links{justify-content:center}}
-  .btn{display:inline-block;color:var(--accent);border:1px solid var(--line);
-    padding:9px 18px;border-radius:3px;font-weight:500;font-size:15px}
-  .btn:hover{text-decoration:none;border-color:var(--accent);background:var(--bg-alt)}
+    .avatar {
+      width: 290px;
+      min-height: 210px;
+      height: 100%;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      background: var(--bg-alt) center top / cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 44px;
+      margin: 0;
+      letter-spacing: 1px;
+      overflow: hidden
+    }
 
-  /* sections */
-  section{padding:40px 0;border-bottom:1px solid var(--line)}
-  h2{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:30px;margin:0 0 22px;color:var(--text)}
-  h3{color:var(--text)}
-  .lead{color:var(--muted);max-width:70ch}
+    @media(max-width:640px) {
+      .avatar {
+        height: 300px;
+        width: 100%;
+        max-width: 290px;
+        margin: 0 auto
+      }
+    }
 
-  /* split row: education (left, wider) + interests (right, narrower) */
-  .split{display:grid;grid-template-columns:2fr 1fr;gap:56px}
-  @media(max-width:720px){.split{grid-template-columns:1fr;gap:32px}}
-  .split h2{font-size:23px;margin-bottom:16px}
+    .hero-body {
+      font-size: calc(15px * var(--hero-scale))
+    }
 
-  /* education / list items — flat, no boxes */
-  .rows > div{padding:0 0 16px;margin-bottom:16px;border-bottom:1px solid var(--line)}
-  .rows > div:last-child{border-bottom:none;margin-bottom:0}
-  .rows h3{margin:0;font-size:16.5px;font-weight:600}
-  .rows .org{color:var(--accent);font-size:15.5px;margin-top:2px}
-  .rows .meta{color:var(--muted);font-size:14px;margin-top:2px}
-  .rows p{margin:6px 0 0;color:var(--muted);font-size:15.5px}
-  /* coursework — click-to-expand, grouped by subject */
-  .cw{margin-top:8px}
-  .cw summary{cursor:pointer;font-size:14.5px;font-weight:600;color:var(--accent);list-style:none;
-    display:inline-flex;align-items:center;gap:6px;user-select:none}
-  .cw summary::-webkit-details-marker{display:none}
-  .cw summary::before{content:"+";display:inline-block;width:14px;text-align:center;font-weight:700}
-  .cw[open] summary::before{content:"–"}
-  .cw-body{margin-top:10px}
-  .cw-note{font-size:12.5px;color:var(--muted);font-style:italic;margin:0 0 10px}
-  .cw-group{margin-bottom:10px}
-  .cw-group:last-child{margin-bottom:0}
-  .cw-head{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--text);font-weight:600;margin-bottom:2px}
-  .cw-group p{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
+    .hero-body h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: calc(47px * var(--hero-scale));
+      line-height: 1.1;
+      margin: 0 0 calc(4px * var(--hero-scale));
+      color: var(--text);
+      font-weight: 600
+    }
 
-  /* featured — vertical list, optional thumbnail */
-  .feat-list{display:flex;flex-direction:column}
-  .feat{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none}
-  .feat:last-child{border-bottom:none}
-  .feat:hover .feat-title{color:var(--accent)}
-  .feat-thumb{flex:0 0 auto;width:52px;height:52px;border:1px solid var(--line);border-radius:3px;
-    background:var(--bg-alt) center/cover no-repeat;display:flex;align-items:center;justify-content:center;
-    color:var(--muted);font-size:10px}
-  .feat-text{display:flex;flex-direction:column;min-width:0}
-  .feat-outlet{font-size:12px;color:var(--accent);font-weight:600}
-  .feat-title{font-size:14.5px;color:var(--text);line-height:1.35}
-  .feat-all{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:600}
+    .hero-body .role {
+      font-size: calc(19px * var(--hero-scale));
+      color: var(--text);
+      margin-bottom: calc(14px * var(--hero-scale));
+      font-weight: 500
+    }
 
-  /* research focus — flat, square, no emoji, hairline dividers */
-  .focus{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line)}
-  @media(max-width:720px){.focus{grid-template-columns:1fr}}
-  .focus-col{padding:22px 20px;border-right:1px solid var(--line)}
-  .focus-col:last-child{border-right:none}
-  @media(max-width:720px){.focus-col{border-right:none;border-bottom:1px solid var(--line)}.focus-col:last-child{border-bottom:none}}
-  .focus-col .k{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--accent);font-weight:600}
-  .focus-col h3{margin:8px 0 5px;font-size:18px;font-weight:600}
-  .focus-col p{margin:0;color:var(--muted);font-size:15.5px}
+    .hero-body p {
+      font-size: calc(18px * var(--hero-scale));
+      color: var(--muted);
+      margin: calc(9px * var(--hero-scale)) 0;
+      line-height: 1.7
+    }
 
-  /* experience filters — flat, square */
-  .filters{display:flex;flex-wrap:wrap;gap:0;margin-bottom:24px;border:1px solid var(--line);border-radius:3px;width:fit-content;overflow:hidden}
-  .filter{background:var(--bg);border:none;border-right:1px solid var(--line);color:var(--muted);
-    padding:8px 18px;font-size:14.5px;font-weight:500;cursor:pointer;font-family:inherit}
-  .filter:last-child{border-right:none}
-  .filter:hover{color:var(--accent);background:var(--bg-alt)}
-  .filter.active{background:var(--accent);color:#fff}
-  html[data-theme="dark"] .filter.active{color:#12151a}
+    .hero-body strong {
+      color: var(--text);
+      font-weight: 600
+    }
 
-  /* experience — flat rows with a left rule, centered column, no boxes/shadows */
-  .exp-grid{max-width:820px;margin:0}   /* left-justified, aligns under the filter bar */
-  .exp-card{padding:18px 0 18px 20px;border-left:2px solid var(--line);margin-bottom:6px;
-    transition:opacity .25s ease}
-  .exp-card:hover{border-left-color:var(--accent)}
-  .exp-card.hide{display:none}
-  .exp-card:target{border-left-color:var(--accent);background:var(--bg-alt)}
-  .exp-card{scroll-margin-top:70px}
-  .exp-badge{display:inline-block;color:var(--accent);font-size:13px;font-weight:600;
-    margin-bottom:5px;letter-spacing:.3px}
-  .exp-card h3{margin:0;font-size:17px;font-weight:600;line-height:1.35}
-  .exp-card .org{color:var(--muted);font-size:15px;margin-top:2px}
-  .exp-card .meta{color:var(--muted);font-size:14px;margin:2px 0 8px}
-  .exp-card ul{margin:6px 0 0;padding-left:17px;color:var(--muted);font-size:15px}
-  .exp-card li{margin:4px 0}
-  .exp-spec{margin:6px 0 0;color:var(--muted);font-size:15px}
-  .exp-spec div{margin:4px 0}
-  .exp-spec .lbl{color:var(--text);font-weight:600}
+    .hero-links {
+      margin-top: calc(18px * var(--hero-scale));
+      display: flex;
+      gap: calc(14px * var(--hero-scale));
+      flex-wrap: wrap
+    }
 
-  /* projects — flat, square, thin border, no shadow */
-  .projects{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
-  @media(max-width:720px){.projects{grid-template-columns:1fr}}
-  .project{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px;display:flex;flex-direction:column}
-  .project .ptag{font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.3px}
-  .project h3{margin:5px 0 5px;font-size:17.5px;font-weight:600}
-  .project .affil{font-size:14px;color:var(--muted);margin:0 0 8px}
-  .project .affil a{color:var(--accent);font-weight:600}
-  .project p{margin:0 0 12px;color:var(--muted);font-size:15px;flex:1}
-  .project .stack{display:flex;flex-wrap:wrap;gap:6px}
-  .project .stack span{border:1px solid var(--line);border-radius:2px;padding:3px 8px;font-size:13px;color:var(--muted)}
+    @media(max-width:640px) {
+      .hero-links {
+        justify-content: center
+      }
+    }
 
-  /* events — flat rows */
-  .events{border-top:1px solid var(--line)}
-  .event{display:flex;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
-  .event .when{min-width:150px;color:var(--accent);font-weight:600;font-size:13.5px}
-  .event .when .status{display:block;font-size:11.5px;letter-spacing:.4px;text-transform:uppercase;margin-bottom:2px}
-  .event .when .status.now{color:#1a8a4a}
-  html[data-theme="dark"] .event .when .status.now{color:#5fd08a}
-  .event h4{margin:0 0 3px;font-size:16.5px;font-weight:600}
-  .event p{margin:0;color:var(--muted);font-size:14.5px}
-  .event.past{opacity:.72}
+    .btn {
+      display: inline-block;
+      color: var(--accent);
+      border: 1px solid var(--line);
+      padding: 9px 18px;
+      border-radius: 3px;
+      font-weight: 500;
+      font-size: 15px
+    }
 
-  /* publications */
-  .pub-list{border-top:1px solid var(--line)}
-  .pub{padding:14px 0;border-bottom:1px solid var(--line)}
-  .pub-tag{font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.3px;margin-bottom:4px}
-  .pub-cite{margin:0;font-size:15.5px;color:var(--text);line-height:1.5}
-  .sub{font-size:17px;font-weight:600;margin:26px 0 12px;color:var(--text)}
+    .btn:hover {
+      text-decoration: none;
+      border-color: var(--accent);
+      background: var(--bg-alt)
+    }
 
-  /* poster carousel — cursor/trackpad horizontal scroll */
-  .carousel{display:flex;gap:16px;overflow-x:auto;scroll-behavior:smooth;padding-bottom:6px;scroll-snap-type:x proximity}
-  .carousel::-webkit-scrollbar{height:8px}
-  .carousel::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
-  .poster{flex:0 0 300px;border:1px solid var(--line);border-radius:3px;overflow:hidden;scroll-snap-align:start}
-  @media(max-width:640px){.poster{flex:0 0 82%}}
-  .poster .thumb{aspect-ratio:4/3;background:var(--bg-alt);display:flex;align-items:center;justify-content:center;color:var(--muted);
-    font-size:13px;border-bottom:1px solid var(--line);text-align:center;padding:10px}
-  .poster .pbody{padding:14px 16px}
-  .poster h4{margin:0 0 4px;font-size:15px;font-weight:600}
-  .poster p{margin:0;color:var(--muted);font-size:13px}
+    /* sections */
+    section {
+      padding: 40px 0;
+      border-bottom: 1px solid var(--line)
+    }
 
-  /* articles — flat list of links */
-  .article-list{border-top:1px solid var(--line)}
-  .article{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
-  .article:hover{text-decoration:none}
-  .article:hover h4{color:var(--accent)}
-  .article h4{margin:0 0 3px;font-size:16px;font-weight:600;color:var(--text)}
-  .article p{margin:0;color:var(--muted);font-size:13.5px}
+    h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 600;
+      font-size: 30px;
+      margin: 0 0 22px;
+      color: var(--text)
+    }
 
-  /* before-brown — flat link row, no gradient banner */
-  .before-row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  .before-row p{margin:0;color:var(--muted);font-size:15px;flex:1;min-width:0}
-  .before-row a{font-weight:600;font-size:15px;white-space:nowrap}
+    h3 {
+      color: var(--text)
+    }
 
-  /* honors — flat two-column list, each expandable for details */
-  .honors{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
-  @media(max-width:640px){.honors{grid-template-columns:1fr;gap:0}}
-  .honor{padding:12px 0;border-bottom:1px solid var(--line)}
-  .honor .yr{color:var(--muted);font-size:13.5px}
-  .honor summary{margin:2px 0 2px;font-size:16px;font-weight:600;cursor:pointer;list-style:none;
-    display:flex;align-items:baseline;gap:8px}
-  .honor summary::-webkit-details-marker{display:none}
-  .honor summary .more{font-size:12px;font-weight:600;color:var(--accent)}
-  .honor summary .more::after{content:"  ▸";}
-  .honor[open] summary .more::after{content:"  ▾";}
-  .honor dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
-  .honor dt{color:var(--text);font-weight:600}
-  .honor dd{margin:0;color:var(--muted)}
+    .lead {
+      color: var(--muted);
+      max-width: 70ch
+    }
 
-  /* bottom: contact + gallery side by side */
-  .bottom-split{display:grid;grid-template-columns:1fr 2fr;gap:44px;align-items:start}
-  @media(max-width:720px){.bottom-split{grid-template-columns:1fr;gap:32px}}
-  .bottom-gallery{min-width:0}   /* lets the carousel scroll instead of overflowing */
+    /* split row: education (left, wider) + interests (right, narrower) */
+    .split {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 56px
+    }
 
-  /* photo timeline — drifting strip, pauses on hover, flip-to-caption */
-  .gallery-strip{display:flex;gap:16px;overflow-x:auto;padding:4px 0 14px;scroll-behavior:smooth}
-  .gallery-strip::-webkit-scrollbar{height:8px}
-  .gallery-strip::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
-  .gallery-strip.drift{animation:drift 60s linear infinite}
-  .gallery-strip:hover{animation-play-state:paused}
-  @keyframes drift{from{transform:translateX(0)}to{transform:translateX(-40%)}}
-  .gcard{flex:0 0 auto;perspective:1000px;cursor:pointer}
-  .gcard-inner{position:relative;transition:transform .5s;transform-style:preserve-3d;height:100%}
-  .gcard.flipped .gcard-inner,.gcard:hover .gcard-inner{transform:rotateY(180deg)}
-  .gcard-front,.gcard-back{border:1px solid var(--line);border-radius:4px;overflow:hidden;backface-visibility:hidden}
-  .gcard-back{position:absolute;inset:0;transform:rotateY(180deg);background:var(--bg-alt);
-    display:flex;align-items:center;justify-content:center;padding:16px;text-align:center}
-  .gcard-back p{margin:0;font-size:14px;color:var(--text)}
-  /* image auto-scales the card: set width, height follows the image's aspect ratio */
-  .gcard-front img{display:block;height:240px;width:auto;max-width:none}
-  .gph{width:260px;height:240px;background:var(--bg-alt);display:flex;align-items:center;justify-content:center;
-    color:var(--muted);font-size:13px}
+    @media(max-width:720px) {
+      .split {
+        grid-template-columns: 1fr;
+        gap: 32px
+      }
+    }
 
-  /* contact — plain */
-  .contact-line{font-size:15px}
-  .contact-line a{font-weight:600}
+    .split h2 {
+      font-size: 23px;
+      margin-bottom: 16px
+    }
 
-  /* contact modal — flat, square */
-  .modal-overlay{position:fixed;inset:0;background:rgba(10,13,18,.55);display:none;
-    align-items:center;justify-content:center;z-index:100;padding:20px}
-  .modal-overlay.open{display:flex}
-  .modal{background:var(--bg);border:1px solid var(--line);border-radius:4px;max-width:440px;width:100%;
-    padding:26px 26px 24px;position:relative}
-  .modal h3{margin:0 0 4px;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:20px}
-  .modal-sub{margin:0 0 16px;color:var(--muted);font-size:13px}
-  .modal-close{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;line-height:1;
-    color:var(--muted);cursor:pointer}
-  .modal-close:hover{color:var(--text)}
-  .modal label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:12px}
-  .modal input,.modal textarea{display:block;width:100%;margin-top:4px;background:var(--bg-alt);
-    border:1px solid var(--line);border-radius:3px;padding:8px 10px;font-family:inherit;font-size:14px;
-    color:var(--text);resize:vertical}
-  .modal input:focus,.modal textarea:focus{outline:none;border-color:var(--accent)}
-  .modal-send{cursor:pointer;margin-top:2px}
+    /* education / list items — flat, no boxes */
+    .rows>div {
+      padding: 0 0 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line)
+    }
 
-  footer{padding:26px 0;color:var(--muted);font-size:12.5px}
+    .rows>div:last-child {
+      border-bottom: none;
+      margin-bottom: 0
+    }
 
-  /* ===== responsive safeguards (phone / tablet / iPad) ===== */
-  html{-webkit-text-size-adjust:100%}          /* stop iOS auto-inflating text */
-  img,svg,video{max-width:100%;height:auto}     /* media never overflows */
-  *{overflow-wrap:break-word;word-break:break-word} /* long words/URLs wrap */
-  .container,.nav-inner{width:100%}
-  /* tablet / iPad (portrait ~768px and below) */
-  @media (max-width:820px){
-    body{font-size:16.5px}
-    .container,.nav-inner{padding-left:20px;padding-right:20px}
-    h2{font-size:24px}
-  }
-  /* phone (~600px and below) */
-  @media (max-width:600px){
-    body{font-size:16px}
-    .container,.nav-inner{padding-left:16px;padding-right:16px}
-    section{padding:30px 0}
-    h2{font-size:22px}
-    .hero{padding:36px 0 30px}
-    .hero-body h1{font-size:30px}          /* fixed size on phone (not scaled) */
-    .hero-body .role{font-size:15px}
-    .hero-body p{font-size:15.5px}
-    .btn{font-size:14px;padding:8px 14px}
-    .honors{grid-template-columns:1fr}      /* single column on phone */
-    .honor dl{grid-template-columns:1fr}    /* stack the label/value pairs */
-    .honor dt{margin-top:6px}
-    .bottom-split{grid-template-columns:1fr;gap:28px}
-    .exp-card{padding-left:16px}
-    .nav .theme-btn{margin-left:auto}       /* keep toggle reachable */
-    .gcard-front img,.gph{height:200px}      /* smaller gallery cards (same height, width follows photo) */
-    .gph{width:220px}
-  }
-  /* very small phones */
-  @media (max-width:380px){
-    .hero-body h1{font-size:26px}
-    .feat-thumb{width:44px;height:44px}
-  }
-  /* honor detail dropdowns already fixed-scale on small screens */
-  @media (hover:none){
-    .gcard:hover .gcard-inner{transform:none}  /* touch: use tap-to-flip, not hover */
-  }
-</style>
+    .rows h3 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 600
+    }
+
+    .rows .org {
+      color: var(--accent);
+      font-size: 15.5px;
+      margin-top: 2px
+    }
+
+    .rows .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 2px
+    }
+
+    .rows p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 15.5px
+    }
+
+    /* coursework — click-to-expand, grouped by subject */
+    .cw {
+      margin-top: 8px
+    }
+
+    .cw summary {
+      cursor: pointer;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--accent);
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      user-select: none
+    }
+
+    .cw summary::-webkit-details-marker {
+      display: none
+    }
+
+    .cw summary::before {
+      content: "+";
+      display: inline-block;
+      width: 14px;
+      text-align: center;
+      font-weight: 700
+    }
+
+    .cw[open] summary::before {
+      content: "–"
+    }
+
+    .cw-body {
+      margin-top: 10px
+    }
+
+    .cw-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-style: italic;
+      margin: 0 0 10px
+    }
+
+    .cw-group {
+      margin-bottom: 10px
+    }
+
+    .cw-group:last-child {
+      margin-bottom: 0
+    }
+
+    .cw-head {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+      color: var(--text);
+      font-weight: 600;
+      margin-bottom: 2px
+    }
+
+    .cw-group p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5
+    }
+
+
+    /* Featured items that would run past the bottom of Education get hidden by fitFeatured() */
+    .feat.over { display: none }
+
+    /* featured — vertical list, optional thumbnail */
+    .feat-list {
+      display: flex;
+      flex-direction: column
+    }
+
+    .feat {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none
+    }
+
+    .feat:last-child {
+      border-bottom: none
+    }
+
+    .feat:hover .feat-title {
+      color: var(--accent)
+    }
+
+    .feat-thumb {
+      flex: 0 0 auto;
+      width: 52px;
+      height: 52px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: var(--bg-alt) center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 10px
+    }
+
+    .feat-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0
+    }
+
+    .feat-outlet {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600
+    }
+
+    .feat-title {
+      font-size: 14.5px;
+      color: var(--text);
+      line-height: 1.35
+    }
+
+    .feat-all {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 13.5px;
+      font-weight: 600
+    }
+
+    /* research focus — flat, square, no emoji, hairline dividers */
+    .focus {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border: 1px solid var(--line)
+    }
+
+    @media(max-width:720px) {
+      .focus {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .focus-col {
+      padding: 22px 20px;
+      border-right: 1px solid var(--line)
+    }
+
+    .focus-col:last-child {
+      border-right: none
+    }
+
+    @media(max-width:720px) {
+      .focus-col {
+        border-right: none;
+        border-bottom: 1px solid var(--line)
+      }
+
+      .focus-col:last-child {
+        border-bottom: none
+      }
+    }
+
+    .focus-col .k {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      font-weight: 600
+    }
+
+    .focus-col h3 {
+      margin: 8px 0 5px;
+      font-size: 18px;
+      font-weight: 600
+    }
+
+    .focus-col p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15.5px
+    }
+
+    /* experience filters — flat, square */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      margin-bottom: 24px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      width: fit-content;
+      overflow: hidden
+    }
+
+    .filter {
+      background: var(--bg);
+      border: none;
+      border-right: 1px solid var(--line);
+      color: var(--muted);
+      padding: 8px 18px;
+      font-size: 14.5px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit
+    }
+
+    .filter:last-child {
+      border-right: none
+    }
+
+    .filter:hover {
+      color: var(--accent);
+      background: var(--bg-alt)
+    }
+
+    .filter.active {
+      background: var(--accent);
+      color: #fff
+    }
+
+    /* experience — flat rows with a left rule, centered column, no boxes/shadows */
+    .exp-grid {
+      max-width: 820px;
+      margin: 0
+    }
+
+    /* left-justified, aligns under the filter bar */
+    .exp-card {
+      padding: 18px 0 18px 20px;
+      border-left: 2px solid var(--line);
+      margin-bottom: 6px;
+      transition: opacity .25s ease
+    }
+
+    .exp-card:hover {
+      border-left-color: var(--accent)
+    }
+
+    .exp-card.hide {
+      display: none
+    }
+
+    .exp-card:target {
+      border-left-color: var(--accent);
+      background: var(--bg-alt)
+    }
+
+    .exp-card {
+      scroll-margin-top: 70px
+    }
+
+    .exp-badge {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      letter-spacing: .3px
+    }
+
+    .exp-card h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.35
+    }
+
+    .exp-card .org {
+      color: var(--muted);
+      font-size: 15px;
+      margin-top: 2px
+    }
+
+    .exp-card .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 2px 0 8px
+    }
+
+    .exp-card ul {
+      margin: 6px 0 0;
+      padding-left: 17px;
+      color: var(--muted);
+      font-size: 15px
+    }
+
+    .exp-card li {
+      margin: 4px 0
+    }
+
+    .exp-spec {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 15px
+    }
+
+    .exp-spec div {
+      margin: 4px 0
+    }
+
+    .exp-spec .lbl {
+      color: var(--text);
+      font-weight: 600
+    }
+
+    /* projects — flat, square, thin border, no shadow */
+    .projects {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line)
+    }
+
+    @media(max-width:720px) {
+      .projects {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .project {
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 20px;
+      display: flex;
+      flex-direction: column
+    }
+
+    .project .ptag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: .3px
+    }
+
+    .project h3 {
+      margin: 5px 0 5px;
+      font-size: 17.5px;
+      font-weight: 600
+    }
+
+    .project .affil {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 8px
+    }
+
+    .project .affil a {
+      color: var(--accent);
+      font-weight: 600
+    }
+
+    .project h3 a {
+      color: var(--text)
+    }
+
+    .project h3 a:hover {
+      color: var(--accent)
+    }
+
+    .project p.plink {
+      flex: 0;
+      margin: 14px 0 0
+    }
+
+    .project p.plink .btn {
+      font-size: 14px;
+      padding: 7px 14px
+    }
+
+    .project p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 15px;
+      flex: 1
+    }
+
+    .project .stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px
+    }
+
+    .project .stack span {
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      padding: 3px 8px;
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    /* events — flat rows */
+    .events {
+      border-top: 1px solid var(--line)
+    }
+
+    .event {
+      display: flex;
+      gap: 20px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .event .when {
+      min-width: 150px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 13.5px
+    }
+
+    .event .when .status {
+      display: block;
+      font-size: 11.5px;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+      margin-bottom: 2px
+    }
+
+    .event .when .status.now {
+      color: #1a8a4a
+    }
+
+    .event h4 {
+      margin: 0 0 3px;
+      font-size: 16.5px;
+      font-weight: 600
+    }
+
+    .event p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px
+    }
+
+    .event.past {
+      opacity: .72
+    }
+
+
+    /* research entries in Publications & Presentations */
+    .pub.research { padding: 18px 0 20px }
+    .pub.research .ptag { font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: .3px }
+    .pub.research h3 { margin: 5px 0 5px; font-size: 17.5px; font-weight: 600 }
+    .pub.research h3 a { color: var(--text) }
+    .pub.research h3 a:hover { color: var(--accent) }
+    .pub.research .affil { font-size: 14px; color: var(--muted); margin: 0 0 8px }
+    .pub.research p { margin: 0 0 12px; color: var(--muted); font-size: 15px; max-width: 95ch }
+    .pub.research .stack { display: flex; flex-wrap: wrap; gap: 6px }
+    .pub.research .stack span { border: 1px solid var(--line); border-radius: 2px; padding: 3px 8px; font-size: 13px; color: var(--muted) }
+    .pub.research p.plink { margin: 14px 0 0 }
+    .pub.research p.plink .btn { font-size: 14px; padding: 7px 14px }
+
+    /* publications */
+    .pub-list {
+      border-top: 1px solid var(--line)
+    }
+
+    .pub {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .pub-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: .3px;
+      margin-bottom: 4px
+    }
+
+    .pub-cite {
+      margin: 0;
+      font-size: 15.5px;
+      color: var(--text);
+      line-height: 1.5
+    }
+
+    .sub {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 26px 0 12px;
+      color: var(--text)
+    }
+
+    /* poster carousel — cursor/trackpad horizontal scroll */
+    .carousel {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding-bottom: 6px;
+      scroll-snap-type: x proximity
+    }
+
+    .carousel::-webkit-scrollbar {
+      height: 8px
+    }
+
+    .carousel::-webkit-scrollbar-thumb {
+      background: var(--line);
+      border-radius: 4px
+    }
+
+    .poster {
+      flex: 0 0 300px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      overflow: hidden;
+      scroll-snap-align: start
+    }
+
+    @media(max-width:640px) {
+      .poster {
+        flex: 0 0 82%
+      }
+    }
+
+    .poster .thumb {
+      aspect-ratio: 4/3;
+      background: var(--bg-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 13px;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+      padding: 10px
+    }
+
+    .poster .pbody {
+      padding: 14px 16px
+    }
+
+    .poster h4 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 600
+    }
+
+    .poster p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    /* articles — flat list of links */
+    .article-list {
+      border-top: 1px solid var(--line)
+    }
+
+    .article {
+      display: block;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .article:hover {
+      text-decoration: none
+    }
+
+    .article:hover h4 {
+      color: var(--accent)
+    }
+
+    .article h4 {
+      margin: 0 0 3px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text)
+    }
+
+    .article p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.5px
+    }
+
+    /* before-brown — flat link row, no gradient banner */
+    .before-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap
+    }
+
+    .before-row p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      flex: 1;
+      min-width: 0
+    }
+
+    .before-row a {
+      font-weight: 600;
+      font-size: 15px;
+      white-space: nowrap
+    }
+
+    /* honors — flat two-column list, each expandable for details */
+    .honors {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 40px
+    }
+
+    @media(max-width:640px) {
+      .honors {
+        grid-template-columns: 1fr;
+        gap: 0
+      }
+    }
+
+    .honor {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .honor .yr {
+      color: var(--muted);
+      font-size: 13.5px
+    }
+
+    .honor summary {
+      margin: 2px 0 2px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: baseline;
+      gap: 8px
+    }
+
+    .honor summary::-webkit-details-marker {
+      display: none
+    }
+
+    .honor summary .more {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent)
+    }
+
+    .honor summary .more::after {
+      content: "  ▸";
+    }
+
+    .honor[open] summary .more::after {
+      content: "  ▾";
+    }
+
+    .honor dl {
+      margin: 10px 0 0;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 4px 12px;
+      font-size: 14px
+    }
+
+    .honor dt {
+      color: var(--text);
+      font-weight: 600
+    }
+
+    .honor dd {
+      margin: 0;
+      color: var(--muted)
+    }
+
+    /* bottom: contact + gallery side by side */
+    .bottom-split {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 44px;
+      align-items: start
+    }
+
+    @media(max-width:720px) {
+      .bottom-split {
+        grid-template-columns: 1fr;
+        gap: 32px
+      }
+    }
+
+    .bottom-gallery {
+      min-width: 0
+    }
+
+    /* lets the carousel scroll instead of overflowing */
+
+    /* photo timeline — drifting strip, pauses on hover, flip-to-caption */
+    .gallery-strip {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding: 4px 0 14px;
+      scroll-behavior: smooth
+    }
+
+    .gallery-strip::-webkit-scrollbar {
+      height: 8px
+    }
+
+    .gallery-strip::-webkit-scrollbar-thumb {
+      background: var(--line);
+      border-radius: 4px
+    }
+
+    .gallery-strip.drift {
+      animation: drift 60s linear infinite
+    }
+
+    .gallery-strip:hover {
+      animation-play-state: paused
+    }
+
+    @keyframes drift {
+      from {
+        transform: translateX(0)
+      }
+
+      to {
+        transform: translateX(-40%)
+      }
+    }
+
+    .gcard {
+      flex: 0 0 auto;
+      perspective: 1000px;
+      cursor: pointer
+    }
+
+    .gcard-inner {
+      position: relative;
+      transition: transform .5s;
+      transform-style: preserve-3d;
+      height: 100%
+    }
+
+    .gcard.flipped .gcard-inner,
+    .gcard:hover .gcard-inner {
+      transform: rotateY(180deg)
+    }
+
+    .gcard-front,
+    .gcard-back {
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+      backface-visibility: hidden
+    }
+
+    .gcard-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+      background: var(--bg-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center
+    }
+
+    .gcard-back p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text)
+    }
+
+    /* image auto-scales the card: set width, height follows the image's aspect ratio */
+    .gcard-front img {
+      display: block;
+      height: 240px;
+      width: auto;
+      max-width: none
+    }
+
+    .gph {
+      width: 260px;
+      height: 240px;
+      background: var(--bg-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    /* contact — plain */
+    .contact-line {
+      font-size: 15px
+    }
+
+    .contact-line a {
+      font-weight: 600
+    }
+
+    /* contact modal — flat, square */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 13, 18, .55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px
+    }
+
+    .modal-overlay.open {
+      display: flex
+    }
+
+    .modal {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      max-width: 440px;
+      width: 100%;
+      padding: 26px 26px 24px;
+      position: relative
+    }
+
+    .modal h3 {
+      margin: 0 0 4px;
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 600;
+      font-size: 20px
+    }
+
+    .modal-sub {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: none;
+      border: none;
+      font-size: 22px;
+      line-height: 1;
+      color: var(--muted);
+      cursor: pointer
+    }
+
+    .modal-close:hover {
+      color: var(--text)
+    }
+
+    .modal label {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 12px
+    }
+
+    .modal input,
+    .modal textarea {
+      display: block;
+      width: 100%;
+      margin-top: 4px;
+      background: var(--bg-alt);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      resize: vertical
+    }
+
+    .modal input:focus,
+    .modal textarea:focus {
+      outline: none;
+      border-color: var(--accent)
+    }
+
+    .modal-send {
+      cursor: pointer;
+      margin-top: 2px
+    }
+
+    footer {
+      padding: 26px 0;
+      color: var(--muted);
+      font-size: 12.5px
+    }
+
+    /* ===== responsive safeguards (phone / tablet / iPad) ===== */
+    html {
+      -webkit-text-size-adjust: 100%
+    }
+
+    /* stop iOS auto-inflating text */
+    img,
+    svg,
+    video {
+      max-width: 100%;
+      height: auto
+    }
+
+    /* media never overflows */
+    * {
+      overflow-wrap: break-word;
+      word-break: break-word
+    }
+
+    /* long words/URLs wrap */
+    .container,
+    .nav-inner {
+      width: 100%
+    }
+
+    /* tablet / iPad (portrait ~768px and below) */
+    @media (max-width:820px) {
+      body {
+        font-size: 16.5px
+      }
+
+      .container,
+      .nav-inner {
+        padding-left: 20px;
+        padding-right: 20px
+      }
+
+      h2 {
+        font-size: 24px
+      }
+    }
+
+    /* phone (~600px and below) */
+    @media (max-width:600px) {
+      body {
+        font-size: 16px
+      }
+
+      .container,
+      .nav-inner {
+        padding-left: 16px;
+        padding-right: 16px
+      }
+
+      section {
+        padding: 30px 0
+      }
+
+      h2 {
+        font-size: 22px
+      }
+
+      .hero {
+        padding: 36px 0 30px
+      }
+
+      .hero-body h1 {
+        font-size: 30px
+      }
+
+      /* fixed size on phone (not scaled) */
+      .hero-body .role {
+        font-size: 15px
+      }
+
+      .hero-body p {
+        font-size: 15.5px
+      }
+
+      .btn {
+        font-size: 14px;
+        padding: 8px 14px
+      }
+
+      .honors {
+        grid-template-columns: 1fr
+      }
+
+      /* single column on phone */
+      .honor dl {
+        grid-template-columns: 1fr
+      }
+
+      /* stack the label/value pairs */
+      .honor dt {
+        margin-top: 6px
+      }
+
+      .bottom-split {
+        grid-template-columns: 1fr;
+        gap: 28px
+      }
+
+      .exp-card {
+        padding-left: 16px
+      }
+
+      .nav .theme-btn {
+        margin-left: auto
+      }
+
+      /* keep toggle reachable */
+      .gcard-front img,
+      .gph {
+        height: 200px
+      }
+
+      /* smaller gallery cards (same height, width follows photo) */
+      .gph {
+        width: 220px
+      }
+    }
+
+    /* very small phones */
+    @media (max-width:380px) {
+      .hero-body h1 {
+        font-size: 26px
+      }
+
+      .feat-thumb {
+        width: 44px;
+        height: 44px
+      }
+    }
+
+    /* honor detail dropdowns already fixed-scale on small screens */
+    @media (hover:none) {
+      .gcard:hover .gcard-inner {
+        transform: none
+      }
+
+      /* touch: use tap-to-flip, not hover */
+    }
+
+    /* ===== FUN MODE (toggle in the top nav). Built from the resume content below, so edit once. ===== */
+    .theme-btn {
+      border-radius: 99px;
+      font-weight: 600;
+      padding: 5px 13px
+    }
+
+    body.fun-on .theme-btn {
+      background: #ffd400;
+      border-color: #1d1b18;
+      color: #1d1b18
+    }
+
+    #fun {
+      display: none
+    }
+
+    body.fun-on>*:not(#fun):not(header.nav):not(script):not(style) {
+      display: none !important
+    }
+
+    body.fun-on #fun {
+      display: block
+    }
+
+    body.fun-on .nav a.hide-sm {
+      display: none
+    }
+
+    body.fun-on {
+      background-color: #f5efe3;
+      background-image: radial-gradient(rgba(0, 0, 0, .035) 1px, transparent 1px);
+      background-size: 6px 6px;
+      color: #1d1b18
+    }
+
+    body.fun-on header.nav {
+      background: #f5efe3;
+      border-bottom: 2px solid #1d1b18
+    }
+
+    body.fun-on .brand {
+      color: #1d1b18
+    }
+
+    #fun {
+      --paper: #f5efe3;
+      --ink: #1d1b18;
+      --fa: #2456d6;
+      --fmuted: #6a645a;
+      --fline: #d8cfbd;
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--ink)
+    }
+
+    #fun a {
+      color: inherit
+    }
+
+    #fun .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 28px
+    }
+
+    #fun .hand {
+      font-family: 'Caveat', cursive;
+      font-weight: 500
+    }
+
+    #fun nav.fnav {
+      display: flex;
+      gap: 22px;
+      justify-content: flex-end;
+      padding: 18px 0;
+      font-size: 14px;
+      letter-spacing: .06em;
+      text-transform: uppercase
+    }
+
+    #fun nav.fnav a {
+      text-decoration: none
+    }
+
+    #fun nav.fnav a:hover {
+      color: var(--fa)
+    }
+
+    #fun .fhero {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 30px;
+      align-items: center;
+      padding: 10px 0 50px
+    }
+
+    #fun .fhero h1 {
+      font-family: Fraunces, serif;
+      font-weight: 900;
+      font-size: clamp(54px, 8.4vw, 118px);
+      line-height: .92;
+      margin: 0 0 18px;
+      letter-spacing: -.02em
+    }
+
+    #fun .fhero h1 em {
+      font-weight: 400;
+      font-style: italic;
+      color: var(--fa)
+    }
+
+    #fun .fline {
+      font-size: 15px;
+      color: var(--fmuted);
+      margin: 0 0 16px;
+      max-width: 52ch
+    }
+
+    #fun .fbiosec {
+      padding: 10px 0 60px;
+      border: 0
+    }
+
+    #fun .fbio {
+      max-width: 820px
+    }
+
+    #fun .fbio p {
+      font-size: 19.5px;
+      color: #2d2a25;
+      max-width: 72ch;
+      line-height: 1.8;
+      margin: 0 0 22px
+    }
+
+    #fun .fbio a {
+      color: var(--fa);
+      text-decoration: underline
+    }
+
+    #fun .fbtns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px
+    }
+
+    #fun .fbtn {
+      display: inline-block;
+      border: 2px solid var(--ink);
+      padding: 10px 20px;
+      border-radius: 99px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      background: transparent;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--ink)
+    }
+
+    #fun .fbtn.solid {
+      background: var(--ink);
+      color: var(--paper)
+    }
+
+    #fun .fbtn:hover {
+      background: var(--fa);
+      border-color: var(--fa);
+      color: #fff;
+      text-decoration: none
+    }
+
+    #fun .collage {
+      position: relative;
+      height: 620px
+    }
+
+    #fun .pol {
+      position: absolute;
+      background: #fff;
+      padding: 12px 12px 44px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, .22);
+      transition: transform .25s;
+      margin: 0
+    }
+
+    #fun .pol img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%
+    }
+
+    #fun .pol .cap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 8px;
+      text-align: center;
+      font-family: Caveat, cursive;
+      font-size: 22px;
+      line-height: 1
+    }
+
+    #fun .pol:hover {
+      transform: rotate(0) scale(1.04) !important;
+      z-index: 20
+    }
+
+    #fun .pol .tape {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      width: 90px;
+      height: 26px;
+      margin-left: -45px;
+      background: rgba(255, 213, 79, .7);
+      transform: rotate(-3deg)
+    }
+
+    #fun .p1 {
+      width: 300px;
+      height: 380px;
+      left: 10px;
+      top: 20px;
+      transform: rotate(-5deg);
+      z-index: 2
+    }
+
+    #fun .p2 {
+      width: 300px;
+      height: 230px;
+      right: 0;
+      top: 0;
+      transform: rotate(4deg);
+      z-index: 3
+    }
+
+    #fun .p3 {
+      width: 270px;
+      height: 300px;
+      right: 30px;
+      bottom: 10px;
+      transform: rotate(-3deg);
+      z-index: 4
+    }
+
+    #fun .p4 {
+      width: 220px;
+      height: 280px;
+      left: 40px;
+      bottom: 0;
+      transform: rotate(6deg);
+      z-index: 5
+    }
+
+    #fun .marq {
+      border-top: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      overflow: hidden;
+      background: var(--fa);
+      color: #fff
+    }
+
+    #fun .marq div {
+      display: flex;
+      width: max-content;
+      animation: funmq 70s linear infinite;
+      padding: 12px 0
+    }
+
+    #fun .marq:hover div {
+      animation-play-state: paused
+    }
+
+    #fun .marq span {
+      font-family: Fraunces, serif;
+      font-style: italic;
+      font-size: 26px;
+      padding: 0 26px;
+      white-space: nowrap
+    }
+
+    #fun .marq span b {
+      font-style: normal;
+      font-weight: 900;
+      margin-right: .35em
+    }
+
+    #fun .marq span:after {
+      content: "\2726";
+      margin-left: 52px;
+      font-style: normal
+    }
+
+    @keyframes funmq {
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    #fun section {
+      padding: 64px 0;
+      border: 0
+    }
+
+    #fun h2 {
+      font-family: Fraunces, serif;
+      font-weight: 900;
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1;
+      margin: 0 0 8px;
+      letter-spacing: -.01em;
+      color: var(--ink)
+    }
+
+    #fun h2 small {
+      display: block;
+      font-family: Caveat, cursive;
+      font-weight: 500;
+      color: var(--fa);
+      font-size: 28px;
+      margin-bottom: 4px
+    }
+
+    #fun .lead {
+      color: var(--fmuted);
+      max-width: 60ch;
+      margin: 0 0 30px
+    }
+
+    #fun .clips {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px
+    }
+
+    #fun .clip {
+      display: block;
+      background: #fffdf7;
+      border: 1px solid var(--fline);
+      padding: 18px 18px 16px;
+      text-decoration: none;
+      box-shadow: 3px 4px 0 var(--fline);
+      transition: transform .2s
+    }
+
+    #fun .clip:nth-child(odd) {
+      transform: rotate(-.8deg)
+    }
+
+    #fun .clip:nth-child(even) {
+      transform: rotate(.7deg)
+    }
+
+    #fun .clip:hover {
+      transform: rotate(0) translateY(-3px);
+      box-shadow: 5px 7px 0 var(--fa);
+      text-decoration: none
+    }
+
+    #fun .clip .when {
+      display: block;
+      font-family: Caveat, cursive;
+      font-size: 24px;
+      color: var(--fa);
+      line-height: 1;
+      margin-bottom: 6px
+    }
+
+    #fun .clip b {
+      display: block;
+      font-family: Fraunces, serif;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      margin-bottom: 6px
+    }
+
+    #fun .clip span.t {
+      font-family: Fraunces, serif;
+      font-size: 19px;
+      line-height: 1.25;
+      display: block
+    }
+
+    #fun .clip i {
+      display: block;
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--fmuted);
+      font-style: normal
+    }
+
+    #fun .wallsec {
+      background: rgba(0, 0, 0, .03)
+    }
+
+    #fun .wallgrid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px
+    }
+
+    #fun .tile {
+      background: #fff;
+      padding: 10px 10px 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .18);
+      position: relative;
+      margin: 0;
+      transition: opacity .65s ease, transform .65s ease
+    }
+
+    #fun .tile:nth-child(3n+1) {
+      transform: rotate(-1.6deg)
+    }
+
+    #fun .tile:nth-child(3n+2) {
+      transform: rotate(1.2deg)
+    }
+
+    #fun .tile:nth-child(3n) {
+      transform: rotate(-.5deg)
+    }
+
+    #fun .tile .ph {
+      aspect-ratio: 1/1.08;
+      overflow: hidden;
+      background: #e9e1d0
+    }
+
+    #fun .tile img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%
+    }
+
+    #fun .tile .cap {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-top: 8px;
+      min-height: 3.15em;
+      text-align: center;
+      font-family: Caveat, cursive;
+      font-size: 17px;
+      line-height: 1.05;
+      transition: opacity .65s
+    }
+
+    #fun .tile.out {
+      opacity: 0
+    }
+
+    #fun .tile.out .cap {
+      opacity: 0
+    }
+
+    #fun .cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px
+    }
+
+    #fun .row {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--fline)
+    }
+
+    #fun .row i {
+      display: block;
+      font-style: normal;
+      font-family: Caveat, cursive;
+      font-size: 22px;
+      color: var(--fa);
+      line-height: 1
+    }
+
+    #fun .row b {
+      font-family: Fraunces, serif;
+      font-size: 20px;
+      line-height: 1.2;
+      display: block
+    }
+
+    #fun .row span {
+      display: block;
+      color: var(--fmuted);
+      font-size: 15px
+    }
+
+    #fun .proj {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 34px;
+      border-radius: 6px
+    }
+
+    #fun .proj .kick {
+      font-family: Caveat, cursive;
+      font-size: 26px;
+      color: #9cc3ff
+    }
+
+    #fun .proj h3 {
+      font-family: Fraunces, serif;
+      font-size: 30px;
+      line-height: 1.1;
+      margin: 4px 0 12px;
+      color: var(--paper)
+    }
+
+    #fun .proj .aff {
+      font-size: 13px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      opacity: .75;
+      margin: 0 0 12px
+    }
+
+    #fun .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px 28px;
+      margin-top: 18px
+    }
+
+    #fun .stats div b {
+      display: block;
+      font-family: Fraunces, serif;
+      font-size: 30px;
+      color: #9cc3ff;
+      line-height: 1;
+      font-weight: 700
+    }
+
+    #fun .stats div span {
+      font-size: 13px;
+      opacity: .8
+    }
+
+    #fun .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 16px
+    }
+
+    #fun .chips span {
+      border: 1px solid rgba(255, 255, 255, .35);
+      border-radius: 99px;
+      padding: 2px 10px;
+      font-size: 13px
+    }
+
+    #fun footer.ffoot {
+      padding: 50px 0 70px;
+      border-top: 2px solid var(--ink);
+      text-align: center;
+      color: var(--ink);
+      font-size: inherit
+    }
+
+    #fun .ffoot .big {
+      font-family: Fraunces, serif;
+      font-style: italic;
+      font-size: clamp(30px, 5vw, 60px);
+      line-height: 1.1
+    }
+
+    #fun .ffoot small {
+      display: block;
+      margin-top: 22px;
+      color: var(--fmuted);
+      font-size: 13px
+    }
+
+    @media(max-width:1000px) {
+      #fun .clips {
+        grid-template-columns: 1fr 1fr
+      }
+
+      #fun .wallgrid {
+        grid-template-columns: repeat(3, 1fr)
+      }
+    }
+
+    @media(max-width:900px) {
+      #fun .fhero {
+        grid-template-columns: 1fr
+      }
+
+      #fun .collage {
+        height: 560px;
+        max-width: 540px;
+        margin: 0 auto
+      }
+
+      #fun .cols {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media(max-width:600px) {
+      #fun .wallgrid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px
+      }
+
+      #fun .tile:nth-child(n+13) {
+        display: none
+      }
+
+      #fun .clips {
+        grid-template-columns: 1fr
+      }
+
+      #fun .wrap {
+        padding: 0 18px
+      }
+
+      #fun .collage {
+        transform: scale(.78);
+        transform-origin: top center;
+        height: 450px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      #fun .marq div {
+        animation: none
+      }
+
+      #fun .tile {
+        transition: none
+      }
+    }
+
+    /* "see my creative side" band at the end of the resume view */
+    .creative-cta {
+      background: #fff6d6;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 44px 0;
+      text-align: center
+    }
+
+    .creative-cta h2 {
+      margin: 0 0 6px;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 28px
+    }
+
+    .creative-cta p {
+      margin: 0 auto 18px;
+      max-width: 52ch;
+      color: var(--muted)
+    }
+
+    .creative-cta button {
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 11px 26px;
+      border-radius: 99px;
+      border: 2px solid #1c2026;
+      background: #ffd400;
+      color: #1c2026
+    }
+
+    .creative-cta button:hover {
+      background: #1c2026;
+      color: #ffd400
+    }
+
+    .project.wide {
+      grid-column: 1/-1
+    }
+
+    /* ===== LANDING INTRO: photos splash out like a droplet, then "how do you want to meet me?" ===== */
+    #intro { display: none }
+    body.intro-on > *:not(#intro):not(script):not(style) { display: none !important }
+    body.intro-on { background: #0f1b2d; overflow-x: hidden }
+    body.intro-on #intro { display: flex }
+    #intro { position: relative; min-height: 100vh; align-items: center; justify-content: center; color: #fff;
+      font-family: 'Source Sans 3', sans-serif }
+    #intro .ibg { position: fixed; inset: 0; overflow: hidden; z-index: 0 }
+    #intro .drop { position: absolute; left: 50%; top: 50%; width: 150px; height: 150px; margin: -75px 0 0 -75px;
+      border-radius: 50%; overflow: hidden; opacity: 0; transform: translate(0, 0) scale(.2);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, .35);
+      transition: transform .9s cubic-bezier(.2, .9, .25, 1.15), opacity .5s ease, filter 1.2s ease }
+    #intro .drop img { width: 100%; height: 100%; object-fit: cover; display: block }
+    #intro .drop.in { opacity: 1 }
+    #intro.settled .drop { filter: saturate(.75) brightness(.42) }
+    #intro .ring { position: absolute; left: 50%; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px;
+      border-radius: 50%; border: 2px solid rgba(255, 255, 255, .55); animation: introRing 1.4s ease-out forwards;
+      pointer-events: none }
+    @keyframes introRing { to { transform: scale(70); opacity: 0 } }
+    #intro .ibox { position: relative; z-index: 5; width: 100%; max-width: 820px; padding: 40px 24px; text-align: center;
+      opacity: 0; transform: translateY(16px); transition: opacity .8s ease, transform .8s ease }
+    #intro.settled .ibox { opacity: 1; transform: none }
+    #intro .hi { font-family: Fraunces, serif; font-style: italic; font-size: 24px; color: #ffd400; margin: 0 0 6px }
+    #intro h1 { font-family: Fraunces, serif; font-weight: 900; font-size: clamp(46px, 8vw, 96px); line-height: .95;
+      margin: 0 0 10px; letter-spacing: -.02em; color: #fff }
+    #intro .ask { font-family: Fraunces, serif; font-size: 28px; margin: 26px 0 20px }
+    #intro .fork { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; max-width: 700px; margin: 0 auto }
+    #intro .door { display: block; text-decoration: none; border-radius: 14px; overflow: hidden; background: #fff;
+      color: #1c2026; text-align: left; transition: transform .25s ease, box-shadow .25s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .35) }
+    #intro .door:hover, #intro .door:focus-visible { transform: translateY(-6px) rotate(-1deg);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, .45); outline: none; text-decoration: none }
+    #intro .door.c:hover, #intro .door.c:focus-visible { transform: translateY(-6px) rotate(1deg) }
+    #intro .door .ph { height: clamp(260px, 44vh, 400px); background: #ccc center 22% / cover no-repeat }
+    #intro .door .t { padding: 14px 18px 18px }
+    #intro .door b { display: block; font-family: Fraunces, serif; font-size: 23px; color: #1a4b8c }
+    #intro .door span { font-size: 15px; color: #555 }
+    #intro .door.c { background: #f5efe3 }
+    #intro .door.c b { color: #2456d6 }
+    #intro .skip { position: fixed; right: 18px; bottom: 14px; z-index: 6; color: #9fb0c8; font-size: 13px;
+      background: none; border: 0; cursor: pointer; font-family: inherit }
+    .brand { cursor: pointer }
+    @media(max-width:600px) {
+      #intro .fork { grid-template-columns: 1fr }
+      #intro .door .ph { height: 260px }
+      #intro .drop { width: 90px; height: 90px; margin: -45px 0 0 -45px }
+    }
+  </style>
 </head>
+
 <body>
-
-<header class="nav">
-  <div class="nav-inner">
-    <span class="brand">Shine Miles Gerkariah</span>
-    <a href="#about" class="hide-sm">About</a>
-    <a href="#experience" class="hide-sm">Experience</a>
-    <a href="#projects" class="hide-sm">Projects</a>
-    <a href="#publications" class="hide-sm">Publications</a>
-    <a href="#honors" class="hide-sm">Honors</a>
-    <a href="#contact" class="hide-sm">Contact</a>
-    <button class="theme-btn" id="themeBtn" title="Toggle dark mode">Dark</button>
-  </div>
-</header>
-
-<!-- HERO / BIO -->
-<div class="hero" id="about">
-  <div class="container hero-grid">
-    <div class="avatar" id="avatar" role="img" aria-label="Portrait of Shine Gerkariah, smiling, wearing glasses and a dark suit">SG</div>
-    <div class="hero-body">
+  <script>
+    // show the landing intro on a fresh visit (not when a link points at a section or a mode)
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search);
+        if (!q.get('mode') && !location.hash && !sessionStorage.getItem('introSeen')) document.body.classList.add('intro-on');
+      } catch (e) { }
+    })();
+  </script>
+  <div id="intro">
+    <div class="ibg" id="introBg"></div>
+    <div class="ibox">
+      <p class="hi">hi, I'm</p>
       <h1>Shine Miles Gerkariah</h1>
-      <div class="role">Engineering + Computational Chemistry &amp; Chemical Physics &middot; Brown University</div>
-      <p>
-        Shine Miles Gerkariah is an Engineering + Computational Chemistry and Chemical Physics concentrator
-        at Brown University, enrolled in the Program in Liberal Medical Education (PLME), Brown's combined
-        BS/MD program. Shine joined Professor Mehdi Saligane's ReaLLMASIC Lab at Brown in August 2026,
-        working on biomedical signal processing and machine learning for multimodal sensor fusion, using
-        signal processing to support bioinstrumentation design. Shine's industry work &mdash; two Hardware Development Engineer
-        internships at Amazon Lab126 and a Product Design Engineer role with NASA &mdash; has centered on
-        human-interaction technology and multimodal signal processing for wearables.
-      </p>
-      <p>
-        For 2026&ndash;2027, Shine is an Obama-Chesky Voyager Scholar, a Millennium Fellow, and an EDGE
-        Consortium Scholar. At Brown, Shine founded and leads Amazon Web Services (AWS) at Brown and serves as
-        president of <a href="https://gerkariah.github.io/furm/" target="_blank" rel="noopener">PLME FURM</a> (First-Generation and Underrepresented in Research and Medicine).
-      </p>
-      <div class="hero-links">
-        <a class="btn" href="mailto:shine@brown.edu">Email</a>
-        <a class="btn" href="cv.pdf">Curriculum Vitae</a>
+      <p class="ask">How do you want to meet me?</p>
+      <div class="fork">
+        <a class="door p" href="?mode=resume" data-mode="resume">
+          <div class="ph" role="img" aria-label="Shine's headshot" style="background-image:url('photos/archived-photos/main-black-headshot.jpeg')"></div>
+          <div class="t"><b>The Professional Version</b><span>Résumé, research, experience, honors.</span></div></a>
+        <a class="door c" href="?mode=fun" data-mode="fun">
+          <div class="ph" role="img" aria-label="Shine in a cowboy hat in front of a Voyager banner" style="background-image:url('photos/2026-obama/cover-selfie-next-to-banner.jpeg')"></div>
+          <div class="t"><b>The Creative Version</b><span>Photos, color, and the people along the way.</span></div></a>
+      </div>
+    </div>
+    <button class="skip" id="introSkip" type="button">skip animation</button>
+  </div>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <span class="brand" id="brand" title="Back to the start">Shine Miles Gerkariah</span>
+      <a href="#about" class="hide-sm">About</a>
+      <a href="#experience" class="hide-sm">Experience</a>
+      <a href="#projects" class="hide-sm">Projects</a>
+      <a href="#publications" class="hide-sm">Publications</a>
+      <a href="#honors" class="hide-sm">Honors</a>
+      <a href="#contact" class="hide-sm">Contact</a>
+      <button class="theme-btn" id="modeBtn" type="button" title="Switch between résumé mode and fun mode"
+        aria-pressed="false">Fun mode</button>
+    </div>
+  </header>
+  <div id="fun" aria-live="polite"></div>
+
+  <!-- HERO / BIO -->
+  <div class="hero" id="about">
+    <div class="container hero-grid">
+      <div class="avatar" id="avatar" role="img"
+        aria-label="Portrait of Shine Gerkariah, smiling, wearing glasses and a dark suit">SG</div>
+      <div class="hero-body">
+        <h1>Shine Miles Gerkariah</h1>
+        <div class="role">Engineering + Computational Chemistry &amp; Chemical Physics &middot; Brown University</div>
+        <p>
+          Shine Miles Gerkariah is an Engineering + Computational Chemistry and Chemical Physics concentrator
+          at Brown University, enrolled in the Program in Liberal Medical Education (PLME), Brown's combined
+          BS/MD program. Shine joined Professor Mehdi Saligane's ReaLLMASIC Lab at Brown in August 2026,
+          working on biomedical signal processing and machine learning for multimodal sensor fusion, using
+          signal processing to support bioinstrumentation design. Shine's industry work &mdash; two Hardware Development
+          Engineer
+          internships at Amazon Lab126 and a Product Design Engineer role with NASA &mdash; has centered on
+          human-interaction technology and multimodal signal processing for wearables.
+        </p>
+        <p>
+          For 2026&ndash;2027, Shine is an <a href="voyager-summit-2026-12-28.html">Obama-Chesky Voyager Scholar</a>, a
+          Millennium Fellow, and an EDGE
+          Consortium Scholar. At Brown, Shine founded and leads Amazon Web Services (AWS) at Brown and serves as
+          president of <a href="https://gerkariah.github.io/furm/" target="_blank" rel="noopener">PLME FURM</a>
+          (First-Generation and Underrepresented in Research and Medicine).
+        </p>
+        <div class="hero-links">
+          <a class="btn" href="mailto:shine@brown.edu">Email</a>
+          <a class="btn" href="cv.pdf">Curriculum Vitae</a>
+        </div>
       </div>
     </div>
   </div>
-</div>
 
-<!-- INTERESTS -->
-<!-- EDUCATION (left) + INTERESTS (right) split -->
-<section id="about-split">
-  <div class="container split">
-    <div id="education">
-      <h2>Education</h2>
-      <div class="rows">
-        <div>
-          <h3>B.S. in Engineering + Computational Chemistry &amp; Chemical Physics</h3>
-          <div class="org">Brown University</div>
-          <div class="meta">Program in Liberal Medical Education (PLME, BS/MD) &middot; Expected 2028</div>
-          <details class="cw">
-            <summary>Selected Coursework</summary>
-            <div class="cw-body">
-              <div class="cw-group">
-                <span class="cw-head">Physics &amp; Engineering</span>
-                <p>Introduction to Engineering: Design; Engineering Statics and Dynamics; Electrical Circuits and Signals; Instrumentation Design; Linear System Analysis; Materials Science; Thermodynamics; Electricity and Magnetism; Biomedical Systems and Industrial Perspectives: Imaging, Delivery, &amp; Monitoring (Spring 2027)</p>
+  <!-- INTERESTS -->
+  <!-- EDUCATION (left) + INTERESTS (right) split -->
+  <section id="about-split">
+    <div class="container split">
+      <div id="education">
+        <h2>Education</h2>
+        <div class="rows">
+          <div>
+            <h3>B.S. in Engineering + Computational Chemistry &amp; Chemical Physics</h3>
+            <div class="org">Brown University</div>
+            <div class="meta">Program in Liberal Medical Education (PLME, BS/MD) &middot; Expected 2028</div>
+            <details class="cw">
+              <summary>Selected Coursework</summary>
+              <div class="cw-body">
+                <div class="cw-group">
+                  <span class="cw-head">Physics &amp; Engineering</span>
+                  <p>Introduction to Engineering: Design; Engineering Statics and Dynamics; Electrical Circuits and
+                    Signals; Instrumentation Design; Linear System Analysis; Materials Science; Thermodynamics;
+                    Electricity and Magnetism; Biomedical Systems and Industrial Perspectives: Imaging, Delivery, &amp;
+                    Monitoring (Spring 2027)</p>
+                </div>
+                <div class="cw-group">
+                  <span class="cw-head">Mathematics</span>
+                  <p>Single Variable Calculus II; Multivariable Calculus; Applied Ordinary Differential Equations;
+                    Linear Algebra; Introduction to Probability and Statistics with Calculus; Logic</p>
+                </div>
+                <div class="cw-group">
+                  <span class="cw-head">Computer Science &amp; Data</span>
+                  <p>Computing Foundations: Data; Computer Science: An Integrated Introduction; Introduction to
+                    Computational Physics and Data Analysis; Mathematics in Machine Learning; Cryptographic Systems
+                    (Spring 2027)</p>
+                </div>
+                <div class="cw-group">
+                  <span class="cw-head">Chemical &amp; Life Sciences</span>
+                  <p>The Foundation of Living Systems; Genetics; Cell and Molecular Biology; Equilibrium, Rate, and
+                    Structure; Organic Chemistry I; Physical and Quantum Chemistry; Medicine in Austere Settings (Winter
+                    2027); Biochemistry (Spring 2027); Physical Chemistry: Thermodynamics and Statistical Mechanics
+                    (Spring 2027); Undergraduate Research in Chemistry (Spring 2027)</p>
+                </div>
               </div>
-              <div class="cw-group">
-                <span class="cw-head">Mathematics</span>
-                <p>Single Variable Calculus II; Multivariable Calculus; Applied Ordinary Differential Equations; Linear Algebra; Introduction to Probability and Statistics with Calculus; Logic</p>
-              </div>
-              <div class="cw-group">
-                <span class="cw-head">Computer Science &amp; Data</span>
-                <p>Computing Foundations: Data; Computer Science: An Integrated Introduction; Introduction to Computational Physics and Data Analysis; Mathematics in Machine Learning; Cryptographic Systems (Spring 2027)</p>
-              </div>
-              <div class="cw-group">
-                <span class="cw-head">Chemical &amp; Life Sciences</span>
-                <p>The Foundation of Living Systems; Genetics; Cell and Molecular Biology; Equilibrium, Rate, and Structure; Organic Chemistry I; Physical and Quantum Chemistry; Medicine in Austere Settings (Winter 2027); Biochemistry (Spring 2027); Physical Chemistry: Thermodynamics and Statistical Mechanics (Spring 2027); Undergraduate Research in Chemistry (Spring 2027)</p>
-              </div>
-            </div>
-          </details>
-        </div>
-        <div>
-          <h3>Dual Enrollment &amp; Honors Research</h3>
-          <div class="org">The University of Texas at Austin</div>
-          <div class="meta">Mathematics &amp; Computer Science &middot; 4.0/4.0 GPA</div>
-          <details class="cw">
-            <summary>Selected Coursework</summary>
-            <div class="cw-body">
-              <div class="cw-group">
-                <span class="cw-head">OnRamps Dual Enrollment (UT Austin credit)</span>
-                <p>Geoscience; Computer Science</p>
-              </div>
-              <div class="cw-group">
-                <span class="cw-head">High School Summer Research Academy</span>
-                <p>NSC 309: Advanced Research Specialization (Mathematics &amp; Computer Science); Research Methods &amp; Ethics Seminar</p>
-              </div>
-            </div>
-          </details>
-        </div>
-        <div>
-          <h3>Biotechnical Engineering &amp; Biotechnology</h3>
-          <div class="org">Young Women's Leadership Academy at Arnold</div>
-          <div class="meta">Valedictorian &middot; 4.0/4.0 GPA &middot; ACT 36/36</div>
-          <details class="cw">
-            <summary>Selected Coursework</summary>
-            <div class="cw-body">
-              <p class="cw-note">STEM coursework.</p>
-              <div class="cw-group">
-                <span class="cw-head">Biosciences &amp; Biotechnology</span>
-                <p>Principles of Biosciences; Biotechnology I; Biotechnology II; Practicum in Biotechnology; Gifted &amp; Talented Biology; Advanced Biology; AP Biology</p>
-              </div>
-              <div class="cw-group">
-                <span class="cw-head">Chemistry &amp; Physics</span>
-                <p>Gifted &amp; Talented Chemistry; AP Physics 1; OnRamps Geoscience</p>
-              </div>
-              <div class="cw-group">
-                <span class="cw-head">Mathematics</span>
-                <p>Gifted &amp; Talented Algebra I; Gifted &amp; Talented Geometry; College Algebra; AP Calculus AB; AP Statistics</p>
-              </div>
-              <div class="cw-group">
-                <span class="cw-head">Computer Science &amp; Engineering</span>
-                <p>OnRamps Computer Science; Robotics I; Advanced Robotics for Automation</p>
-              </div>
-            </div>
-          </details>
-        </div>
-      </div>
-    </div>
-    <div id="featured">
-      <h2>Featured</h2>
-      <div class="feat-list">
-        <!-- Each item: optional thumbnail + outlet + title, links out. Newest first. -->
-        <a class="feat" href="#" target="_blank" rel="noopener">
-          <div class="feat-thumb" role="img" aria-label="Pile of round FURM Brown PLME buttons" style="background-image:url('photos/brown-FURM-buttons-on-table.jpeg')"></div>
-          <div class="feat-text">
-            <span class="feat-outlet">PLME Spotlight</span>
-            <span class="feat-title">Shine Gerkariah, Class of '28 / MD '32</span>
-          </div>
-        </a>
-        <a class="feat" href="#" target="_blank" rel="noopener">
-          <div class="feat-thumb" role="img" aria-label="Shine smiling outdoors in glasses and a floral patterned shirt" style="background-image:url('photos/high-school-senior-photoshoot-headshot-spring-2024.jpeg');background-position:center 22%"></div>
-          <div class="feat-text">
-            <span class="feat-outlet">Buoy at Brown</span>
-            <span class="feat-title">Embracing the multitudes within yourself</span>
-          </div>
-        </a>
-        <a class="feat" href="#" target="_blank" rel="noopener">
-          <div class="feat-thumb">IMG</div>
-          <div class="feat-text">
-            <span class="feat-outlet">Coca-Cola Scholars Foundation</span>
-            <span class="feat-title">Scholar Accolades</span>
-          </div>
-        </a>
-      </div>
-      <a class="feat-all" href="features.html">View all featured &rarr;</a>
-    </div>
-  </div>
-</section>
-
-<!-- RESEARCH FOCUS — flat columns, no emoji -->
-<section id="focus">
-  <div class="container">
-    <h2>Research Focus and Interests</h2>
-    <div class="focus">
-      <div class="focus-col">
-        <div class="k">Application</div>
-        <h3>Health &amp; Biosensing</h3>
-        <p>Human-Centered Medical Technology &amp; Diagnostics</p>
-      </div>
-      <div class="focus-col">
-        <div class="k">Abstraction</div>
-        <h3>Signals &amp; Software</h3>
-        <p>Signal Processing, ML Pipelines &amp; Data-Driven Modeling</p>
-      </div>
-      <div class="focus-col">
-        <div class="k">Hardware</div>
-        <h3>Sensors &amp; Systems</h3>
-        <p>Circuits, Instrumentation &amp; Embedded Measurement</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- EXPERIENCE (college-era + Amazon, from updated résumé) -->
-<section id="experience">
-  <div class="container">
-    <h2>Experience: College</h2>
-    <p class="lead" style="margin:-8px 0 18px">Filter by organization below; earlier work is under <a href="before-brown.html">Before Brown</a>.</p>
-    <div class="filters" id="expFilters">
-      <button class="filter active" data-filter="all">All</button>
-      <button class="filter" data-filter="amazon">Amazon</button>
-      <button class="filter" data-filter="brown">Brown</button>
-      <button class="filter" data-filter="nasa">NASA</button>
-      <button class="filter" data-filter="vocel">VOCEL</button>
-    </div>
-
-    <div class="exp-grid" id="expGrid">
-      <article class="exp-card" data-org="brown" id="exp-reallmasic">
-        <span class="exp-badge">Brown University · ReaLLMASIC Lab</span>
-        <h3>Undergraduate Researcher: Biomedical Signal Processing &amp; Machine Learning</h3>
-        <div class="org">ReaLLMASIC Lab · Advised by Professor Mehdi Saligane</div>
-        <div class="meta">School of Engineering, Brown University · Aug 2026 – Present · Providence, RI</div>
-        <div class="exp-spec">
-          <div><span class="lbl">Skills Learned:</span> Signal Processing, Machine Learning, Multimodal Sensor Fusion, Bioinstrumentation Design</div>
-          <div><span class="lbl">Description:</span> Work on biomedical signal processing and machine learning for multimodal sensor fusion, using signal processing to support bioinstrumentation design.</div>
-        </div>
-      </article>
-      <article class="exp-card" data-org="amazon" id="exp-algorithms">
-        <span class="exp-badge">Amazon Lab126</span>
-        <h3>Hardware Development Engineer Intern — Sensor Algorithms Team</h3>
-        <div class="org">Amazon · Hardware Technology &amp; Architecture</div>
-        <div class="meta">June 2026 – Sep 2026 · Sunnyvale, CA</div>
-        <div class="exp-spec">
-          <div style="margin-bottom:12px">
-            <div><b>Project 1 — Optical sensor, consumer device.</b> Led data collection for an optical sensor in a consumer device, then developed a software finite state machine (FSM).</div>
-            <div style="margin-left:16px"><span class="lbl">Skills Learned:</span> Vendor Management, Signal Processing, Prototype Testing</div>
-            <div style="margin-left:16px"><span class="lbl">Additional Info:</span> Flagged slight variations across prototype builds. AI-assisted programming tools used.</div>
+            </details>
           </div>
           <div>
-            <div><b>Project 2 — Predictive modeling.</b> Built machine learning (ML) pipelines to process electroencephalography (EEG) and pupillometry data for a predictive-modeling project.</div>
-            <div style="margin-left:16px"><span class="lbl">Skills Learned:</span> Machine Learning, Signal Processing, Technical Writing &amp; Documentation</div>
-            <div style="margin-left:16px"><span class="lbl">Additional Info:</span> AI-assisted programming tools used.</div>
+            <h3>Dual Enrollment &amp; Honors Research</h3>
+            <div class="org">The University of Texas at Austin</div>
+            <div class="meta">Mathematics &amp; Computer Science &middot; 4.0/4.0 GPA</div>
+            <details class="cw">
+              <summary>Selected Coursework</summary>
+              <div class="cw-body">
+                <div class="cw-group">
+                  <span class="cw-head">OnRamps Dual Enrollment (UT Austin credit)</span>
+                  <p>Geoscience; Computer Science</p>
+                </div>
+                <div class="cw-group">
+                  <span class="cw-head">High School Summer Research Academy</span>
+                  <p>NSC 309: Advanced Research Specialization (Mathematics &amp; Computer Science); Research Methods
+                    &amp; Ethics Seminar</p>
+                </div>
+              </div>
+            </details>
+          </div>
+          <div>
+            <h3>Biotechnical Engineering &amp; Biotechnology</h3>
+            <div class="org">Young Women's Leadership Academy at Arnold</div>
+            <div class="meta">Valedictorian &middot; 4.0/4.0 GPA &middot; ACT 36/36</div>
+            <details class="cw">
+              <summary>Selected Coursework</summary>
+              <div class="cw-body">
+                <p class="cw-note">STEM coursework.</p>
+                <div class="cw-group">
+                  <span class="cw-head">Biosciences &amp; Biotechnology</span>
+                  <p>Principles of Biosciences; Biotechnology I; Biotechnology II; Practicum in Biotechnology; Gifted
+                    &amp; Talented Biology; Advanced Biology; AP Biology</p>
+                </div>
+                <div class="cw-group">
+                  <span class="cw-head">Chemistry &amp; Physics</span>
+                  <p>Gifted &amp; Talented Chemistry; AP Physics 1; OnRamps Geoscience</p>
+                </div>
+                <div class="cw-group">
+                  <span class="cw-head">Mathematics</span>
+                  <p>Gifted &amp; Talented Algebra I; Gifted &amp; Talented Geometry; College Algebra; AP Calculus AB;
+                    AP Statistics</p>
+                </div>
+                <div class="cw-group">
+                  <span class="cw-head">Computer Science &amp; Engineering</span>
+                  <p>OnRamps Computer Science; Robotics I; Advanced Robotics for Automation</p>
+                </div>
+              </div>
+            </details>
           </div>
         </div>
-      </article>
-      <article class="exp-card" data-org="brown">
-        <span class="exp-badge">Brown University</span>
-        <h3>Gender &amp; Sexuality Peer Counselor (GSPC)</h3>
-        <div class="org">Sarah Doyle Center for Women and Gender · Brown University</div>
-        <div class="meta">Sep 2025 – Present · Providence, RI</div>
-        <div class="exp-spec">
-          <div><span class="lbl">Skills Learned:</span> Peer Counseling, Empathetic Listening, Crisis Response, Resource Referral, Event Facilitation</div>
-          <div><span class="lbl">Additional Info:</span> Provide peer counseling and resource guidance for students exploring gender identity and sexuality, and host community events fostering inclusion and well-being.</div>
-        </div>
-      </article>
-      <article class="exp-card" data-org="brown">
-        <span class="exp-badge">Brown University</span>
-        <h3>Undergraduate Teaching Assistant — BIOL 0200: The Foundation of Living Systems</h3>
-        <div class="org">Department of Biology / Multidisciplinary Teaching Labs · Brown University</div>
-        <div class="meta">Sep 2026 – Present · Providence, RI</div>
-        <div class="exp-spec">
-          <div><span class="lbl">Hardware &amp; Equipment Worked With:</span> Pipettes, Micropipettes, Microscopes, Hot Plates, and Standard Wet-Lab Instrumentation</div>
-          <div><span class="lbl">Skills Learned:</span> Teaching, Experimental Design, Data Analysis, Lab Operations</div>
-          <div><span class="lbl">Additional Info:</span> Support instruction and facilitate weekly lab sessions and office hours for an introductory biology course spanning molecular, cellular, and systems-level concepts.</div>
-        </div>
-      </article>
-      <article class="exp-card" data-org="brown">
-        <span class="exp-badge">Brown University</span>
-        <h3>Student Accessibility Services (SAS) Mentor</h3>
-        <div class="org">Student Accessibility Services · Brown University</div>
-        <div class="meta">Sep 2025 – Jun 2026 · Providence, RI</div>
-        <div class="exp-spec">
-          <div><span class="lbl">Skills Learned:</span> Mentorship, Resource Navigation, Relationship-Building, Community-Building</div>
-          <div><span class="lbl">Additional Info:</span> Supported students with disabilities through their transition to college, meeting regularly with mentees and fostering belonging through social events and study sessions.</div>
-        </div>
-      </article>
-      <article class="exp-card" data-org="vocel">
-        <span class="exp-badge">VOCEL</span>
-        <h3>AI Governance &amp; Risk Intern</h3>
-        <div class="org">VOCEL</div>
-        <div class="meta">Jan 2026 · Internship</div>
-        <div class="exp-spec">
-          <div><span class="lbl">Skills Learned:</span> AI Governance Research, Literature Review, Presenting to Committees</div>
-          <div><span class="lbl">Additional Info:</span> Researched AI governance in nonprofit and education systems and presented findings to an AI committee.</div>
-        </div>
-      </article>
-      <article class="exp-card" data-org="nasa">
-        <span class="exp-badge">NASA · L'SPACE</span>
-        <h3>Product Design Engineer (Research Assistant)</h3>
-        <div class="org">NASA — L'SPACE (Team 19, TX06: Human Health, Life Support &amp; Habitation)</div>
-        <div class="meta">Aug 2025 – Dec 2025</div>
-        <div class="exp-spec">
-          <div><span class="lbl">Skills Learned:</span> Technical Design Proposals, Engineering Documentation, Design Pitching &amp; Presentation</div>
-          <div><span class="lbl">Additional Info:</span> Drafted technical design proposals for a mission concept on the mechanical engineering team, and pitched the design to reviewers and stakeholders.</div>
-        </div>
-      </article>
-      <article class="exp-card" data-org="amazon" id="exp-hardware">
-        <span class="exp-badge">Amazon Lab126</span>
-        <h3>Hardware Development Engineer Intern — Sensor Hardware Team</h3>
-        <div class="org">Amazon · Hardware Technology &amp; Architecture</div>
-        <div class="meta">May 2025 – Sep 2025 · Sunnyvale, CA</div>
-        <div class="exp-spec">
-          <div>Led data collection for electromyography (EMG), and executed signal analysis on the impact of physiological variance on signal clarity (statistics-based; no machine learning that year).</div>
-          <div><span class="lbl">Languages Used:</span> Python</div>
-          <div><span class="lbl">Skills Learned:</span> Signal Analysis, Statistics, Vendor Management, Cross-Team Communication</div>
-          <div><span class="lbl">Additional Info:</span> AI-assisted programming tools used.</div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="container">
-    <h2>Projects</h2>
-    <div class="projects">
-      <div class="project">
-        <span class="ptag">Signal Processing &middot; Machine Learning</span>
-        <h3>Multimodal Sensor Fusion for Biomedical Signals</h3>
-        <div class="affil"><a href="#exp-reallmasic">Brown University &middot; ReaLLMASIC Lab &rarr;</a></div>
-        <p>Biomedical signal processing and machine learning that combine multiple sensor streams, using signal processing to support bioinstrumentation design.</p>
-        <div class="stack"><span>Signal Processing</span><span>Machine Learning</span><span>Sensor Fusion</span><span>Bioinstrumentation</span></div>
       </div>
-      <div class="project">
-        <span class="ptag">Signal Processing &middot; Machine Learning</span>
-        <h3>ML Pipelines for Predictive Modeling</h3>
-        <div class="affil"><a href="#exp-algorithms">Amazon Lab126 &middot; Sensor Algorithms Team &rarr;</a></div>
-        <p>Built machine-learning pipelines to process EEG and pupillometry data for a predictive-modeling project (one of two projects that summer). AI-assisted programming tools used.</p>
-        <div class="stack"><span>Python</span><span>Signal Processing</span><span>Machine Learning</span></div>
-      </div>
-      <div class="project">
-        <span class="ptag">Hardware &middot; Biosensing</span>
-        <h3>Electromyography (EMG) Sensor Instrumentation</h3>
-        <div class="affil"><a href="#exp-hardware">Amazon Lab126 &middot; Sensor Hardware Team &rarr;</a></div>
-        <p>Led EMG data collection and analyzed the impact of physiological variance on signal clarity using statistics (no ML) on the Sensor Hardware team at Amazon Lab126. AI-assisted programming tools used.</p>
-        <div class="stack"><span>EMG</span><span>Signal Analysis</span><span>Statistics</span></div>
-      </div>
-      <div class="project">
-        <span class="ptag">Embedded &middot; Radio Frequency</span>
-        <h3>Doppler &amp; Range Radar</h3>
-        <div class="affil"><a href="before-brown.html">MIT Lincoln Laboratory &rarr;</a></div>
-        <p>Built Doppler and range radar systems to run experiments with electromagnetic frequencies; presented findings at MIT Lincoln Laboratory.</p>
-        <div class="stack"><span>Radar</span><span>Radio Frequency</span><span>Signal Analysis</span></div>
-      </div>
-      <div class="project">
-        <span class="ptag">Quantum &middot; Simulation</span>
-        <h3>Quantum Algorithms &amp; Circuits</h3>
-        <div class="affil"><a href="before-brown.html">MIT MITES &rarr;</a></div>
-        <p>Studied quantum algorithms (Deutsch&ndash;Jozsa) and implemented quantum circuits using IBM Quantum's Qiskit framework through MIT MITES (Minority Introduction to Engineering &amp; Science).</p>
-        <div class="stack"><span>Qiskit</span><span>Quantum</span><span>Linear Algebra</span></div>
-      </div>
-      <div class="project">
-        <span class="ptag">Computational Chemistry</span>
-        <h3>Molecular Structure Simulation</h3>
-        <div class="affil"><a href="before-brown.html">The University of Texas at Austin &rarr;</a></div>
-        <p>Configured and executed classical Molecular Dynamics (MD) simulations using Lennard-Jones potentials to study non-bonded atomic interactions. Analyzed the structural stability, geometry optimization, and thermodynamic properties of relaxed molecular clusters.</p>
-        <div class="stack"><span>Computational Chemistry</span><span>Lennard-Jones</span><span>Simulation</span></div>
+      <div id="featured">
+        <h2>Featured</h2>
+        <div class="feat-list">
+          <!-- Each item: optional thumbnail + outlet + title, links out. Newest first. -->
+          <a class="feat" data-date="Dec 2026" href="voyager-summit-2026-12-28.html">
+            <div class="feat-thumb" role="img" aria-label="Shine in a cowboy hat in front of a Voyager banner"
+              style="background-image:url('photos/2026-obama/cover-selfie-next-to-banner.jpeg');background-position:center 30%">
+            </div>
+            <div class="feat-text">
+              <span class="feat-outlet">Obama Foundation</span>
+              <span class="feat-title">Welcome to the Obama Ohana: Voyager Fall Summit</span>
+            </div>
+          </a>
+          <a class="feat" data-date="Oct 2026" href="https://brown.edu/news/2026-10-15/obama-chesky-voyager-scholars"
+            target="_blank" rel="noopener">
+            <div class="feat-thumb" role="img" aria-label="Four Brown University Voyagers standing together"
+              style="background-image:url('photos/2026-obama/brown-university-voyagers.jpeg');background-position:center 30%">
+            </div>
+            <div class="feat-text">
+              <span class="feat-outlet">Brown University</span>
+              <span class="feat-title">Four Brown University juniors awarded Obama-Chesky Voyager Scholarship for Public
+                Service</span>
+            </div>
+          </a>
+          <a class="feat" data-date="Oct 2026"
+            href="https://browndailyherald.com/article/four-brunonians-join-2026-2028-obama-chesky-voyager-scholarship-cohort-20261013"
+            target="_blank" rel="noopener">
+            <div class="feat-thumb" role="img" aria-label="Shine smiling next to a Voyager banner"
+              style="background-image:url('photos/2026-obama/selfie-next-to-voyager-banner.jpeg');background-position:center 35%">
+            </div>
+            <div class="feat-text">
+              <span class="feat-outlet">The Brown Daily Herald</span>
+              <span class="feat-title">Four Brunonians join 2026-2028 Obama-Chesky Voyager Scholarship cohort</span>
+            </div>
+          </a>
+          <a class="feat" data-date="Oct 2026"
+            href="https://www.obama.org/programs/voyager-scholarship/2026-2028/shine-gerkariah/" target="_blank"
+            rel="noopener">
+            <div class="feat-thumb" role="img" aria-label="The Voyagers welcome screen with scholar portraits"
+              style="background-image:url('photos/2026-obama/wall-gallery.jpeg');background-position:center"></div>
+            <div class="feat-text">
+              <span class="feat-outlet">Obama Foundation</span>
+              <span class="feat-title">Shine Gerkariah, 2026-2028 Voyager Scholar</span>
+            </div>
+          </a>
+          <a class="feat" href="#" target="_blank" rel="noopener">
+            <div class="feat-thumb" role="img" aria-label="Pile of round FURM Brown PLME buttons"
+              style="background-image:url('photos/archived-photos/brown-FURM-buttons-on-table.jpeg')"></div>
+            <div class="feat-text">
+              <span class="feat-outlet">PLME Spotlight</span>
+              <span class="feat-title">Shine Gerkariah, Class of '28 / MD '32</span>
+            </div>
+          </a>
+          <a class="feat" href="#" target="_blank" rel="noopener">
+            <div class="feat-thumb" role="img"
+              aria-label="Shine smiling outdoors in glasses and a floral patterned shirt"
+              style="background-image:url('photos/archived-photos/high-school-senior-photoshoot-headshot-spring-2024.jpeg');background-position:center 22%">
+            </div>
+            <div class="feat-text">
+              <span class="feat-outlet">Buoy at Brown</span>
+              <span class="feat-title">Embracing the multitudes within yourself</span>
+            </div>
+          </a>
+          <a class="feat" href="#" target="_blank" rel="noopener">
+            <div class="feat-thumb" role="img" aria-label="Shine smiling with arms crossed beside a tree"
+              style="background-image:url('photos/archived-photos/coca-cola_Shine-Gerkariah_2025.06.24.png');background-position:center 25%">
+            </div>
+            <div class="feat-text">
+              <span class="feat-outlet">Coca-Cola Scholars Foundation</span>
+              <span class="feat-title">Scholar Accolades</span>
+            </div>
+          </a>
+        </div>
+        <a class="feat-all" href="features.html">View all featured &rarr;</a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- EVENTS (replaces Talks) -->
-<!-- PUBLICATIONS & PRESENTATIONS -->
-<section id="publications">
-  <div class="container">
-    <h2>Publications &amp; Presentations</h2>
-
-    <div class="pub-list">
-      <div class="pub">
-        <div class="pub-tag">Publication</div>
-        <p class="pub-cite"><!-- TODO: paste real citation --> Publication details coming soon &mdash; peer-reviewed paper.</p>
+  <!-- RESEARCH FOCUS — flat columns, no emoji -->
+  <section id="focus">
+    <div class="container">
+      <h2>Research Focus and Interests</h2>
+      <div class="focus">
+        <div class="focus-col">
+          <div class="k">Application</div>
+          <h3>Health &amp; Biosensing</h3>
+          <p>Human-Centered Medical Technology &amp; Diagnostics</p>
+        </div>
+        <div class="focus-col">
+          <div class="k">Abstraction</div>
+          <h3>Signals &amp; Software</h3>
+          <p>Signal Processing, ML Pipelines &amp; Data-Driven Modeling</p>
+        </div>
+        <div class="focus-col">
+          <div class="k">Hardware</div>
+          <h3>Sensors &amp; Systems</h3>
+          <p>Circuits, Instrumentation &amp; Embedded Measurement</p>
+        </div>
       </div>
     </div>
+  </section>
 
-    <h3 class="sub">Posters</h3>
-    <div class="carousel" id="posterCarousel">
-      <div class="poster">
-        <div class="thumb">Poster PDF &mdash; coming soon</div>
-        <div class="pbody"><h4>Pharmacogenetics &amp; Health Equity</h4><p>MIT MITES &middot; peer-reviewed research</p></div>
+  <!-- EXPERIENCE (college-era + Amazon, from updated résumé) -->
+  <section id="experience">
+    <div class="container">
+      <h2>Experience: College</h2>
+      <p class="lead" style="margin:-8px 0 18px">Filter by organization below; earlier work is under <a
+          href="before-brown.html">Before Brown</a>.</p>
+      <div class="filters" id="expFilters">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="amazon">Amazon</button>
+        <button class="filter" data-filter="brown">Brown</button>
+        <button class="filter" data-filter="nasa">NASA</button>
+        <button class="filter" data-filter="vocel">VOCEL</button>
       </div>
-      <div class="poster">
-        <div class="thumb">Poster PDF &mdash; coming soon</div>
-        <div class="pbody"><h4>Borlaug Scholar Research</h4><p>World Food Prize Foundation</p></div>
-      </div>
-      <div class="poster">
-        <div class="thumb">Poster PDF &mdash; coming soon</div>
-        <div class="pbody"><h4>Urban Ecosystems Field Study</h4><p>The University of Texas at Austin</p></div>
+
+      <div class="exp-grid" id="expGrid">
+        <article class="exp-card" data-org="brown" id="exp-reallmasic">
+          <span class="exp-badge">Brown University · ReaLLMASIC Lab</span>
+          <h3>Undergraduate Researcher: Biomedical Signal Processing &amp; Machine Learning</h3>
+          <div class="org">ReaLLMASIC Lab · Advised by Professor Mehdi Saligane</div>
+          <div class="meta">School of Engineering, Brown University · Aug 2026 – Present · Providence, RI</div>
+          <div class="exp-spec">
+            <div><span class="lbl">Skills Learned:</span> Signal Processing, Machine Learning, Multimodal Sensor Fusion,
+              Bioinstrumentation Design</div>
+            <div><span class="lbl">Description:</span> Work on biomedical signal processing and machine learning for
+              multimodal sensor fusion, using signal processing to support bioinstrumentation design.</div>
+          </div>
+        </article>
+        <article class="exp-card" data-org="amazon" id="exp-algorithms">
+          <span class="exp-badge">Amazon Lab126</span>
+          <h3>Hardware Development Engineer Intern — Sensor Algorithms Team</h3>
+          <div class="org">Amazon · Hardware Technology &amp; Architecture</div>
+          <div class="meta">June 2026 – Sep 2026 · Sunnyvale, CA</div>
+          <div class="exp-spec">
+            <div style="margin-bottom:12px">
+              <div><b>Project 1 — Optical sensor, consumer device.</b> Led data collection for an optical sensor in a
+                consumer device, then developed a software finite state machine (FSM).</div>
+              <div style="margin-left:16px"><span class="lbl">Skills Learned:</span> Vendor Management, Signal
+                Processing, Prototype Testing</div>
+              <div style="margin-left:16px"><span class="lbl">Additional Info:</span> Flagged slight variations across
+                prototype builds. AI-assisted programming tools used.</div>
+            </div>
+            <div>
+              <div><b>Project 2 — Predictive modeling.</b> Built machine learning (ML) pipelines to process
+                electroencephalography (EEG) and pupillometry data for a predictive-modeling project.</div>
+              <div style="margin-left:16px"><span class="lbl">Skills Learned:</span> Machine Learning, Signal
+                Processing, Technical Writing &amp; Documentation</div>
+              <div style="margin-left:16px"><span class="lbl">Additional Info:</span> AI-assisted programming tools
+                used.</div>
+            </div>
+          </div>
+        </article>
+        <article class="exp-card" data-org="brown">
+          <span class="exp-badge">Brown University</span>
+          <h3>Gender &amp; Sexuality Peer Counselor (GSPC)</h3>
+          <div class="org">Sarah Doyle Center for Women and Gender · Brown University</div>
+          <div class="meta">Sep 2025 – Present · Providence, RI</div>
+          <div class="exp-spec">
+            <div><span class="lbl">Skills Learned:</span> Peer Counseling, Empathetic Listening, Crisis Response,
+              Resource Referral, Event Facilitation</div>
+            <div><span class="lbl">Additional Info:</span> Provide peer counseling and resource guidance for students
+              exploring gender identity and sexuality, and host community events fostering inclusion and well-being.
+            </div>
+          </div>
+        </article>
+        <article class="exp-card" data-org="brown">
+          <span class="exp-badge">Brown University</span>
+          <h3>Undergraduate Teaching Assistant — BIOL 0200: The Foundation of Living Systems</h3>
+          <div class="org">Department of Biology / Multidisciplinary Teaching Labs · Brown University</div>
+          <div class="meta">Sep 2026 – Present · Providence, RI</div>
+          <div class="exp-spec">
+            <div><span class="lbl">Hardware &amp; Equipment Worked With:</span> Pipettes, Micropipettes, Microscopes,
+              Hot Plates, and Standard Wet-Lab Instrumentation</div>
+            <div><span class="lbl">Skills Learned:</span> Teaching, Experimental Design, Data Analysis, Lab Operations
+            </div>
+            <div><span class="lbl">Additional Info:</span> Support instruction and facilitate weekly lab sessions and
+              office hours for an introductory biology course spanning molecular, cellular, and systems-level concepts.
+            </div>
+          </div>
+        </article>
+        <article class="exp-card" data-org="brown">
+          <span class="exp-badge">Brown University</span>
+          <h3>Student Accessibility Services (SAS) Mentor</h3>
+          <div class="org">Student Accessibility Services · Brown University</div>
+          <div class="meta">Sep 2025 – Jun 2026 · Providence, RI</div>
+          <div class="exp-spec">
+            <div><span class="lbl">Skills Learned:</span> Mentorship, Resource Navigation, Relationship-Building,
+              Community-Building</div>
+            <div><span class="lbl">Additional Info:</span> Supported students with disabilities through their transition
+              to college, meeting regularly with mentees and fostering belonging through social events and study
+              sessions.</div>
+          </div>
+        </article>
+        <article class="exp-card" data-org="vocel">
+          <span class="exp-badge">VOCEL</span>
+          <h3>AI Governance &amp; Risk Intern</h3>
+          <div class="org">VOCEL</div>
+          <div class="meta">Jan 2026 · Internship</div>
+          <div class="exp-spec">
+            <div><span class="lbl">Skills Learned:</span> AI Governance Research, Literature Review, Presenting to
+              Committees</div>
+            <div><span class="lbl">Additional Info:</span> Researched AI governance in nonprofit and education systems
+              and presented findings to an AI committee.</div>
+          </div>
+        </article>
+        <article class="exp-card" data-org="nasa">
+          <span class="exp-badge">NASA · L'SPACE</span>
+          <h3>Product Design Engineer (Research Assistant)</h3>
+          <div class="org">NASA — L'SPACE (Team 19, TX06: Human Health, Life Support &amp; Habitation)</div>
+          <div class="meta">Aug 2025 – Dec 2025</div>
+          <div class="exp-spec">
+            <div><span class="lbl">Skills Learned:</span> Technical Design Proposals, Engineering Documentation, Design
+              Pitching &amp; Presentation</div>
+            <div><span class="lbl">Additional Info:</span> Drafted technical design proposals for a mission concept on
+              the mechanical engineering team, and pitched the design to reviewers and stakeholders.</div>
+          </div>
+        </article>
+        <article class="exp-card" data-org="amazon" id="exp-hardware">
+          <span class="exp-badge">Amazon Lab126</span>
+          <h3>Hardware Development Engineer Intern — Sensor Hardware Team</h3>
+          <div class="org">Amazon · Hardware Technology &amp; Architecture</div>
+          <div class="meta">May 2025 – Sep 2025 · Sunnyvale, CA</div>
+          <div class="exp-spec">
+            <div>Led data collection for electromyography (EMG), and executed signal analysis on the impact of
+              physiological variance on signal clarity (statistics-based; no machine learning that year).</div>
+            <div><span class="lbl">Languages Used:</span> Python</div>
+            <div><span class="lbl">Skills Learned:</span> Signal Analysis, Statistics, Vendor Management, Cross-Team
+              Communication</div>
+            <div><span class="lbl">Additional Info:</span> AI-assisted programming tools used.</div>
+          </div>
+        </article>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ARTICLES -->
-<section id="articles">
-  <div class="container">
-    <h2>Articles</h2>
-    <div class="article-list">
-      <a class="article" href="https://builder.aws.com/content/3CuxWNmoEbGUE0lkIGvsQve5KhO/the-study-break-that-gave-me-direction-again" target="_blank" rel="noopener">
-        <h4>The Study Break That Gave Me Direction Again</h4>
-        <p>AWS Builder Center &middot; reflective essay</p>
-      </a>
-      <a class="article" href="https://builder.aws.com" target="_blank" rel="noopener">
-        <h4>AWS Student Builder Campus Leader &mdash; Week 1 at Brown</h4>
-        <p>AWS Builder Center &middot; reflection</p>
-      </a>
-    </div>
-    <p class="lead" style="margin-top:14px">Writing as an AWS Student Builder Ambassador &mdash; more added over time.</p>
-  </div>
-</section>
-
-<!-- HONORS -->
-<section id="honors">
-  <div class="container">
-    <h2>Honors &amp; Fellowships</h2>
-    <div class="honors">
-      <details class="honor"><div class="yr">2027 Cohort &middot; Aug 2026 &ndash; Present</div>
-        <summary>Obama-Chesky Voyager Scholar <span class="more">more</span></summary>
-        <dl>
-          <dt>Field</dt><dd>Public Service</dd>
-          <dt>Selectivity</dt><dd>1 of 100 College Juniors Selected Nationwide</dd>
-          <dt>Awarded By</dt><dd>The Obama Foundation (with Airbnb co-founder Brian Chesky)</dd>
-          <dt>Award</dt><dd>Up to $25,000/year in aid for junior &amp; senior years; a $10,000 Summer Voyage stipend (Summer 2027) with Airbnb housing; and a $2,000 annual travel credit for 10 years after graduation</dd>
-        </dl>
-      </details>
-      <details class="honor"><div class="yr">Aug 2026 &ndash; Present</div>
-        <summary>Millennium Fellow <span class="more">more</span></summary>
-        <dl>
-          <dt>Field</dt><dd>Social Impact &amp; the United Nations Sustainable Development Goals</dd>
-          <dt>Selectivity</dt><dd>Selected from ~5% of applying campuses worldwide</dd>
-          <dt>Awarded By</dt><dd>United Nations Academic Impact &amp; the Millennium Campus Network</dd>
-          <!-- TODO: confirm your specific track (e.g. a specific SDG) -->
-        </dl>
-      </details>
-      <details class="honor"><div class="yr">Jan 2025 &ndash; Present</div>
-        <summary>EDGE Consortium Scholar <span class="more">more</span></summary>
-        <dl>
-          <dt>Field</dt><dd>Semiconductors &amp; Engineering</dd>
-          <dt>Program</dt><dd>Education for Diversification and Growth in Engineering</dd>
-          <dt>Context</dt><dd>National workforce initiative launched under the CHIPS and Science Act</dd>
-        </dl>
-      </details>
-      <details class="honor"><div class="yr">2025&ndash;2026</div>
-        <summary>Amazon Future Engineer Scholar Ambassador <span class="more">more</span></summary>
-        <dl>
-          <dt>Field</dt><dd>Computer Science &amp; Engineering</dd>
-          <dt>Role</dt><dd>Selected to mentor incoming Amazon Future Engineer scholars</dd>
-        </dl>
-      </details>
-      <details class="honor"><div class="yr">2024</div>
-        <summary>Amazon Future Engineer Scholar <span class="more">more</span></summary>
-        <dl>
-          <dt>Field</dt><dd>Computer Science &amp; Engineering</dd>
-          <dt>Selectivity</dt><dd>1 of ~400 U.S. Students Selected Annually</dd>
-          <dt>Award</dt><dd>$40,000 in Tuition Support</dd>
-          <dt>Includes</dt><dd>An Amazon internship</dd>
-        </dl>
-      </details>
-      <details class="honor"><div class="yr">2024</div>
-        <summary>Coca-Cola Scholar <span class="more">more</span></summary>
-        <dl>
-          <dt>Field</dt><dd>Leadership &amp; Service</dd>
-          <dt>Selectivity</dt><dd>1 of 150 Selected from 200,000+ Applicants</dd>
-          <dt>Acceptance Rate</dt><dd>Under 0.1%</dd>
-          <dt>Award</dt><dd>$20,000</dd>
-        </dl>
-      </details>
-      <details class="honor"><div class="yr">2024</div>
-        <summary>James W. McLamore Whopper Scholarship <span class="more">more</span></summary>
-        <dl>
-          <dt>Field</dt><dd>Academic &amp; Leadership Merit</dd>
-          <dt>Selectivity</dt><dd>1 of 3 Recipients Across North America</dd>
-          <dt>Award</dt><dd>$60,000</dd>
-        </dl>
-      </details>
-      <details class="honor"><div class="yr">Summer 2024</div>
-        <summary>Summer Transition to Engineering Program (STEP) Scholar <span class="more">more</span></summary>
-        <dl>
-          <dt>Field</dt><dd>Engineering</dd>
-          <dt>Program</dt><dd>Brown University School of Engineering pre-orientation program (small cohort of ~27 students)</dd>
-          <dt>Award</dt><dd>$1,000</dd>
-        </dl>
-      </details>
-      <details class="honor"><div class="yr">Summer 2024</div>
-        <summary>Mosaic+ Scholar <span class="more">more</span></summary>
-        <dl>
-          <dt>Field</dt><dd>Computer Science</dd>
-          <dt>Program</dt><dd>Brown University pre-orientation program for diversity in computer science</dd>
-        </dl>
-      </details>
-      <details class="honor"><div class="yr">Summer 2024</div>
-        <summary>Third World Transition Program <span class="more">more</span></summary>
-        <dl>
-          <dt>Program</dt><dd>Brown University pre-orientation program for students of color</dd>
-          <dt>Focus</dt><dd>Community-building and dialogue on identity, belonging, and navigating college as a student of color</dd>
-        </dl>
-      </details>
-      <details class="honor"><div class="yr">2021</div>
-        <summary>Borlaug Scholar &amp; Cultural Impact Award <span class="more">more</span></summary>
-        <dl>
-          <dt>Field</dt><dd>Food Security &amp; Research</dd>
-          <dt>Awarded By</dt><dd>World Food Prize Foundation</dd>
-          <dt>Award</dt><dd>$1,000</dd>
-        </dl>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- AFFILIATIONS & ORGANIZATIONS -->
-<section id="organizations">
-  <div class="container">
-    <h2>Affiliations &amp; Organizations</h2>
-    <div class="rows">
-      <div>
-        <h3>President</h3>
-        <div class="org">FURM &mdash; First-Generation Underrepresented in Research &amp; Medicine &middot; Brown PLME</div>
-        <div class="meta">2025 &ndash; Present</div>
-        <p>Lead a student organization within Brown's Program in Liberal Medical Education dedicated to community, mentorship, and equity in healthcare. Guide the organization's programming &mdash; a mentor/mentee program (CubCare), an honest med-school panel, and community events &mdash; and designed and launched its website and digital presence.
-        <br><a href="https://gerkariah.github.io/furm/" target="_blank" rel="noopener">Website &rarr;</a> &nbsp;&middot;&nbsp; <a href="https://gerkariah.github.io/furm/linktree.html" target="_blank" rel="noopener">All links &rarr;</a></p>
-      </div>
-      <div>
-        <h3>Child Health Advocacy Program (CHAP)</h3>
-        <div class="org">Program in Liberal Medical Education &middot; Brown University</div>
-        <div class="meta">Jan 2025 &ndash; Present</div>
-        <p>Student-led initiative partnering with local elementary schools to deliver health education on nutrition, hygiene, mental health, and safety.</p>
-      </div>
-      <div>
-        <h3>Outreach Officer</h3>
-        <div class="org">The Perry Initiative</div>
-        <div class="meta">Aug 2024 &ndash; Present</div>
-        <p>Mentoring high school students in orthopaedic surgery and engineering through hands-on outreach programming.</p>
-      </div>
-      <div>
-        <h3>Guest Student Instructor</h3>
-        <div class="org">Oxford Online Maths Club &middot; University of Oxford Mathematical Institute</div>
-        <div class="meta">May 2025 &ndash; Present</div>
-        <p>Answer live audience questions on advanced topics &mdash; graph theory, number theory, topology, and algorithm complexity &mdash; during weekly livestreams.</p>
-      </div>
-      <div>
-        <h3>Member</h3>
-        <div class="org">National Society of Black Engineers &middot; Brown University</div>
-        <div class="meta">2024 &ndash; Present</div>
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <h2>Projects</h2>
+      <div class="projects">
+        <div class="project">
+          <span class="ptag">Signal Processing &middot; Machine Learning</span>
+          <h3>Multimodal Sensor Fusion for Biomedical Signals</h3>
+          <div class="affil"><a href="#exp-reallmasic">Brown University &middot; ReaLLMASIC Lab &rarr;</a></div>
+          <p>Biomedical signal processing and machine learning that combine multiple sensor streams, using signal
+            processing to support bioinstrumentation design.</p>
+          <div class="stack"><span>Signal Processing</span><span>Machine Learning</span><span>Sensor
+              Fusion</span><span>Bioinstrumentation</span></div>
+        </div>
+        <div class="project">
+          <span class="ptag">Signal Processing &middot; Machine Learning</span>
+          <h3>ML Pipelines for Predictive Modeling</h3>
+          <div class="affil"><a href="#exp-algorithms">Amazon Lab126 &middot; Sensor Algorithms Team &rarr;</a></div>
+          <p>Built machine-learning pipelines to process EEG and pupillometry data for a predictive-modeling project
+            (one of two projects that summer). AI-assisted programming tools used.</p>
+          <div class="stack"><span>Python</span><span>Signal Processing</span><span>Machine Learning</span></div>
+        </div>
+        <div class="project">
+          <span class="ptag">Hardware &middot; Biosensing</span>
+          <h3>Electromyography (EMG) Sensor Instrumentation</h3>
+          <div class="affil"><a href="#exp-hardware">Amazon Lab126 &middot; Sensor Hardware Team &rarr;</a></div>
+          <p>Led EMG data collection and analyzed the impact of physiological variance on signal clarity using
+            statistics (no ML) on the Sensor Hardware team at Amazon Lab126. AI-assisted programming tools used.</p>
+          <div class="stack"><span>EMG</span><span>Signal Analysis</span><span>Statistics</span></div>
+        </div>
+        <div class="project">
+          <span class="ptag">Embedded &middot; Radio Frequency</span>
+          <h3>Doppler &amp; Range Radar</h3>
+          <div class="affil"><a href="before-brown.html">MIT Lincoln Laboratory &rarr;</a></div>
+          <p>Built Doppler and range radar systems to run experiments with electromagnetic frequencies; presented
+            findings at MIT Lincoln Laboratory.</p>
+          <div class="stack"><span>Radar</span><span>Radio Frequency</span><span>Signal Analysis</span></div>
+        </div>
+        <div class="project">
+          <span class="ptag">Quantum &middot; Simulation</span>
+          <h3>Quantum Algorithms &amp; Circuits</h3>
+          <div class="affil"><a href="before-brown.html">MIT MITES &rarr;</a></div>
+          <p>Studied quantum algorithms (Deutsch&ndash;Jozsa) and implemented quantum circuits using IBM Quantum's
+            Qiskit framework through MIT MITES (Minority Introduction to Engineering &amp; Science).</p>
+          <div class="stack"><span>Qiskit</span><span>Quantum</span><span>Linear Algebra</span></div>
+        </div>
+        <div class="project">
+          <span class="ptag">Computational Chemistry</span>
+          <h3>Molecular Structure Simulation</h3>
+          <div class="affil"><a href="before-brown.html">The University of Texas at Austin &rarr;</a></div>
+          <p>Configured and executed classical Molecular Dynamics (MD) simulations using Lennard-Jones potentials to
+            study non-bonded atomic interactions. Analyzed the structural stability, geometry optimization, and
+            thermodynamic properties of relaxed molecular clusters.</p>
+          <div class="stack"><span>Computational Chemistry</span><span>Lennard-Jones</span><span>Simulation</span></div>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- RECENT & UPCOMING EVENTS (date + timezone aware, auto-sorted) -->
-<section id="events">
-  <div class="container">
-    <h2>Recent &amp; Upcoming Events</h2>
-    <div class="events" id="upcomingEvents"></div>
-    <p class="lead" id="noUpcoming" style="display:none">No upcoming events right now &mdash; check back soon.</p>
+  <!-- EVENTS (replaces Talks) -->
+  <!-- PUBLICATIONS & PRESENTATIONS -->
+  <section id="publications">
+    <div class="container">
+      <h2>Publications &amp; Presentations</h2>
 
-    <h3 class="sub" id="pastHeading" style="display:none">Past Events</h3>
-    <div class="events" id="pastEvents"></div>
-  </div>
-</section>
+      <div class="pub-list">
+        <div class="pub research" id="proj-brooks" data-slides="projects/brooks-county-austere-rescue-2026-12-28.pdf"
+          data-stats='[["944 mi\u00b2","mostly private ranchland"],["0","hospitals in the county"],["2","contracted ambulances"],["2 h 18 min","average recorded response to migrant 911 calls, 2013-14"]]'>
+          <span class="ptag">Research Presentation &middot; Public Health &middot; Emergency Medicine</span>
+          <h3><a href="projects/brooks-county-austere-rescue-2026-12-28.pdf" target="_blank" rel="noopener">Pre-Hospital
+              Care &amp; Austere Rescue in Brooks County, Texas</a></h3>
+          <div class="affil">Research &middot; BIOL 1445: Medicine in Austere Settings &middot; Brown University</div>
+          <p>Research on why Brooks County, Texas is an austere
+            setting: 944 square miles of mostly private ranchland with no hospital, two contracted ambulances, and
+            summer heat above 100&deg;F. Covers who is dying in the brush, the medicine of heat illness and dehydration,
+            how fear of apprehension and slow response keep people from calling for help, documented failures in
+            counting and identifying the dead, and practical fixes such as funding for rural EMS, GPS-linked 911 signs,
+            and care that is separate from immigration enforcement.</p>
+          <div class="stack"><span>Rural EMS</span><span>Heat Illness</span><span>Health
+              Equity</span><span>Policy</span><span>Research</span></div>
+          <p class="plink"><a class="btn" href="projects/brooks-county-austere-rescue-2026-12-28.pdf" target="_blank"
+              rel="noopener">View the research (PDF)</a></p>
+        </div>
+        <div class="pub research" id="proj-xenon"
+          data-slides="projects/neutron-scattering-liquid-xenon-final-report-2026-12-28.pdf">
+          <span class="ptag">Research Report &middot; Computational Physics &middot; Machine Learning</span>
+          <h3><a href="projects/neutron-scattering-liquid-xenon-final-report-2026-12-28.pdf" target="_blank"
+              rel="noopener">Neutron Scattering in Liquid Xenon: Monte Carlo Nuclear-Recoil Spectra and a Neural-Network
+              Surrogate</a></h3>
+          <div class="affil">Research &middot; PHYS 1640: Introduction to Computational Physics and Data Analysis
+            &middot; Brown University</div>
+          <p>Liquid-xenon dark-matter detectors such as LZ are calibrated with neutrons, because a neutron hitting a
+            xenon nucleus leaves the same kind of nuclear recoil a WIMP would. Simulated 10<sup>6</sup> neutrons at
+            2 MeV through a 1.5 m cube of Xe-131 using ENDF/B-VIII.0 cross sections. The simulated inverse mean free
+            path (5.992 m<sup>&minus;1</sup>) matched theory (5.996 m<sup>&minus;1</sup>), with a 60.7 keV recoil
+            ceiling and about 11 collisions per neutron. A multilayer perceptron (MLP) surrogate predicted
+            single-collision energies to within 0.38%. The model was then extended to a cylindrical detector and a
+            Cf-252 source.</p>
+          <div class="stack"><span>Monte Carlo</span><span>Python</span><span>Nuclear Physics</span><span>Machine
+              Learning</span><span>Research</span></div>
+          <p class="plink"><a class="btn" href="projects/neutron-scattering-liquid-xenon-final-report-2026-12-28.pdf"
+              target="_blank" rel="noopener">View the research (PDF)</a></p>
+        </div>
+        <div class="pub">
+          <div class="pub-tag">Publication</div>
+          <p class="pub-cite"><!-- TODO: paste real citation --> Publication details coming soon &mdash; peer-reviewed
+            paper.</p>
+        </div>
+      </div>
 
-<!-- BEFORE BROWN — flat link row -->
-<section id="before">
-  <div class="container">
-    <h2>Before Brown</h2>
-    <div class="before-row">
-      <p>Earlier research, outreach, and leadership from high school and pre-college years.</p>
-      <a href="before-brown.html">View earlier work &rarr;</a>
-    </div>
-  </div>
-</section>
-
-<!-- PHOTO TIMELINE -->
-<!-- CONTACT + PHOTO TIMELINE (side by side, very bottom) -->
-<section id="contact" style="border-bottom:none">
-  <div class="container bottom-split">
-    <div class="bottom-contact">
-      <h2>Contact</h2>
-      <p class="contact-line">Email: <a href="mailto:shine@brown.edu">shine@brown.edu</a></p>
-      <p style="margin-top:12px"><button class="btn" id="openContact" style="cursor:pointer">Message me</button></p>
-    </div>
-    <div class="bottom-gallery" id="gallery">
-      <!-- drifting strip; pauses on hover; stays within content margins -->
-      <div class="gallery-strip" id="galleryStrip">
-      <!-- ADD PHOTOS HERE. Duplicate a .gcard block. img auto-scales the card. -->
-      <div class="gcard">
-        <div class="gcard-inner">
-          <div class="gcard-front"><img src="photos/brown-lgbtq-center-stonewall-house-end-of-fall-2026.jpeg" alt="Three people smiling together in a kitchen, one holding a large plush chicken" width="480" height="360" loading="lazy"></div>
-          <div class="gcard-back"><p>End of fall 2026 at Stonewall House, home of Brown's LGBTQ+ Center.</p></div>
+      <h3 class="sub">Posters</h3>
+      <div class="carousel" id="posterCarousel">
+        <div class="poster">
+          <div class="thumb">Poster PDF &mdash; coming soon</div>
+          <div class="pbody">
+            <h4>Pharmacogenetics &amp; Health Equity</h4>
+            <p>MIT MITES &middot; peer-reviewed research</p>
+          </div>
         </div>
-      </div>
-      <div class="gcard">
-        <div class="gcard-inner">
-          <div class="gcard-front"><img src="photos/brown-FURM-buttons-on-table.jpeg" alt="A pile of round FURM Brown PLME buttons on a table" width="768" height="1024" loading="lazy"></div>
-          <div class="gcard-back"><p>Buttons I made for FURM, the First-Generation Underrepresented in Research &amp; Medicine group at Brown PLME.</p></div>
+        <div class="poster">
+          <div class="thumb">Poster PDF &mdash; coming soon</div>
+          <div class="pbody">
+            <h4>Borlaug Scholar Research</h4>
+            <p>World Food Prize Foundation</p>
+          </div>
         </div>
-      </div>
-      <div class="gcard">
-        <div class="gcard-inner">
-          <div class="gcard-front"><img src="photos/brown-ReaLLMASIC-Lab-beginning-of-fall-2026-shine-soldering-chip.jpeg" alt="Shine soldering a small circuit board at a lab bench" width="1086" height="724" loading="lazy"></div>
-          <div class="gcard-back"><p>Soldering a circuit board at the ReaLLMASIC Lab, beginning of fall 2026.</p></div>
+        <div class="poster">
+          <div class="thumb">Poster PDF &mdash; coming soon</div>
+          <div class="pbody">
+            <h4>Urban Ecosystems Field Study</h4>
+            <p>The University of Texas at Austin</p>
+          </div>
         </div>
-      </div>
-      <div class="gcard">
-        <div class="gcard-inner">
-          <div class="gcard-front"><img src="photos/brown-ReaLLMASIC-Lab-beginning-of-fall-2026.jpeg" alt="The ReaLLMASIC Lab group standing together around a table" width="1086" height="724" loading="lazy"></div>
-          <div class="gcard-back"><p>The ReaLLMASIC Lab group, beginning of fall 2026.</p></div>
-        </div>
-      </div>
-      <div class="gcard">
-        <div class="gcard-inner">
-          <div class="gcard-front"><img src="photos/brown-lgbtq-center-stonewall-house-beginning-of-fall-2026.jpeg" alt="Two people smiling together outside a red brick building on a sunny day" width="768" height="1024" loading="lazy"></div>
-          <div class="gcard-back"><p>Beginning of fall 2026 at Stonewall House (LGBTQ+ Center).</p></div>
-        </div>
-      </div>
-      <div class="gcard">
-        <div class="gcard-inner">
-          <div class="gcard-front"><img src="photos/amazon-edge-tech-interns-summer-2026.jpeg" alt="A group of Amazon interns posing in a break room, some standing and some kneeling" width="768" height="1024" loading="lazy"></div>
-          <div class="gcard-back"><p>Amazon EDGE tech interns, summer 2026.</p></div>
-        </div>
-      </div>
-      <div class="gcard">
-        <div class="gcard-inner">
-          <div class="gcard-front"><img src="photos/amazon-last-day-internship-summer-2026.jpeg" alt="Shine smiling in headphones and an Amazon lanyard" width="768" height="1024" loading="lazy"></div>
-          <div class="gcard-back"><p>Last day of my Amazon internship, summer 2026.</p></div>
-        </div>
-      </div>
-      <div class="gcard">
-        <div class="gcard-inner">
-          <div class="gcard-front"><img src="photos/texas-high-school-mentors-and-advisors-summer-2026.jpeg" alt="Shine with five high school mentors and advisors outside a brick building in Texas" width="1106" height="710" loading="lazy"></div>
-          <div class="gcard-back"><p>Mentors and advisors from high school, Texas, summer 2026.</p></div>
-        </div>
-      </div>
-      <div class="gcard">
-        <div class="gcard-inner">
-          <div class="gcard-front"><img src="photos/texas-summer-2026-dr-kevin-robedee.jpeg" alt="Shine with Dr. Kevin Robedee outside a brick building" width="768" height="1024" loading="lazy"></div>
-          <div class="gcard-back"><p>With Dr. Kevin Robedee in Texas, summer 2026.</p></div>
-        </div>
-      </div>
-      <div class="gcard">
-        <div class="gcard-inner">
-          <div class="gcard-front"><img src="photos/vashti-goss-mechE-2029-PVAMU-auris-vega-mechE-vanderbilt-2028-shine-electrical-engineering-2028.jpeg" alt="Three students taking a selfie in front of a grocery store cheese cooler" width="768" height="1024" loading="lazy"></div>
-          <div class="gcard-back"><p>With Vashti Goss (mechanical engineering, PVAMU, 2029) and Auris Vega (mechanical engineering, Vanderbilt, 2028), summer 2026.</p></div>
-        </div>
-      </div>
-      <div class="gcard">
-        <div class="gcard-inner">
-          <div class="gcard-front"><img src="photos/pride-and-aging-ri-spring-2026.jpeg" alt="Four people smiling in front of a large tropical leaf mural" width="1024" height="768" loading="lazy"></div>
-          <div class="gcard-back"><p>Pride and Aging RI, spring 2026.</p></div>
-        </div>
-      </div>
-      <div class="gcard">
-        <div class="gcard-inner">
-          <div class="gcard-front"><img src="photos/brown-photoshoot-dr-caitlin-oneill-director-of-lgbtq-center-and-keren-dial-brown-risd.jpeg" alt="Three people posing on a staircase, one standing behind two seated in white t-shirts" width="768" height="1024" loading="lazy"></div>
-          <div class="gcard-back"><p>Photoshoot with Dr. Caitlin O'Neill, Director of the LGBTQ+ Center, and Keren Dial (Brown/RISD).</p></div>
-        </div>
-      </div>
-      <div class="gcard">
-        <div class="gcard-inner">
-          <div class="gcard-front"><img src="photos/brown-spring-2026-end-of-year-senior-night-lgbtq-center-and-sarah-doyle.jpeg" alt="Two people smiling with their arms around each other in a formal room" width="1024" height="768" loading="lazy"></div>
-          <div class="gcard-back"><p>End-of-year senior night for the LGBTQ+ Center and Sarah Doyle Center, spring 2026.</p></div>
-        </div>
-      </div>
-      <div class="gcard">
-        <div class="gcard-inner">
-          <div class="gcard-front"><img src="photos/gay-gayns-lgbtq%20-center-spring-2026.jpeg" alt="A large group posing playfully in front of a screen at the LGBTQ+ Center" width="1024" height="768" loading="lazy"></div>
-          <div class="gcard-back"><p>Gay Gayns at the LGBTQ+ Center, spring 2026.</p></div>
-        </div>
-      </div>
-      <div class="gcard">
-        <div class="gcard-inner">
-          <div class="gcard-front"><img src="photos/brown-black-student-brunch-sponsored-by-the-league-of-united-black-women-at-brown-spring-2026.jpeg" alt="Four people in formal outfits smiling together in a large hall" width="1179" height="1560" loading="lazy"></div>
-          <div class="gcard-back"><p>Black student brunch sponsored by the League of United Black Women at Brown, spring 2026.</p></div>
-        </div>
-      </div>
-      <div class="gcard">
-        <div class="gcard-inner">
-          <div class="gcard-front"><img src="photos/brown-black-student-brunch-spring-2026.jpeg" alt="Two people smiling under a balloon arch of pink, purple and gold balloons" width="1024" height="768" loading="lazy"></div>
-          <div class="gcard-back"><p>Black student brunch, spring 2026.</p></div>
-        </div>
-      </div>
-      <div class="gcard">
-        <div class="gcard-inner">
-          <div class="gcard-front"><img src="photos/high-school-senior-photoshoot-headshot-spring-2024.jpeg" alt="Shine smiling outdoors in glasses and a floral patterned shirt" width="725" height="1086" loading="lazy"></div>
-          <div class="gcard-back"><p>High school senior photoshoot, spring 2024.</p></div>
-        </div>
-      </div>
-      <div class="gcard">
-        <div class="gcard-inner">
-          <div class="gcard-front"><img src="photos/main-black-headshot.jpeg" alt="Shine smiling in glasses and a dark suit against a black background" width="800" height="800" loading="lazy"></div>
-          <div class="gcard-back"><p>Headshot.</p></div>
-        </div>
-      </div>
       </div>
     </div>
+  </section>
+
+  <!-- ARTICLES -->
+  <section id="articles">
+    <div class="container">
+      <h2>Articles</h2>
+      <div class="article-list">
+        <a class="article"
+          href="https://builder.aws.com/content/3CuxWNmoEbGUE0lkIGvsQve5KhO/the-study-break-that-gave-me-direction-again"
+          target="_blank" rel="noopener">
+          <h4>The Study Break That Gave Me Direction Again</h4>
+          <p>AWS Builder Center &middot; reflective essay</p>
+        </a>
+        <a class="article" href="https://builder.aws.com" target="_blank" rel="noopener">
+          <h4>AWS Student Builder Campus Leader &mdash; Week 1 at Brown</h4>
+          <p>AWS Builder Center &middot; reflection</p>
+        </a>
+      </div>
+      <p class="lead" style="margin-top:14px">Writing as an AWS Student Builder Ambassador &mdash; more added over time.
+      </p>
+    </div>
+  </section>
+
+  <!-- HONORS -->
+  <section id="honors">
+    <div class="container">
+      <h2>Honors &amp; Fellowships</h2>
+      <div class="honors">
+        <details class="honor" data-year="2026">
+          <div class="yr">2027 Cohort &middot; Aug 2026 &ndash; Present</div>
+          <summary>Obama-Chesky Voyager Scholar <span class="more">more</span></summary>
+          <dl>
+            <dt>Field</dt>
+            <dd>Public Service</dd>
+            <dt>Selectivity</dt>
+            <dd>1 of 100 College Juniors Selected Nationwide</dd>
+            <dt>Awarded By</dt>
+            <dd>The Obama Foundation (with Airbnb co-founder Brian Chesky)</dd>
+            <dt>Award</dt>
+            <dd>Up to $25,000/year in aid for junior &amp; senior years; a $10,000 Summer Voyage stipend (Summer 2027)
+              with Airbnb housing; and a $2,000 annual travel credit for 10 years after graduation</dd>
+            <dt>Fall Summit</dt>
+            <dd><a href="voyager-summit-2026-12-28.html">Photos and reflections from the 2026 Voyager Fall Summit in
+                Chicago &rarr;</a></dd>
+          </dl>
+        </details>
+        <details class="honor">
+          <div class="yr">Aug 2026 &ndash; Present</div>
+          <summary>Millennium Fellow <span class="more">more</span></summary>
+          <dl>
+            <dt>Field</dt>
+            <dd>Social Impact &amp; the United Nations Sustainable Development Goals</dd>
+            <dt>Selectivity</dt>
+            <dd>Selected from ~5% of applying campuses worldwide</dd>
+            <dt>Awarded By</dt>
+            <dd>United Nations Academic Impact &amp; the Millennium Campus Network</dd>
+            <!-- TODO: confirm your specific track (e.g. a specific SDG) -->
+          </dl>
+        </details>
+        <details class="honor">
+          <div class="yr">Jan 2025 &ndash; Present</div>
+          <summary>EDGE Consortium Scholar <span class="more">more</span></summary>
+          <dl>
+            <dt>Field</dt>
+            <dd>Semiconductors &amp; Engineering</dd>
+            <dt>Program</dt>
+            <dd>Education for Diversification and Growth in Engineering</dd>
+            <dt>Context</dt>
+            <dd>National workforce initiative launched under the CHIPS and Science Act</dd>
+          </dl>
+        </details>
+        <details class="honor">
+          <div class="yr">2025&ndash;2026</div>
+          <summary>Amazon Future Engineer Scholar Ambassador <span class="more">more</span></summary>
+          <dl>
+            <dt>Field</dt>
+            <dd>Computer Science &amp; Engineering</dd>
+            <dt>Role</dt>
+            <dd>Selected to mentor incoming Amazon Future Engineer scholars</dd>
+          </dl>
+        </details>
+        <details class="honor">
+          <div class="yr">2024</div>
+          <summary>Amazon Future Engineer Scholar <span class="more">more</span></summary>
+          <dl>
+            <dt>Field</dt>
+            <dd>Computer Science &amp; Engineering</dd>
+            <dt>Selectivity</dt>
+            <dd>1 of ~400 U.S. Students Selected Annually</dd>
+            <dt>Award</dt>
+            <dd>$40,000 in Tuition Support</dd>
+            <dt>Includes</dt>
+            <dd>An Amazon internship</dd>
+          </dl>
+        </details>
+        <details class="honor">
+          <div class="yr">2024</div>
+          <summary>Coca-Cola Scholar <span class="more">more</span></summary>
+          <dl>
+            <dt>Field</dt>
+            <dd>Leadership &amp; Service</dd>
+            <dt>Selectivity</dt>
+            <dd>1 of 150 Selected from 200,000+ Applicants</dd>
+            <dt>Acceptance Rate</dt>
+            <dd>Under 0.1%</dd>
+            <dt>Award</dt>
+            <dd>$20,000</dd>
+          </dl>
+        </details>
+        <details class="honor">
+          <div class="yr">2024</div>
+          <summary>James W. McLamore Whopper Scholarship <span class="more">more</span></summary>
+          <dl>
+            <dt>Field</dt>
+            <dd>Academic &amp; Leadership Merit</dd>
+            <dt>Selectivity</dt>
+            <dd>1 of 3 Recipients Across North America</dd>
+            <dt>Award</dt>
+            <dd>$60,000</dd>
+          </dl>
+        </details>
+        <details class="honor">
+          <div class="yr">Summer 2024</div>
+          <summary>Summer Transition to Engineering Program (STEP) Scholar <span class="more">more</span></summary>
+          <dl>
+            <dt>Field</dt>
+            <dd>Engineering</dd>
+            <dt>Program</dt>
+            <dd>Brown University School of Engineering pre-orientation program (small cohort of ~27 students)</dd>
+            <dt>Award</dt>
+            <dd>$1,000</dd>
+          </dl>
+        </details>
+        <details class="honor">
+          <div class="yr">Summer 2024</div>
+          <summary>Mosaic+ Scholar <span class="more">more</span></summary>
+          <dl>
+            <dt>Field</dt>
+            <dd>Computer Science</dd>
+            <dt>Program</dt>
+            <dd>Brown University pre-orientation program for diversity in computer science</dd>
+          </dl>
+        </details>
+        <details class="honor">
+          <div class="yr">Summer 2024</div>
+          <summary>Third World Transition Program <span class="more">more</span></summary>
+          <dl>
+            <dt>Program</dt>
+            <dd>Brown University pre-orientation program for students of color</dd>
+            <dt>Focus</dt>
+            <dd>Community-building and dialogue on identity, belonging, and navigating college as a student of color
+            </dd>
+          </dl>
+        </details>
+        <details class="honor">
+          <div class="yr">2021</div>
+          <summary>Borlaug Scholar &amp; Cultural Impact Award <span class="more">more</span></summary>
+          <dl>
+            <dt>Field</dt>
+            <dd>Food Security &amp; Research</dd>
+            <dt>Awarded By</dt>
+            <dd>World Food Prize Foundation</dd>
+            <dt>Award</dt>
+            <dd>$1,000</dd>
+          </dl>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- AFFILIATIONS & ORGANIZATIONS -->
+  <section id="organizations">
+    <div class="container">
+      <h2>Affiliations &amp; Organizations</h2>
+      <div class="rows">
+        <div>
+          <h3>President</h3>
+          <div class="org">FURM &mdash; First-Generation Underrepresented in Research &amp; Medicine &middot; Brown PLME
+          </div>
+          <div class="meta">2025 &ndash; Present</div>
+          <p>Lead a student organization within Brown's Program in Liberal Medical Education dedicated to community,
+            mentorship, and equity in healthcare. Guide the organization's programming &mdash; a mentor/mentee program
+            (CubCare), an honest med-school panel, and community events &mdash; and designed and launched its website
+            and digital presence.
+            <br><a href="https://gerkariah.github.io/furm/" target="_blank" rel="noopener">Website &rarr;</a>
+            &nbsp;&middot;&nbsp; <a href="https://gerkariah.github.io/furm/linktree.html" target="_blank"
+              rel="noopener">All links &rarr;</a>
+          </p>
+        </div>
+        <div>
+          <h3>Child Health Advocacy Program (CHAP)</h3>
+          <div class="org">Program in Liberal Medical Education &middot; Brown University</div>
+          <div class="meta">Jan 2025 &ndash; Present</div>
+          <p>Student-led initiative partnering with local elementary schools to deliver health education on nutrition,
+            hygiene, mental health, and safety.</p>
+        </div>
+        <div>
+          <h3>Outreach Officer</h3>
+          <div class="org">The Perry Initiative</div>
+          <div class="meta">Aug 2024 &ndash; Present</div>
+          <p>Mentoring high school students in orthopaedic surgery and engineering through hands-on outreach
+            programming.</p>
+        </div>
+        <div>
+          <h3>Guest Student Instructor</h3>
+          <div class="org">Oxford Online Maths Club &middot; University of Oxford Mathematical Institute</div>
+          <div class="meta">May 2025 &ndash; Present</div>
+          <p>Answer live audience questions on advanced topics &mdash; graph theory, number theory, topology, and
+            algorithm complexity &mdash; during weekly livestreams.</p>
+        </div>
+        <div>
+          <h3>Member</h3>
+          <div class="org">National Society of Black Engineers &middot; Brown University</div>
+          <div class="meta">2024 &ndash; Present</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECENT & UPCOMING EVENTS (date + timezone aware, auto-sorted) -->
+  <section id="events">
+    <div class="container">
+      <h2>Recent &amp; Upcoming Events</h2>
+      <div class="events" id="upcomingEvents"></div>
+      <p class="lead" id="noUpcoming" style="display:none">No upcoming events right now &mdash; check back soon.</p>
+
+      <h3 class="sub" id="pastHeading" style="display:none">Past Events</h3>
+      <div class="events" id="pastEvents"></div>
+    </div>
+  </section>
+
+  <!-- BEFORE BROWN — flat link row -->
+  <section id="before">
+    <div class="container">
+      <h2>Before Brown</h2>
+      <div class="before-row">
+        <p>Earlier research, outreach, and leadership from high school and pre-college years.</p>
+        <a href="before-brown.html">View earlier work &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO TIMELINE -->
+  <!-- CONTACT + PHOTO TIMELINE (side by side, very bottom) -->
+  <section id="contact" style="border-bottom:none">
+    <div class="container bottom-split">
+      <div class="bottom-contact">
+        <h2>Contact</h2>
+        <p class="contact-line">Email: <a href="mailto:shine@brown.edu">shine@brown.edu</a></p>
+        <p style="margin-top:12px"><button class="btn" id="openContact" style="cursor:pointer">Message me</button></p>
+      </div>
+      <div class="bottom-gallery" id="gallery">
+        <!-- drifting strip; pauses on hover; stays within content margins -->
+        <div class="gallery-strip" id="galleryStrip">
+          <!-- ADD PHOTOS HERE. Duplicate a .gcard block. img auto-scales the card. -->
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img src="photos/2026-obama/cover-selfie-next-to-banner.jpeg"
+                  alt="Shine in a cowboy hat and lanyard in front of a Voyager banner, in a blue and yellow decorative frame"
+                  width="768" height="1024" loading="lazy"></div>
+              <div class="gcard-back">
+                <p>Obama-Chesky Voyager Fall Summit, Chicago.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img src="photos/2026-obama/brown-university-voyagers.jpeg"
+                  alt="Four Brown University Voyagers standing in front of a wood-paneled wall" width="1024"
+                  height="768" loading="lazy"></div>
+              <div class="gcard-back">
+                <p>The Brown Voyagers: Lillian Gale, Raymond Hu, me, and Sophia Leng.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img src="photos/2026-obama/oval-office-voyagers-photos.jpeg"
+                  alt="The 2026-2028 Voyagers gathered around the desk in a replica of the Oval Office" width="1320"
+                  height="999" loading="lazy"></div>
+              <div class="gcard-back">
+                <p>The 2026-2028 Voyagers in the Oval Office replica.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img src="photos/2026-obama/wall-gallery.jpeg"
+                  alt="A large screen reading Welcome, 2026-2028 Voyagers with portraits of the scholars" width="1024"
+                  height="768" loading="lazy"></div>
+              <div class="gcard-back">
+                <p>The Voyagers welcome screen. I'm in the bottom left corner.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img src="photos/2026-obama/lillian-and-i.jpeg"
+                  alt="Shine in a cowboy hat smiling next to Lillian Gale in a crowded ballroom" width="2094"
+                  height="1502" loading="lazy"></div>
+              <div class="gcard-back">
+                <p>With Lillian Gale, the Voyager I got closest with.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img src="photos/2026-obama/black-group-photo.jpeg"
+                  alt="A large group of Black Voyagers smiling together under blue lighting" width="1024" height="768"
+                  loading="lazy"></div>
+              <div class="gcard-back">
+                <p>The Black Voyagers at the summit.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img src="photos/2026-obama/queer-group-photo.jpeg"
+                  alt="A group of out and queer Voyagers posing together in front of a glowing window" width="1024"
+                  height="768" loading="lazy"></div>
+              <div class="gcard-back">
+                <p>The out and queer Voyagers at the summit.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img src="photos/2026-obama/group-photo-with-coach-alondra-coachees.jpeg"
+                  alt="Four Voyagers around an Obama-Chesky Voyager Scholarship banner" width="1024" height="768"
+                  loading="lazy"></div>
+              <div class="gcard-back">
+                <p>Emmanuel, me, Lillian and Sophie, part of coach Alondra's smaller cohort.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img
+                  src="photos/2026-obama/mariela-georgetown-science-technology-systems-major.jpeg"
+                  alt="Shine and Mariela Cruz-Suarez smiling in a dome-shaped room" width="768" height="1024"
+                  loading="lazy"></div>
+              <div class="gcard-back">
+                <p>With Mariela Cruz-Suarez of Georgetown University.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img src="photos/2026-obama/Myles-chapman-morehouse.jpeg"
+                  alt="Two Voyager Scholars taking a selfie, one in a maroon and white sweater" width="768"
+                  height="1024" loading="lazy"></div>
+              <div class="gcard-back">
+                <p>With Myles Chapman of Morehouse College.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img src="photos/2026-obama/selfie-next-to-voyager-banner.jpeg"
+                  alt="Shine smiling next to a tall Voyager banner and plants" width="768" height="1024" loading="lazy">
+              </div>
+              <div class="gcard-back">
+                <p>Next to the Voyager banner.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img src="photos/2026-obama/voyager-summit-notebook.jpeg"
+                  alt="A Voyagers 2026 journal, pen and stickers with a card reading Welcome to the 2026 Voyager Summit"
+                  width="768" height="1024" loading="lazy"></div>
+              <div class="gcard-back">
+                <p>The Voyagers 2026 journal.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img src="photos/2026-obama/social-media-teaser-linkedin-post.jpeg"
+                  alt="A message previewing the LinkedIn post Welcome to the Obama Ohana" width="815" height="966"
+                  loading="lazy"></div>
+              <div class="gcard-back">
+                <p>The LinkedIn post about the summit.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img src="photos/2026-obama/obama-center-museum-books.jpeg"
+                  alt="A wall graphic of stacked books reading Welcome to the Chicago Public Library at the Obama Presidential Center"
+                  width="1320" height="1717" loading="lazy"></div>
+              <div class="gcard-back">
+                <p>The Chicago Public Library at the Obama Presidential Center.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img src="photos/2026-obama/museum-wall-quote.jpeg"
+                  alt="A wall quote from President Obama about believing in your ability to bring about change"
+                  width="1264" height="621" loading="lazy"></div>
+              <div class="gcard-back">
+                <p>President Obama's 2017 Farewell Address, on the museum wall.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img src="photos/2026-obama/museum-piece-1.jpeg"
+                  alt="A museum panel titled Toward a More Perfect Union" width="768" height="1024" loading="lazy">
+              </div>
+              <div class="gcard-back">
+                <p>"Toward a More Perfect Union."</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img src="photos/2026-obama/museum-piece-2.jpeg"
+                  alt="A newspaper clipping about the first Black person elected to head the Harvard Law Review"
+                  width="768" height="1024" loading="lazy"></div>
+              <div class="gcard-back">
+                <p>Barack Obama, first Black president of the Harvard Law Review.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img src="photos/2026-obama/museum-si-se-puede.jpeg"
+                  alt="A museum panel reading Si Se Puede by Dolores Huerta, 1972" width="1024" height="768"
+                  loading="lazy"></div>
+              <div class="gcard-back">
+                <p>Si Se Puede! Dolores Huerta, 1972.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img src="photos/2026-obama/obama-young-museum-photo.jpeg"
+                  alt="A smiling young Barack Obama on a beach with palm trees" width="768" height="1024"
+                  loading="lazy"></div>
+              <div class="gcard-back">
+                <p>A young Barack Obama, on display at the museum.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img
+                  src="photos/archived-photos/brown-lgbtq-center-stonewall-house-end-of-fall-2026.jpeg"
+                  alt="Three people smiling together in a kitchen, one holding a large plush chicken" width="480"
+                  height="360" loading="lazy"></div>
+              <div class="gcard-back">
+                <p>End of fall 2026 at Stonewall House, home of Brown's LGBTQ+ Center.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img src="photos/archived-photos/brown-FURM-buttons-on-table.jpeg"
+                  alt="A pile of round FURM Brown PLME buttons on a table" width="768" height="1024" loading="lazy">
+              </div>
+              <div class="gcard-back">
+                <p>Buttons I made for FURM, the First-Generation Underrepresented in Research &amp; Medicine group at
+                  Brown PLME.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img
+                  src="photos/archived-photos/brown-ReaLLMASIC-Lab-beginning-of-fall-2026-shine-soldering-chip.jpeg"
+                  alt="Shine soldering a small circuit board at a lab bench" width="1086" height="724" loading="lazy">
+              </div>
+              <div class="gcard-back">
+                <p>Soldering a circuit board at the ReaLLMASIC Lab, beginning of fall 2026.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img
+                  src="photos/archived-photos/brown-ReaLLMASIC-Lab-beginning-of-fall-2026.jpeg"
+                  alt="The ReaLLMASIC Lab group standing together around a table" width="1086" height="724"
+                  loading="lazy"></div>
+              <div class="gcard-back">
+                <p>The ReaLLMASIC Lab group, beginning of fall 2026.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img
+                  src="photos/archived-photos/brown-lgbtq-center-stonewall-house-beginning-of-fall-2026.jpeg"
+                  alt="Two people smiling together outside a red brick building on a sunny day" width="768"
+                  height="1024" loading="lazy"></div>
+              <div class="gcard-back">
+                <p>Beginning of fall 2026 at Stonewall House (LGBTQ+ Center).</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img src="photos/archived-photos/amazon-edge-tech-interns-summer-2026.jpeg"
+                  alt="A group of Amazon interns posing in a break room, some standing and some kneeling" width="768"
+                  height="1024" loading="lazy"></div>
+              <div class="gcard-back">
+                <p>Amazon EDGE tech interns, summer 2026.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img src="photos/archived-photos/amazon-last-day-internship-summer-2026.jpeg"
+                  alt="Shine smiling in headphones and an Amazon lanyard" width="768" height="1024" loading="lazy">
+              </div>
+              <div class="gcard-back">
+                <p>Last day of my Amazon internship, summer 2026.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img
+                  src="photos/archived-photos/texas-high-school-mentors-and-advisors-summer-2026.jpeg"
+                  alt="Shine with five high school mentors and advisors outside a brick building in Texas" width="1106"
+                  height="710" loading="lazy"></div>
+              <div class="gcard-back">
+                <p>Mentors and advisors from high school, Texas, summer 2026.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img src="photos/archived-photos/texas-summer-2026-dr-kevin-robedee.jpeg"
+                  alt="Shine with Dr. Kevin Robedee outside a brick building" width="768" height="1024" loading="lazy">
+              </div>
+              <div class="gcard-back">
+                <p>With Dr. Kevin Robedee in Texas, summer 2026.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img
+                  src="photos/archived-photos/vashti-goss-mechE-2029-PVAMU-auris-vega-mechE-vanderbilt-2028-shine-electrical-engineering-2028.jpeg"
+                  alt="Three students taking a selfie in front of a grocery store cheese cooler" width="768"
+                  height="1024" loading="lazy"></div>
+              <div class="gcard-back">
+                <p>With Vashti Goss (mechanical engineering, PVAMU, 2029) and Auris Vega (mechanical engineering,
+                  Vanderbilt, 2028), summer 2026.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img src="photos/archived-photos/pride-and-aging-ri-spring-2026.jpeg"
+                  alt="Four people smiling in front of a large tropical leaf mural" width="1024" height="768"
+                  loading="lazy"></div>
+              <div class="gcard-back">
+                <p>Pride and Aging RI, spring 2026.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img
+                  src="photos/archived-photos/brown-photoshoot-dr-caitlin-oneill-director-of-lgbtq-center-and-keren-dial-brown-risd.jpeg"
+                  alt="Three people posing on a staircase, one standing behind two seated in white t-shirts" width="768"
+                  height="1024" loading="lazy"></div>
+              <div class="gcard-back">
+                <p>Photoshoot with Dr. Caitlin O'Neill, Director of the LGBTQ+ Center, and Keren Dial (Brown/RISD).</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img
+                  src="photos/archived-photos/brown-spring-2026-end-of-year-senior-night-lgbtq-center-and-sarah-doyle.jpeg"
+                  alt="Two people smiling with their arms around each other in a formal room" width="1024" height="768"
+                  loading="lazy"></div>
+              <div class="gcard-back">
+                <p>End-of-year senior night for the LGBTQ+ Center and Sarah Doyle Center, spring 2026.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img src="photos/archived-photos/gay-gayns-lgbtq%20-center-spring-2026.jpeg"
+                  alt="A large group posing playfully in front of a screen at the LGBTQ+ Center" width="1024"
+                  height="768" loading="lazy"></div>
+              <div class="gcard-back">
+                <p>Gay Gayns at the LGBTQ+ Center, spring 2026.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img
+                  src="photos/archived-photos/brown-black-student-brunch-sponsored-by-the-league-of-united-black-women-at-brown-spring-2026.jpeg"
+                  alt="Four people in formal outfits smiling together in a large hall" width="1179" height="1560"
+                  loading="lazy"></div>
+              <div class="gcard-back">
+                <p>Black student brunch sponsored by the League of United Black Women at Brown, spring 2026.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img src="photos/archived-photos/brown-black-student-brunch-spring-2026.jpeg"
+                  alt="Two people smiling under a balloon arch of pink, purple and gold balloons" width="1024"
+                  height="768" loading="lazy"></div>
+              <div class="gcard-back">
+                <p>Black student brunch, spring 2026.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img
+                  src="photos/archived-photos/high-school-senior-photoshoot-headshot-spring-2024.jpeg"
+                  alt="Shine smiling outdoors in glasses and a floral patterned shirt" width="725" height="1086"
+                  loading="lazy"></div>
+              <div class="gcard-back">
+                <p>High school senior photoshoot, spring 2024.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-inner">
+              <div class="gcard-front"><img src="photos/archived-photos/main-black-headshot.jpeg"
+                  alt="Shine smiling in glasses and a dark suit against a black background" width="800" height="800"
+                  loading="lazy"></div>
+              <div class="gcard-back">
+                <p>Headshot.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT MODAL -->
+  <div class="modal-overlay" id="contactModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeContact" aria-label="Close">&times;</button>
+      <h3 id="modalTitle">Message me</h3>
+      <p class="modal-sub">This opens your email app with the message ready to send.</p>
+      <form id="contactForm">
+        <label>Your name<input type="text" id="cName" required></label>
+        <label>Your email<input type="email" id="cEmail" required></label>
+        <label>Message<textarea id="cMsg" rows="4" required></textarea></label>
+        <button type="submit" class="btn modal-send">Open in email</button>
+      </form>
+    </div>
   </div>
-</section>
 
-<!-- CONTACT MODAL -->
-<div class="modal-overlay" id="contactModal" aria-hidden="true">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <button class="modal-close" id="closeContact" aria-label="Close">&times;</button>
-    <h3 id="modalTitle">Message me</h3>
-    <p class="modal-sub">This opens your email app with the message ready to send.</p>
-    <form id="contactForm">
-      <label>Your name<input type="text" id="cName" required></label>
-      <label>Your email<input type="email" id="cEmail" required></label>
-      <label>Message<textarea id="cMsg" rows="4" required></textarea></label>
-      <button type="submit" class="btn modal-send">Open in email</button>
-    </form>
+  <!-- SEE MY CREATIVE SIDE -->
+  <section class="creative-cta" id="creative">
+    <div class="container">
+      <h2>That was the official résumé.</h2>
+      <p>Want to see my creative side? More photos, more color, and a lot more sunshine.</p>
+      <button type="button" id="ctaFun">Switch to fun mode</button>
+    </div>
+  </section>
+
+  <!-- BROWN BANNER -->
+  <div class="brown-banner-wrap">
+    <div class="container">
+      <img class="brown-banner" src="photos/archived-photos/brown-horizontal-banner.jpeg"
+        alt="Brown University pennants raised in front of the ornate Van Wickle Gates under a blue sky" width="981"
+        height="245" loading="lazy">
+    </div>
   </div>
-</div>
 
-<!-- BROWN BANNER -->
-<div class="brown-banner-wrap">
-  <div class="container">
-    <img class="brown-banner" src="photos/brown-horizontal-banner.jpeg" alt="Brown University pennants raised in front of the ornate Van Wickle Gates under a blue sky" width="981" height="245" loading="lazy">
-  </div>
-</div>
+  <footer>
+    <div class="container">© <span id="yr"></span> Shine Miles Gerkariah · Providence, RI</div>
+  </footer>
 
-<footer>
-  <div class="container">© <span id="yr"></span> Shine Miles Gerkariah · Providence, RI</div>
-</footer>
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
 
-<script>
-  // theme toggle
-  const btn=document.getElementById('themeBtn');
-  const root=document.documentElement;
-  const saved=localStorage.getItem('theme');
-  if(saved){root.setAttribute('data-theme',saved);btn.textContent=saved==='dark'?'Light':'Dark';}
-  btn.addEventListener('click',()=>{
-    const cur=root.getAttribute('data-theme')==='dark'?'light':'dark';
-    root.setAttribute('data-theme',cur);
-    localStorage.setItem('theme',cur);
-    btn.textContent=cur==='dark'?'Light':'Dark';
-  });
-  document.getElementById('yr').textContent=new Date().getFullYear();
+    // experience filter
+    const filters = document.querySelectorAll('#expFilters .filter');
+    const cards = document.querySelectorAll('#expGrid .exp-card');
+    filters.forEach(f => f.addEventListener('click', () => {
+      filters.forEach(x => x.classList.remove('active'));
+      f.classList.add('active');
+      const want = f.dataset.filter;
+      cards.forEach(c => {
+        const show = want === 'all' || c.dataset.org === want;
+        c.classList.toggle('hide', !show);
+      });
+    }));
 
-  // experience filter
-  const filters=document.querySelectorAll('#expFilters .filter');
-  const cards=document.querySelectorAll('#expGrid .exp-card');
-  filters.forEach(f=>f.addEventListener('click',()=>{
-    filters.forEach(x=>x.classList.remove('active'));
-    f.classList.add('active');
-    const want=f.dataset.filter;
-    cards.forEach(c=>{
-      const show = want==='all' || c.dataset.org===want;
-      c.classList.toggle('hide',!show);
+    // contact modal
+    const modal = document.getElementById('contactModal');
+    document.getElementById('openContact').addEventListener('click', () => modal.classList.add('open'));
+    document.getElementById('closeContact').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('open'); });
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = encodeURIComponent(document.getElementById('cName').value);
+      const email = document.getElementById('cEmail').value;
+      const msg = encodeURIComponent(document.getElementById('cMsg').value);
+      const subject = `Website message from ${decodeURIComponent(name)}`;
+      const body = `${decodeURIComponent(msg)}%0D%0A%0D%0A— ${decodeURIComponent(name)} (${email})`;
+      window.location.href = `mailto:shine@brown.edu?subject=${encodeURIComponent(subject)}&body=${body}`;
+      modal.classList.remove('open');
     });
-  }));
 
-  // contact modal
-  const modal=document.getElementById('contactModal');
-  document.getElementById('openContact').addEventListener('click',()=>modal.classList.add('open'));
-  document.getElementById('closeContact').addEventListener('click',()=>modal.classList.remove('open'));
-  modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open');});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open');});
-  document.getElementById('contactForm').addEventListener('submit',e=>{
-    e.preventDefault();
-    const name=encodeURIComponent(document.getElementById('cName').value);
-    const email=document.getElementById('cEmail').value;
-    const msg=encodeURIComponent(document.getElementById('cMsg').value);
-    const subject=`Website message from ${decodeURIComponent(name)}`;
-    const body=`${decodeURIComponent(msg)}%0D%0A%0D%0A— ${decodeURIComponent(name)} (${email})`;
-    window.location.href=`mailto:shine@brown.edu?subject=${encodeURIComponent(subject)}&body=${body}`;
-    modal.classList.remove('open');
-  });
+    // ===== EVENTS =====
+    // Add each event here. For timed events, include the timezone offset in the
+    // ISO string (e.g. "-05:00" for US Eastern). For all-day / multi-day events,
+    // just use a plain date "2026-04-06" (no time = no timezone needed).
+    const EVENTS = [
+      // { title: "Talk title", org: "Where", start: "2026-03-01T21:00:00-05:00", end: "2026-03-01T22:00:00-05:00", url: "" },
+      // { title: "Week-long program", org: "Where", start: "2026-04-06", end: "2026-04-10" },
+      // Month only (exact dates not published): start: "2026-12"
+      { title: "Obama-Chesky Voyager Fall Summit", org: "Obama Foundation · Chicago, IL", start: "2026-12", url: "voyager-summit-2026-12-28.html" },
+      { title: "Elks Scholars Service Trip", org: "San Francisco, CA", start: "2026-01" },
+    ];
 
-  // ===== EVENTS =====
-  // Add each event here. For timed events, include the timezone offset in the
-  // ISO string (e.g. "-05:00" for US Eastern). For all-day / multi-day events,
-  // just use a plain date "2026-04-06" (no time = no timezone needed).
-  const EVENTS = [
-    // { title: "Talk title", org: "Where", start: "2026-03-01T21:00:00-05:00", end: "2026-03-01T22:00:00-05:00", url: "" },
-    // { title: "Week-long program", org: "Where", start: "2026-04-06", end: "2026-04-10" },
-  ];
+    (function renderEvents() {
+      const up = document.getElementById('upcomingEvents');
+      const past = document.getElementById('pastEvents');
+      if (!up) return;
+      const now = new Date();
+      const allDay = s => /^\d{4}-\d{2}-\d{2}$/.test(s);
+      const monthOnly = s => /^\d{4}-\d{2}$/.test(s);   // e.g. "2026-12" = vague month, no exact day
+      // for all-day dates, treat end as the whole day
+      const parse = (s, isEnd) => {
+        if (monthOnly(s)) { const [y, m] = s.split('-').map(Number); return new Date(y, m - 1, 1); }   // month-only events count as past once that month has started
+        return allDay(s) ? new Date(s + (isEnd ? 'T23:59:59' : 'T00:00:00')) : new Date(s);
+      };
+      const fmt = (ev) => {
+        const s = parse(ev.start), e = parse(ev.end || ev.start, true);
+        if (monthOnly(ev.start)) return s.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+        if (allDay(ev.start)) {
+          const o = { month: 'short', day: 'numeric', year: 'numeric' };
+          const a = s.toLocaleDateString(undefined, o), b = e.toLocaleDateString(undefined, o);
+          return a === b ? a : `${a} – ${b}`;
+        }
+        const o = { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' };
+        return s.toLocaleString(undefined, o);
+      };
+      const items = EVENTS.map(ev => ({ ...ev, _s: parse(ev.start), _e: parse(ev.end || ev.start, true) }));
+      const upcoming = items.filter(x => x._e >= now).sort((a, b) => a._s - b._s); // soonest first
+      const pastItems = items.filter(x => x._e < now).sort((a, b) => b._s - a._s);  // newest first
 
-  (function renderEvents(){
-    const up=document.getElementById('upcomingEvents');
-    const past=document.getElementById('pastEvents');
-    if(!up) return;
-    const now=new Date();
-    const allDay=s=>/^\d{4}-\d{2}-\d{2}$/.test(s);
-    // for all-day dates, treat end as the whole day
-    const parse=(s,isEnd)=>allDay(s)?new Date(s+ (isEnd?'T23:59:59':'T00:00:00')):new Date(s);
-    const fmt=(ev)=>{
-      const s=parse(ev.start), e=parse(ev.end||ev.start,true);
-      if(allDay(ev.start)){
-        const o={month:'short',day:'numeric',year:'numeric'};
-        const a=s.toLocaleDateString(undefined,o), b=e.toLocaleDateString(undefined,o);
-        return a===b?a:`${a} – ${b}`;
-      }
-      const o={month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'};
-      return s.toLocaleString(undefined,o);
-    };
-    const items=EVENTS.map(ev=>({...ev,_s:parse(ev.start),_e:parse(ev.end||ev.start,true)}));
-    const upcoming=items.filter(x=>x._e>=now).sort((a,b)=>a._s-b._s); // soonest first
-    const pastItems=items.filter(x=>x._e<now).sort((a,b)=>b._s-a._s);  // newest first
-
-    const card=(ev,isPast)=>{
-      const happening=!isPast && ev._s<=now && ev._e>=now;
-      const status=isPast?'':(happening?'<span class="status now">Happening now</span>':'<span class="status">Upcoming</span>');
-      const title=ev.url?`<a href="${ev.url}" target="_blank" rel="noopener">${ev.title}</a>`:ev.title;
-      return `<div class="event${isPast?' past':''}">
+      const card = (ev, isPast) => {
+        const happening = !isPast && ev._s <= now && ev._e >= now;
+        const status = isPast ? '' : (happening ? '<span class="status now">Happening now</span>' : '<span class="status">Upcoming</span>');
+        const title = ev.url ? `<a href="${ev.url}" target="_blank" rel="noopener">${ev.title}</a>` : ev.title;
+        return `<div class="event${isPast ? ' past' : ''}">
         <div class="when">${status}${fmt(ev)}</div>
-        <div><h4>${title}</h4>${ev.org?`<p>${ev.org}</p>`:''}</div>
+        <div><h4>${title}</h4>${ev.org ? `<p>${ev.org}</p>` : ''}</div>
       </div>`;
+      };
+
+      up.innerHTML = upcoming.map(e => card(e, false)).join('');
+      past.innerHTML = pastItems.map(e => card(e, true)).join('');
+      document.getElementById('noUpcoming').style.display = upcoming.length ? 'none' : 'block';
+      document.getElementById('pastHeading').style.display = pastItems.length ? 'block' : 'none';
+    })();
+
+    // photo timeline: tap-to-flip (touch), and only drift if there are real photos
+    document.querySelectorAll('#galleryStrip .gcard').forEach(c => {
+      c.addEventListener('click', () => c.classList.toggle('flipped'));
+    });
+    // enable the slow auto-drift only once real images are added (avoids drifting empty placeholders)
+    (function () {
+      const strip = document.getElementById('galleryStrip');
+      if (strip && strip.querySelector('img')) strip.classList.add('drift');
+    })();
+
+    // avatar: if portrait.jpg present, size the box to the image's own aspect ratio
+    const img = new Image();
+    img.onload = () => {
+      const a = document.getElementById('avatar');
+      a.innerHTML = '';
+      a.style.height = 'auto';
+      a.style.minHeight = '0';
+      a.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
+      a.style.backgroundImage = `url(photos/archived-photos/main-black-headshot.jpeg)`;
+      a.style.backgroundSize = 'cover';
+      a.style.backgroundPosition = 'center';
     };
+    img.src = 'photos/archived-photos/main-black-headshot.jpeg';
+    // ===== FUN MODE =====
+    (function () {
+      const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+      const body = document.body, fun = $('#fun'), modeBtn = $('#modeBtn');
+      if (!fun || !modeBtn) return;
+      const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const HERO_LINE = "Brown University '28 &middot; Engineering + Computational Chemistry &amp; Chemical Physics &middot; PLME (BS/MD)";
+      const HERO_PHOTOS = [
+        ['p1', 'photos/2026-obama/cover-selfie-next-to-banner.jpeg', 'Shine in a cowboy hat in front of a Voyager banner', 'Chicago, 2026'],
+        ['p2', 'photos/archived-photos/brown-ReaLLMASIC-Lab-beginning-of-fall-2026-shine-soldering-chip.jpeg', 'Shine soldering a small circuit board at a lab bench', 'soldering at the lab'],
+        ['p3', 'photos/2026-obama/brown-university-voyagers.jpeg', 'The four Brown University Voyagers standing together', 'the Brown Voyagers'],
+        ['p4', 'photos/archived-photos/amazon-edge-tech-interns-summer-2026.jpeg', 'Amazon EDGE tech interns posing in a break room', 'Amazon EDGE tech interns']
+      ];
+      const honorYear = h => {
+        if (h.dataset.year) return h.dataset.year;
+        const t = $('.yr', h).textContent;
+        const r = t.match(/(\d{4})\s*[\u2013-]\s*(\d{4})/); if (r) return r[1] + '\u2013' + r[2];
+        const y = t.match(/\d{4}/); return y ? y[0] : '';
+      };
+      const honorTitle = h => { const s = $('summary', h).cloneNode(true); const m = $('.more', s); if (m) m.remove(); return s.textContent.trim(); };
 
-    up.innerHTML=upcoming.map(e=>card(e,false)).join('');
-    past.innerHTML=pastItems.map(e=>card(e,true)).join('');
-    document.getElementById('noUpcoming').style.display=upcoming.length?'none':'block';
-    document.getElementById('pastHeading').style.display=pastItems.length?'block':'none';
-  })();
+      function build() {
+        // honors -> sliding banner (year first)
+        const mq = $$('#honors details.honor').map(h => `<span><b>${esc(honorYear(h))}</b> ${esc(honorTitle(h))}</span>`).join('');
+        // bio paragraphs cloned from the resume hero so there is one place to edit
+        const bio = $$('.hero-body p').map(p => `<p>${p.innerHTML}</p>`).join('');
+        // press = first six featured items
+        const clips = $$('#featured .feat-list a.feat').slice(0, 6).map(a => {
+          const ext = /^https?:/.test(a.getAttribute('href'));
+          const d = a.dataset.date || '';
+          return `<a class="clip" href="${esc(a.getAttribute('href'))}"${ext ? ' target="_blank" rel="noopener"' : ''}>` +
+            `${d ? `<span class="when">${esc(d)}</span>` : ''}<b>${esc($('.feat-outlet', a).textContent)}</b><span class="t">${esc($('.feat-title', a).textContent)}</span><i>Read more &rarr;</i></a>`;
+        }).join('');
+        // work = first six experience cards
+        const work = $$('#expGrid .exp-card').slice(0, 6).map(c => {
+          const date = ($('.meta', c).textContent.split('\u00b7').map(s => s.trim()).find(p => /\d{4}/.test(p))) || '';
+          return `<div class="row">${date ? `<i>${esc(date)}</i>` : ''}<b>${esc($('h3', c).textContent)}</b><span>${esc($('.org', c).textContent)}</span></div>`;
+        }).join('');
+        // latest project = first project card
+        const pc = $('#proj-brooks') || $('#projects .project');
+        let proj = '';
+        if (pc) {
+          let stats = []; try { stats = JSON.parse(pc.dataset.stats || '[]'); } catch (e) { }
+          const chips = $$('.stack span', pc).map(s => `<span>${esc(s.textContent)}</span>`).join('');
+          proj = `<div class="proj"><div class="kick">latest project</div><h3>${esc($('h3', pc).textContent)}</h3>` +
+            `<p class="aff">${esc($('.ptag', pc).textContent)}${$('.affil', pc) ? ' &middot; ' + esc($('.affil', pc).textContent) : ''}</p><p style="margin:0">${esc($('p', pc).textContent)}</p>` +
+            `<div class="stats">${stats.map(s => `<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div>` +
+            `<div class="chips">${chips}</div>` +
+            (pc.dataset.slides ? `<p style="margin:20px 0 0"><a class="fbtn" style="border-color:#9cc3ff;color:#9cc3ff" href="${esc(pc.dataset.slides)}" target="_blank" rel="noopener">View the research (PDF)</a></p>` : '') + `</div>`;
+        }
+        const collage = HERO_PHOTOS.map(([c, src, alt, cap]) => `<figure class="pol ${c}"><span class="tape"></span><img src="${src}" alt="${esc(alt)}"><figcaption class="cap">${esc(cap)}</figcaption></figure>`).join('');
+        fun.innerHTML = `<div class="wrap">
+        <nav class="fnav"><a href="#fun-press">Press</a><a href="#fun-wall">Photos</a><a href="#fun-work">Work</a><a href="#fun-project">Research</a><a href="#fun-hello">Hello</a></nav>
+        <div class="fhero"><div><h1>Shine<br><em>Miles</em><br>Gerkariah</h1><p class="fline">${HERO_LINE}</p>
+          <div class="fbtns"><a class="fbtn solid" href="#fun-press">See the press</a></div></div>
+          <div class="collage" aria-label="Photo collage">${collage}</div></div></div>
+        <section class="fbiosec"><div class="wrap"><h2><small>about me</small>Hi, I'm Shine</h2><div class="fbio">${bio}</div></div></section>
+        <div class="marq" aria-label="Honors"><div>${mq}${mq}</div></div>
+        <section id="fun-press"><div class="wrap"><h2><small>as seen in</small>The press</h2><p class="lead">News, profiles, and shout-outs from Brown, the Obama Foundation, and my lab.</p><div class="clips">${clips}</div>
+          <p style="margin-top:24px"><a class="fbtn" href="features.html">All featured</a></p></div></section>
+        <section id="fun-wall" class="wallsec"><div class="wrap"><h2><small>pinned up</small>The wall</h2><p class="lead">Chicago, the lab, Amazon, Brown, and the people in between. Watch the photos twinkle.</p><div class="wallgrid" id="wallgrid"></div></div></section>
+        <section><div class="wrap cols"><div id="fun-work"><h2><small>right now</small>Work &amp; leading</h2><div style="margin-top:18px">${work}</div></div>
+          <div id="fun-project">${proj}</div></div></section>
+        <footer class="ffoot" id="fun-hello"><div class="wrap"><div class="big">Say hello: <a href="mailto:shine@brown.edu">shine@brown.edu</a></div>
+          <p style="margin-top:20px"><button class="fbtn" type="button" id="backToResume">Back to the r\u00e9sum\u00e9</button></p><small>&copy; ${new Date().getFullYear()} Shine Miles Gerkariah &middot; Providence, RI</small></div></footer>`;
+        $('#backToResume').addEventListener('click', () => setMode('resume', true));
+        initWall();
+      }
 
-  // photo timeline: tap-to-flip (touch), and only drift if there are real photos
-  document.querySelectorAll('#galleryStrip .gcard').forEach(c=>{
-    c.addEventListener('click',()=>c.classList.toggle('flipped'));
-  });
-  // enable the slow auto-drift only once real images are added (avoids drifting empty placeholders)
-  (function(){
-    const strip=document.getElementById('galleryStrip');
-    if(strip && strip.querySelector('img')) strip.classList.add('drift');
-  })();
+      // ---- photo wall: tiles twinkle one at a time, each on its own slow, random rhythm ----
+      let pool = [], shown = new Set(), tiles = [], timer = null, wallVisible = false, wallObs = null;
+      const busy = new Set();
+      let lastStart = 0;
+      const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const rnd = a => a[Math.floor(Math.random() * a.length)];
+      const between = (lo, hi) => lo + Math.random() * (hi - lo);
+      function initWall() {
+        pool = $$('#galleryStrip .gcard').map(g => ({ src: $('img', g).getAttribute('src'), alt: $('img', g).alt, cap: $('.gcard-back p', g).textContent.trim() }));
+        const grid = $('#wallgrid'); shown = new Set(); tiles = [];
+        const start = [...pool].sort(() => Math.random() - .5).slice(0, 18);
+        start.forEach(p => {
+          shown.add(p.src);
+          const f = document.createElement('figure'); f.className = 'tile';
+          f.innerHTML = `<div class="ph"><img src="${p.src}" alt="${esc(p.alt)}" loading="lazy"></div><figcaption class="cap">${esc(p.cap)}</figcaption>`;
+          grid.appendChild(f); tiles.push(f);
+        });
+        if ('IntersectionObserver' in window) {
+          wallObs = new IntersectionObserver(es => { wallVisible = es[0].isIntersecting; }, { threshold: .1 });
+          wallObs.observe($('#fun-wall'));
+        } else wallVisible = true;
+      }
+      // true if any tile touching tile i (including diagonals) is mid-twinkle
+      function neighborBusy(i) {
+        const cols = getComputedStyle($('#wallgrid')).gridTemplateColumns.split(' ').length || 4;
+        const r = Math.floor(i / cols), c = i % cols;
+        for (const j of busy) { if (Math.abs(Math.floor(j / cols) - r) <= 1 && Math.abs((j % cols) - c) <= 1) return true; }
+        return false;
+      }
+      function twinkle(i) {
+        const t = tiles[i];
+        const fade = between(700, 1600);                 // each twinkle has its own speed
+        busy.add(i); lastStart = Date.now();
+        t.style.transitionDuration = fade + 'ms';
+        $('.cap', t).style.transitionDuration = fade + 'ms';
+        t.classList.add('out');
+        const done = () => { t.classList.remove('out'); setTimeout(() => busy.delete(i), fade); };
+        setTimeout(() => {
+          const cur = $('img', t).getAttribute('src');
+          const free = pool.filter(p => !shown.has(p.src)); if (!free.length) { done(); return; }
+          const p = rnd(free);
+          const pre = new Image();
+          pre.onload = () => {
+            shown.delete(cur); shown.add(p.src);
+            const im = $('img', t); im.src = p.src; im.alt = p.alt; $('.cap', t).textContent = p.cap; done();
+          };
+          pre.onerror = done;
+          pre.src = p.src;
+        }, fade + between(150, 600));                    // short pause while the tile is dark
+      }
+      // every tile keeps its own clock (6-14 s between twinkles); a tile waits if a
+      // neighbor is twinkling or another tile started less than 0.9 s ago
+      function schedule(i, first) {
+        tiles[i]._t = setTimeout(() => {
+          if (!timer) return;
+          if (wallVisible && !document.hidden && !busy.has(i) && !neighborBusy(i) && Date.now() - lastStart > 900) {
+            twinkle(i); schedule(i);
+          } else schedule(i, true);                      // try again soon
+        }, first ? between(800, 4000) : between(6000, 14000));
+      }
+      function startWall() { if (reduce || timer) return; timer = true; tiles.forEach((_, i) => schedule(i, true)); }
+      function stopWall() { timer = null; tiles.forEach(t => clearTimeout(t._t)); }
 
-  // avatar: if portrait.jpg present, size the box to the image's own aspect ratio
-  const img=new Image();
-  img.onload=()=>{const a=document.getElementById('avatar');
-    a.innerHTML='';
-    a.style.height='auto';
-    a.style.minHeight='0';
-    a.style.aspectRatio=`${img.naturalWidth} / ${img.naturalHeight}`;
-    a.style.backgroundImage=`url(photos/main-black-headshot.jpeg)`;
-    a.style.backgroundSize='cover';
-    a.style.backgroundPosition='center';};
-  img.src='photos/main-black-headshot.jpeg';
-</script>
+      function setMode(m, fromUser) {
+        const on = m === 'fun';
+        body.classList.toggle('fun-on', on);
+        modeBtn.textContent = on ? 'R\u00e9sum\u00e9 mode' : 'Fun mode';
+        modeBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        try { localStorage.setItem('mode', m); } catch (e) { }
+        if (fromUser) window.scrollTo(0, 0);
+        if (on) startWall(); else stopWall();
+      }
+      build();
+      modeBtn.addEventListener('click', () => setMode(body.classList.contains('fun-on') ? 'resume' : 'fun', true));
+      const cta = $('#ctaFun'); if (cta) cta.addEventListener('click', () => setMode('fun', true));
+      // ---- landing intro: splash, then the two doors ----
+      const intro = $('#intro'), ibg = $('#introBg');
+      let introTimers = [], drops = [];
+      function introPhotos() {
+        const g = $$('#galleryStrip .gcard img').map(i => i.getAttribute('src'));
+        return [...new Set(['photos/archived-photos/main-black-headshot.jpeg', 'photos/archived-photos/high-school-senior-photoshoot-headshot-spring-2024.jpeg', ...g])];
+      }
+      function buildDrops() {
+        ibg.innerHTML = ''; drops = [];
+        const P = introPhotos().sort(() => Math.random() - .5);
+        const W = innerWidth, H = innerHeight, size = W < 600 ? 90 : 150, step = size * 1.02;
+        let i = 0;
+        for (let k = 1; k < 9; k++) {
+          const n = 6 * k, r = k * step;
+          for (let j = 0; j < n; j++) {
+            const a = (j / n) * Math.PI * 2 + (k % 2 ? 0 : Math.PI / n);
+            const x = Math.cos(a) * r, y = Math.sin(a) * r * .82;
+            if (Math.abs(x) > W / 2 + size || Math.abs(y) > H / 2 + size) continue;
+            const el = document.createElement('div'); el.className = 'drop';
+            el.innerHTML = '<img alt="" src="' + P[i++ % P.length] + '">'; ibg.appendChild(el);
+            drops.push({ k, x, y, el });
+          }
+        }
+      }
+      const land = d => { d.el.classList.add('in'); d.el.style.transform = `translate(${d.x}px,${d.y}px) scale(1)`; };
+      function splash() {
+        intro.classList.remove('settled'); buildDrops();
+        if (reduce) { drops.forEach(land); intro.classList.add('settled'); return; }
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          for (let k = 0; k < 3; k++) introTimers.push(setTimeout(() => { const r = document.createElement('div'); r.className = 'ring'; ibg.appendChild(r); setTimeout(() => r.remove(), 1500); }, k * 220));
+          drops.forEach(d => introTimers.push(setTimeout(() => land(d), 80 + d.k * 140 + Math.random() * 90)));
+          introTimers.push(setTimeout(() => intro.classList.add('settled'), 1700));
+        }));
+      }
+      function showIntro() { body.classList.add('intro-on'); body.classList.remove('fun-on'); stopWall(); window.scrollTo(0, 0); splash(); }
+      function leaveIntro(m) {
+        introTimers.forEach(clearTimeout); introTimers = [];
+        try { sessionStorage.setItem('introSeen', '1'); } catch (e) { }
+        body.classList.remove('intro-on'); ibg.innerHTML = '';
+        setMode(m, true);
+      }
+      $$('#intro .door').forEach(a => a.addEventListener('click', e => { e.preventDefault(); leaveIntro(a.dataset.mode); }));
+      $('#introSkip').addEventListener('click', () => {
+        introTimers.forEach(clearTimeout); drops.forEach(d => { d.el.style.transition = 'none'; land(d); }); intro.classList.add('settled');
+      });
+      $('#brand').addEventListener('click', showIntro);
+
+      let initial = 'resume';
+      try { initial = new URLSearchParams(location.search).get('mode') || localStorage.getItem('mode') || 'resume'; } catch (e) { }
+      setMode(initial === 'fun' ? 'fun' : 'resume', false);
+      if (body.classList.contains('intro-on')) showIntro();
+    })();
+  </script>
+  <script>
+    // Featured stops where Education stops: hide items from the bottom until the
+    // Featured column (including "View all featured") is no taller than Education.
+    (function () {
+      const ed = document.getElementById('education'), fe = document.getElementById('featured');
+      if (!ed || !fe) return;
+      const items = [...fe.querySelectorAll('.feat-list .feat')];
+      function fit() {
+        items.forEach(i => i.classList.remove('over'));
+        if (!ed.offsetParent) return;                        // hidden (fun mode or intro)
+        const stacked = getComputedStyle(ed.parentElement).gridTemplateColumns.split(' ').length < 2;
+        if (stacked) { items.slice(4).forEach(i => i.classList.add('over')); return; }
+        // the grid stretches both columns, so measure Education's content, not the column
+        const limit = (ed.querySelector('.rows') || ed.lastElementChild).getBoundingClientRect().bottom;
+        const end = () => (fe.querySelector('.feat-all') || fe.lastElementChild).getBoundingClientRect().bottom;
+        for (let n = items.length - 1; n >= 2 && end() > limit + 1; n--) items[n].classList.add('over');
+      }
+      let t; const later = () => { clearTimeout(t); t = setTimeout(fit, 60); };
+      addEventListener('resize', later);
+      ed.addEventListener('toggle', later, true);           // coursework dropdowns
+      new MutationObserver(later).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+      addEventListener('load', fit);
+      fit();
+    })();
+  </script>
 </body>
+
 </html>

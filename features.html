@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Featured — Shine Miles Gerkariah</title>
+<title>Featured | Shine Miles Gerkariah</title>
 <meta name="description" content="Press, profiles, and features about Shine Miles Gerkariah.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,11 +13,6 @@
     --accent:#1a4b8c;--accent-2:#0f3a6e;--bg:#ffffff;--bg-alt:#f7f8fa;--card:#ffffff;
     --text:#1c2026;--muted:#474e59;--line:#dadde3;
   }
-  html[data-theme="dark"]{
-    --accent:#8fbcff;--accent-2:#b8d5ff;--bg:#0a0e15;--bg-alt:#161d28;--card:#121824;
-    --text:#ffffff;--muted:#d2d9e3;--line:#37424f;
-  }
-  html[data-theme="dark"] .feat-thumb{background:#1b2330}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);font-family:'Source Sans 3',-apple-system,sans-serif;font-size:17.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
   a{color:var(--accent);text-decoration:none}
@@ -62,6 +57,8 @@
     .feat-thumb{width:64px;height:64px}
   }
 </style>
+<link rel="stylesheet" href="fun-theme-2026-12-28.css">
+<script src="fun-theme-2026-12-28.js"></script>
 </head>
 <body>
 
@@ -69,7 +66,6 @@
   <div class="nav-inner">
     <span class="brand">Shine Miles Gerkariah</span>
     <a href="index.html">Home</a>
-    <button class="theme-btn" id="themeBtn" title="Toggle dark mode">Dark</button>
   </div>
 </header>
 
@@ -77,13 +73,61 @@
   <div class="container">
     <a class="back" href="index.html">&larr; Back to home</a>
     <h1>Featured</h1>
-    <p>Press, profiles, and spotlights &mdash; newest first.</p>
+    <p>Press, profiles, and spotlights, newest first.</p>
   </div>
 </div>
 
 <section>
   <div class="container">
     <!-- Each item: optional thumbnail + outlet + title + short description, links out. Newest first. -->
+    <a class="feat" href="voyager-summit-2026-12-28.html">
+      <div class="feat-thumb" role="img" aria-label="Shine in a cowboy hat in front of a Voyager banner" style="background-image:url('photos/2026-obama/cover-selfie-next-to-banner.jpeg');background-position:center 30%"></div>
+      <div class="feat-text">
+        <span class="feat-outlet">Obama Foundation</span>
+        <span class="feat-title">Welcome to the Obama Ohana: Voyager Fall Summit</span>
+        <span class="feat-desc">Photos and reflections from the 2026 Obama-Chesky Voyager Fall Summit in Chicago.</span>
+      </div>
+    </a>
+    <a class="feat" href="https://brown.edu/news/2026-10-15/obama-chesky-voyager-scholars" target="_blank" rel="noopener">
+      <div class="feat-thumb" role="img" aria-label="Four Brown University Voyagers standing together" style="background-image:url('photos/2026-obama/brown-university-voyagers.jpeg');background-position:center 30%"></div>
+      <div class="feat-text">
+        <span class="feat-outlet">Brown University</span>
+        <span class="feat-title">Four Brown University juniors awarded Obama-Chesky Voyager Scholarship for Public Service</span>
+        <span class="feat-desc">Brown news, October 2026. The Voyager Scholarship supports future public service leaders through work-travel experiences, financial aid and a network of mentors.</span>
+      </div>
+    </a>
+    <a class="feat" href="https://www.saliganelab.com/news/shine-gerkariah-named-obama-chesky-voyager-scholar" target="_blank" rel="noopener">
+      <div class="feat-thumb" role="img" aria-label="Shine soldering a circuit board in the lab" style="background-image:url('photos/archived-photos/brown-ReaLLMASIC-Lab-beginning-of-fall-2026-shine-soldering-chip.jpeg');background-position:center 35%"></div>
+      <div class="feat-text">
+        <span class="feat-outlet">ReaLLMASIC Lab</span>
+        <span class="feat-title">Congratulations to Shine Gerkariah on being named a Voyager Scholar!</span>
+        <span class="feat-desc">News post from Professor Mehdi Saligane's lab at Brown, October 2026.</span>
+      </div>
+    </a>
+    <a class="feat" href="https://www.facebook.com/brownengineering/posts/-congratulations-to-shine-from-mehdi-saliganes-reallmasic-lab-recently-selected-/1701364225332951/" target="_blank" rel="noopener">
+      <div class="feat-thumb" role="img" aria-label="The ReaLLMASIC Lab group standing around a table" style="background-image:url('photos/archived-photos/brown-ReaLLMASIC-Lab-beginning-of-fall-2026.jpeg');background-position:center 40%"></div>
+      <div class="feat-text">
+        <span class="feat-outlet">Brown University School of Engineering (Facebook)</span>
+        <span class="feat-title">Congratulations to Shine from Mehdi Saligane's ReaLLMASIC Lab, recently selected a Voyager Scholar</span>
+        <span class="feat-desc">Brown Engineering shared the news on Facebook.</span>
+      </div>
+    </a>
+    <a class="feat" href="https://browndailyherald.com/article/four-brunonians-join-2026-2028-obama-chesky-voyager-scholarship-cohort-20261013" target="_blank" rel="noopener">
+      <div class="feat-thumb" role="img" aria-label="Shine smiling next to a Voyager banner" style="background-image:url('photos/2026-obama/selfie-next-to-voyager-banner.jpeg');background-position:center 35%"></div>
+      <div class="feat-text">
+        <span class="feat-outlet">The Brown Daily Herald</span>
+        <span class="feat-title">Four Brunonians join 2026-2028 Obama-Chesky Voyager Scholarship cohort</span>
+        <span class="feat-desc">Student newspaper coverage of the new Voyager cohort, October 2026.</span>
+      </div>
+    </a>
+    <a class="feat" href="https://www.obama.org/programs/voyager-scholarship/2026-2028/shine-gerkariah/" target="_blank" rel="noopener">
+      <div class="feat-thumb" role="img" aria-label="The Voyagers welcome screen with scholar portraits" style="background-image:url('photos/2026-obama/wall-gallery.jpeg');background-position:center"></div>
+      <div class="feat-text">
+        <span class="feat-outlet">Obama Foundation</span>
+        <span class="feat-title">Shine Gerkariah, 2026-2028 Voyager Scholar</span>
+        <span class="feat-desc">Scholar profile on the Obama Foundation website.</span>
+      </div>
+    </a>
     <a class="feat" href="#" target="_blank" rel="noopener">
       <div class="feat-thumb">IMG</div>
       <div class="feat-text">
@@ -101,7 +145,7 @@
       </div>
     </a>
     <a class="feat" href="#" target="_blank" rel="noopener">
-      <div class="feat-thumb">IMG</div>
+      <div class="feat-thumb" role="img" aria-label="Shine smiling with arms crossed beside a tree" style="background-image:url('photos/archived-photos/coca-cola_Shine-Gerkariah_2025.06.24.png');background-position:center 25%"></div>
       <div class="feat-text">
         <span class="feat-outlet">Coca-Cola Scholars Foundation</span>
         <span class="feat-title">Scholar Accolades</span>
@@ -116,11 +160,6 @@
 </footer>
 
 <script>
-  const btn=document.getElementById('themeBtn');const root=document.documentElement;
-  const saved=localStorage.getItem('theme');
-  if(saved){root.setAttribute('data-theme',saved);btn.textContent=saved==='dark'?'Light':'Dark';}
-  btn.addEventListener('click',()=>{const cur=root.getAttribute('data-theme')==='dark'?'light':'dark';
-    root.setAttribute('data-theme',cur);localStorage.setItem('theme',cur);btn.textContent=cur==='dark'?'Light':'Dark';});
   document.getElementById('yr').textContent=new Date().getFullYear();
 </script>
 </body>

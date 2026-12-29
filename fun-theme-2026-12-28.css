@@ -1,0 +1,73 @@
+/* Fun-mode look for the inner pages (Featured, Before Brown, Voyager Summit).
+   Turned on by fun-theme-2026-12-28.js when the visitor picked fun mode on the home page.
+   Matches the paper, ink, cobalt and yellow palette of fun mode in index.html. */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Caveat:wght@500;700&display=swap');
+
+html.fun {
+  --accent: #2456d6;
+  --accent-2: #1a3fa3;
+  --bg: #f5efe3;
+  --bg-alt: #ece3d1;
+  --card: #fffdf8;
+  --text: #1d1b18;
+  --muted: #6a645a;
+  --line: #d8cfbd;
+}
+html.fun body {
+  background-color: #f5efe3;
+  background-image: radial-gradient(rgba(0, 0, 0, .035) 1px, transparent 1px);
+  background-size: 6px 6px;
+  color: #1d1b18;
+}
+html.fun header.nav { background: #f5efe3; border-bottom: 2px solid #1d1b18 }
+html.fun .brand { color: #1d1b18 }
+
+/* mode switch (added to every page's top bar) */
+.mode-btn { border: 1px solid var(--line); background: none; border-radius: 99px; padding: 5px 13px; cursor: pointer;
+  color: var(--muted); font: 600 12px 'Source Sans 3', sans-serif }
+html.fun .mode-btn { background: #ffd400; border-color: #1d1b18; color: #1d1b18 }
+
+/* headings */
+html.fun .page-head { border-bottom: 2px solid #1d1b18 }
+html.fun .page-head h1 { font-family: Fraunces, serif; font-weight: 900; font-size: clamp(38px, 6vw, 68px);
+  line-height: .98; letter-spacing: -.02em }
+html.fun h2 { font-family: Fraunces, serif; font-weight: 900; font-size: 34px; letter-spacing: -.01em }
+html.fun section { border-bottom: 0 }
+html.fun .back { font-family: Caveat, cursive; font-size: 22px; color: #2456d6 }
+html.fun .essay .pull { font-family: Caveat, cursive; font-size: 40px; line-height: 1.1; color: #2456d6 }
+html.fun a:not(.feat) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px }
+html.fun .nav a, html.fun .back { text-decoration: none }
+
+/* photos become taped polaroids */
+html.fun figure { background: #fff; padding: 10px 10px 12px; box-shadow: 0 8px 20px rgba(0, 0, 0, .16); transform: rotate(-1deg) }
+html.fun figure:nth-child(2n) { transform: rotate(1.1deg) }
+html.fun figure:nth-child(3n) { transform: rotate(-.4deg) }
+html.fun figure img { border: 0; border-radius: 0 }
+html.fun figcaption { font-family: Caveat, cursive; font-size: 20px; line-height: 1.15; color: #1d1b18; text-align: center; margin-top: 8px }
+html.fun .masonry { column-gap: 22px }
+html.fun .masonry figure { margin-bottom: 24px }
+html.fun .hero-photo { border: 0; background: #fff; padding: 10px 10px 34px; box-shadow: 0 10px 26px rgba(0, 0, 0, .22); transform: rotate(2deg) }
+
+/* people cards */
+html.fun .person { background: #fffdf8; border: 2px solid #1d1b18; border-radius: 0; box-shadow: 6px 6px 0 #1d1b18 }
+html.fun .person .pimg { border-radius: 0 }
+html.fun .person .pcap { font-family: Caveat, cursive; font-style: normal; font-size: 20px; color: #1d1b18 }
+html.fun .person h3 { font-family: Fraunces, serif; font-weight: 900; font-size: 22px }
+
+/* featured list */
+html.fun .feat { border-bottom: 1px solid #d8cfbd }
+html.fun .feat-thumb { border: 0; background-color: #fff; box-shadow: 0 4px 12px rgba(0, 0, 0, .16); border-radius: 0; transform: rotate(-2deg) }
+html.fun .feat:nth-child(2n) .feat-thumb { transform: rotate(2deg) }
+html.fun .feat-title { font-family: Fraunces, serif; font-weight: 600; font-size: 18px }
+
+/* before-brown rows */
+html.fun .rows > div { border-left: 3px solid #d8cfbd }
+html.fun .rows > div:hover { border-left-color: #2456d6 }
+html.fun .rows h3 { font-family: Fraunces, serif; font-weight: 600 }
+
+@media (prefers-reduced-motion: reduce) {
+  html.fun figure, html.fun .hero-photo, html.fun .feat-thumb { transform: none !important }
+}
+
+/* group photos have a max width set on the image; shrink the polaroid frame to fit it */
+html.fun figure.group-photo { width: fit-content; max-width: 100% }
