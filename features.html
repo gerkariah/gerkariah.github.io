@@ -1,6 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+  // Always show the newest version: GitHub Pages lets browsers reuse a page for 10 minutes,
+  // so ask the server (skipping every cache) which version is current and reload if this copy is older.
+  (function () {
+    var V = "2026-12-29a";
+    if (!window.fetch) return;
+    fetch("site-version-2026-12-29.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || !j.v || j.v === V) return;
+        var key = "reloadedFor:" + j.v;
+        try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch (e) { }
+        var u = new URL(location.href); u.searchParams.set("v", j.v);
+        location.replace(u.toString());
+      }).catch(function () { });
+  })();
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Featured | Shine Miles Gerkariah</title>
@@ -57,8 +74,8 @@
     .feat-thumb{width:64px;height:64px}
   }
 </style>
-<link rel="stylesheet" href="fun-theme-2026-12-28.css">
-<script src="fun-theme-2026-12-28.js"></script>
+<link rel="stylesheet" href="fun-theme-2026-12-28.css?v=2026-12-29a">
+<script src="fun-theme-2026-12-28.js?v=2026-12-29a"></script>
 </head>
 <body>
 
